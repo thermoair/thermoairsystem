@@ -4,7 +4,16 @@
 module.exports = function ({ app, supabase, ruta, limpio, num, ok, fallo, ahoraBogota, consultarGemini, contextoFecha, siigoFetch, SIIGO, TRES_DIAS }) {
 
   const norm = (v) => String(v ?? "").replace(/\u00A0/g, " ").trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
-  const prodIdOf = (p) => p?.row_id ?? p?.id ?? null;
+    const prodIdOf = (p) => p?.row_id ?? p?.id ?? null;
+  // Cantidades/stock: un Number se respeta tal cual (1.5 = 1.5). Con texto, la coma es el decimal.
+  const numDec = (v) => {
+    if (typeof v === "number") return v;
+    let s = String(v ?? "").trim().replace(/\s+/g, "");
+    if (!s) return NaN;
+    if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+    return Number(s);
+  };
+  const r2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
 
   /* ======================= PENDIENTES ======================= */
   const COLORES = ["#DBEAFE", "#DCFCE7", "#FEF9C3", "#FFEDD5", "#FFE4E6", "#F3E8FF", "#CFFAFE", "#F1F5F9"];
@@ -276,7 +285,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     const tipo_movimiento = limpio(body.tipo_movimiento || body.tipo, 40).toUpperCase();
     if (!tipo_movimiento) throw fallo(400, "El tipo de movimiento es obligatorio.");
 
-    const cantidad = num(body.cantidad);
+        const cantidad = r2(numDec(body.cantidad));
     if (!Number.isFinite(cantidad) || cantidad <= 0) throw fallo(400, "La cantidad debe ser mayor a 0.");
 
     let producto = null;
@@ -297,7 +306,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
       visita_id = v.id; referencia = await etiquetaBus(v.bus_id);
     }
     const stockActual = Number(producto.stock || 0);
-    const stockNuevo = stockActual + (esSalida ? -cantidad : cantidad);
+        const stockNuevo = r2(stockActual + (esSalida ? -cantidad : cantidad));
 
     const costoRaw = body.costo_unitario !== undefined && body.costo_unitario !== null && body.costo_unitario !== ""
       ? num(body.costo_unitario)
@@ -330,7 +339,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     const p = ok(await supabase.from("productos").select("row_id, stock").eq("row_id", m.producto_id).maybeSingle());
     if (p) {
       const delta = esTipoSalida(m.tipo_movimiento) ? Number(m.cantidad) : -Number(m.cantidad);
-      ok(await supabase.from("productos").update({ stock: String(Number(p.stock || 0) + delta) }).eq("row_id", m.producto_id));
+            ok(await supabase.from("productos").update({ stock: String(r2(Number(p.stock || 0) + delta)) }).eq("row_id", m.producto_id));
     }
     ok(await supabase.from("almacen").delete().eq("id", id));
     return { ok: true };
@@ -692,7 +701,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
       descripcion: limpio(body.descripcion, 100), proveedor: limpio(body.proveedor, 120),
       codigo_prov: limpio(body.codigo_prov, 60), tamano: body.tamano, medida: body.medida, conexion: body.conexion
     };
-    const precioVenta = num(body.precio_venta), precioCompra = num(body.precio_compra), stock = num(body.stock);
+        const precioVenta = num(body.precio_venta), precioCompra = num(body.precio_compra), stock = r2(numDec(body.stock));
     if (!d.categoria || !d.subcategoria) throw fallo(400, "Falta categoría o subcategoría.");
     if (!d.descripcion) throw fallo(400, "Falta la descripción.");
     if (precioVenta <= 0) throw fallo(400, "El precio de venta es obligatorio y debe ser mayor a $0 (lo exige Siigo).");
@@ -715,7 +724,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
 
     const descripcion = limpio(body.descripcion, 100);
     if (!descripcion) throw fallo(400, "Falta la descripción.");
-    const precioVenta = num(body.precio_venta), precioCompra = num(body.precio_compra), stockNuevo = num(body.stock);
+        const precioVenta = num(body.precio_venta), precioCompra = num(body.precio_compra), stockNuevo = r2(numDec(body.stock));
     const { fecha, hora } = ahoraBogota();
 
     const upd = {
@@ -729,7 +738,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     }
 
     ok(await supabase.from("productos").update(upd).eq("codigo", codigo));
-    const dif = stockNuevo - Number(p.stock || 0);
+        const dif = r2(stockNuevo - Number(p.stock || 0));
     const prodId = prodIdOf(p);
     if (dif !== 0 && prodId) {
       await registrarMovimientoAlmacen({
