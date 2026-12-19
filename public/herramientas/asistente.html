@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThermoAir | Thermo Ia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --azul: #1e355e; --oscuro: #0b162a; --medio: #24406e; --texto: #182235; --muted: #64748b; --borde: #e2e8f0; --suave: #eaf0fa; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #172b4d; color: var(--texto); font: 14px Inter, "Segoe UI", sans-serif; }
+  .fondo { position: fixed; inset: 0; pointer-events: none; background: linear-gradient(135deg, var(--oscuro) 0%, #172b4d 50%, var(--medio) 100%); }
+  .circulo { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.08); }
+  .c1 { width: 680px; height: 680px; right: -200px; top: -220px; }
+  .c2 { width: 480px; height: 480px; right: -100px; top: -120px; border-style: dashed; }
+  .c3 { width: 520px; height: 520px; left: -180px; bottom: -180px; background: rgba(59,130,246,.08); }
+  .layout { position: relative; z-index: 1; width: min(980px, 100%); margin: 0 auto; padding: 28px 20px 44px; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; }
+  input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 6px; background: #fff; color: var(--texto); }
+
+  header { color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .marca { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+  .logo { height: 44px; width: auto; display: block; }
+  .marca-sub { margin: 0; font: 700 13.5px "Plus Jakarta Sans", sans-serif; color: rgba(255,255,255,.88); letter-spacing: .3px; }
+  .acciones { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-top { color: #fff; text-decoration: none; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 5px; padding: 9px 14px; font: 600 12.5px "Plus Jakarta Sans", sans-serif; }
+  .btn-top:hover { background: rgba(255,255,255,.15); }
+
+  .thermoia { margin-top: 22px; background: #fff; border-radius: 10px; border-top: 4px solid var(--azul); padding: 18px 20px; box-shadow: 0 20px 44px -14px rgba(0,0,0,.42); }
+  .fila { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+  h2 { margin: 0; font: 700 17px "Plus Jakarta Sans", sans-serif; }
+  .pildora { font-size: 12px; color: var(--muted); background: #f1f5f9; padding: 5px 10px; border-radius: 999px; font-weight: 600; }
+  .suave { padding: 8px 12px; border-radius: 6px; background: var(--suave); color: var(--azul); font-weight: 600; font-size: 12.5px; }
+  .suave:hover { background: #dce6f7; }
+  .principal { padding: 10px 16px; border-radius: 6px; background: var(--azul); color: #fff; font-weight: 600; }
+
+  .chat-log { min-height: 360px; max-height: 62vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 1px solid var(--borde); border-radius: 9px; background: #f8fafc; }
+  .msg { max-width: 92%; padding: 12px 14px; border-radius: 11px; line-height: 1.48; overflow-wrap: anywhere; }
+  .msg.ia { align-self: flex-start; background: #fff; border: 1px solid var(--borde); width: 100%; max-width: 100%; }
+  .msg.usuario { align-self: flex-end; background: var(--azul); color: #fff; white-space: pre-wrap; }
+  .msg-texto { white-space: pre-wrap; }
+  .msg-meta { display: block; margin-top: 7px; font-size: 11px; color: var(--muted); }
+  .msg.usuario .msg-meta { color: rgba(255,255,255,.78); }
+
+  .cargando { display: inline-flex; align-items: center; gap: 8px; color: var(--azul); font-weight: 600; font-size: 13px; }
+  .puntos::after { content: ""; animation: puntos 1.2s steps(4, end) infinite; }
+  @keyframes puntos { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+
+  .tabla-box { margin-top: 11px; border: 1px solid var(--borde); border-radius: 8px; background: #f8fafc; overflow: hidden; }
+  .tabla-barra { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 8px 10px; background: #eef3fb; border-bottom: 1px solid var(--borde); font-size: 12px; }
+  .cols-pick { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .cols-pick label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-weight: 600; color: var(--azul); }
+  .cols-pick input { width: auto; margin: 0; }
+  .tabla-scroll { overflow-x: auto; max-height: 290px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #edf2f7; text-align: left; }
+  th { position: sticky; top: 0; background: #f8fafc; color: var(--azul); font-weight: 700; }
+  td.check-col, th.check-col { width: 34px; text-align: center; }
+  td.check-col input, th.check-col input { width: auto; margin: 0; cursor: pointer; }
+
+  .sugerencias { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
+  .chip { padding: 6px 12px; border-radius: 999px; background: var(--suave); color: var(--azul); font-size: 12px; font-weight: 600; }
+  .chip:hover { background: #dce6f7; }
+
+  .escribir { display: flex; gap: 8px; margin-top: 12px; align-items: flex-end; }
+  .escribir textarea { resize: none; height: 46px; max-height: 130px; border-radius: 23px; padding: 12px 18px; }
+  #enviar { flex: 0 0 46px; height: 46px; border-radius: 50%; background: var(--azul); color: #fff; display: grid; place-items: center; }
+  #enviar.grabando { background: #c54b4b; }
+
+  dialog { border: 0; border-radius: 12px; padding: 22px; width: min(420px, 94vw); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  dialog::backdrop { background: rgba(20,30,50,.45); }
+  dialog label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; }
+  #aviso { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--texto); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 60; }
+  @media (max-width: 720px) { .layout { padding: 18px 12px 32px; } }
+</style>
+</head>
+<body>
+<div class="fondo"><div class="circulo c1"></div><div class="circulo c2"></div><div class="circulo c3"></div></div>
+
+<div class="layout">
+  <header>
+    <div class="marca">
+      <img src="/recursos/logo/Imagotipo_ThermoAir.svg" alt="ThermoAir" class="logo">
+      <p class="marca-sub">Thermo Ia</p>
+    </div>
+    <div class="acciones">
+      <span id="quien"></span>
+      <a class="btn-top" href="/inicio.html">Inicio</a>
+      <a class="btn-top" href="/pendientes.html">Pendientes</a>
+      <button class="btn-top" id="salir">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <section class="thermoia">
+    <div class="fila">
+      <h2>Asistente Thermo Ia</h2>
+      <div class="acciones" style="gap:8px">
+        <span class="pildora" id="contadorTokens">Sesión: 0 tokens</span>
+        <button class="suave" id="btnLimpiarChat" type="button">Limpiar</button>
+        <button class="suave" id="btnAjustes" type="button">Ajustes</button>
+      </div>
+    </div>
+
+    <div id="mensajes" class="chat-log" role="log" aria-live="polite"></div>
+
+    <div class="sugerencias" id="sugerencias">
+      <button class="chip" type="button" data-prompt="Que acoples tenemos disponibles?">Acoples</button>
+      <button class="chip" type="button" data-prompt="Resume el stock bajo y ultimos movimientos de almacen">Stock y almacen</button>
+      <button class="chip" type="button" data-prompt="Muestra visitas recientes de buses y pendientes activos">Buses y pendientes</button>
+    </div>
+
+    <div class="escribir">
+      <textarea id="texto" maxlength="1200" placeholder="Pregúntame algo o dictame..."></textarea>
+      <button id="enviar" type="button" aria-label="Grabar voz"></button>
+    </div>
+  </section>
+</div>
+
+<dialog id="modalAjustes">
+  <form method="dialog" id="formAjustes">
+    <h2>Ajustes de Thermo Ia</h2>
+    <label>Nivel de detalle</label>
+    <select name="detalle">
+      <option value="corto">Corto</option>
+      <option value="normal" selected>Normal</option>
+      <option value="tecnico">Técnico</option>
+    </select>
+    <label>Máximo de filas por consulta</label>
+    <select name="limite">
+      <option value="5">5</option>
+      <option value="10" selected>10</option>
+      <option value="25">25</option>
+    </select>
+    <div class="fila" style="margin:16px 0 0">
+      <button type="button" class="suave" onclick="this.closest('dialog').close()">Cerrar</button>
+      <button type="submit" class="principal" value="si">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="aviso" hidden></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const SVG_MIC = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`;
+const SVG_SEND = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+const SVG_STOP = `<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`;
+
+const FRASES_CARGA = [
+  "Buscando en bodega",
+  "Levantando alternadores",
+  "Envasando químicos",
+  "Colocándome guantes",
+  "Rascándome la cabeza",
+  "Revisando estantes de acoples",
+  "Consultando la libreta del taller"
+];
+
+const estadoAsistente = { usuario: "", tokensSesion: 0, consultasTotales: 0, ajustes: { detalle: "normal", limite: "10" } };
+let saludoMostrado = false;
+
+function primerNombre(nombre) {
+  return String(nombre || "").trim().split(/\s+/)[0] || "";
+}
+
+function saludarSiCorresponde() {
+  if (saludoMostrado) return;
+  saludoMostrado = true;
+  const nom = primerNombre(estadoAsistente.usuario);
+  agregarMensaje("ia", nom ? `Hola ${nom}, ¿qué necesitas hoy?` : "Hola, ¿qué necesitas hoy?", "Listo");
+}
+
+function avisar(t) {
+  $("aviso").textContent = t;
+  $("aviso").hidden = false;
+  clearTimeout(avisar.t);
+  avisar.t = setTimeout(() => { $("aviso").hidden = true; }, 3500);
+}
+
+async function api(url, method = "GET", body) {
+  const r = await fetch("/api" + url, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: body !== undefined ? JSON.stringify(body) : undefined
+  });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401) location.href = "/index.html";
+  if (!r.ok) throw new Error(d.error || "Error en el servidor.");
+  return d;
+}
+
+function crearTablaInteractiva(tabla) {
+  if (!tabla?.filas?.length || !tabla?.columnas?.length) return null;
+  const cols = tabla.columnas.map((c) => ({ ...c, checked: c.defaultSelected !== false }));
+  const filasChecked = tabla.filas.map(() => true);
+
+  const box = document.createElement("div");
+  box.className = "tabla-box";
+
+  const barra = document.createElement("div");
+  barra.className = "tabla-barra";
+
+  const picks = document.createElement("div");
+  picks.className = "cols-pick";
+  const lblCols = document.createElement("span");
+  lblCols.textContent = "Columnas:";
+  lblCols.style.fontWeight = "700";
+  picks.appendChild(lblCols);
+
+  cols.forEach((c, i) => {
+    const lbl = document.createElement("label");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = c.checked;
+    cb.onchange = () => { cols[i].checked = cb.checked; renderCuerpo(); };
+    lbl.append(cb, c.label);
+    picks.appendChild(lbl);
+  });
+
+  const btnCopiar = document.createElement("button");
+  btnCopiar.type = "button";
+  btnCopiar.className = "suave";
+  btnCopiar.textContent = "Copiar selección";
+
+  barra.append(picks, btnCopiar);
+
+  const scroll = document.createElement("div");
+  scroll.className = "tabla-scroll";
+  const tbl = document.createElement("table");
+  const thead = document.createElement("thead");
+  const tbody = document.createElement("tbody");
+  tbl.append(thead, tbody);
+  scroll.appendChild(tbl);
+  box.append(barra, scroll);
+
+  function renderCuerpo() {
+    const activas = cols.filter((c) => c.checked);
+    const trH = document.createElement("tr");
+    const thAll = document.createElement("th");
+    thAll.className = "check-col";
+    const cbAll = document.createElement("input");
+    cbAll.type = "checkbox";
+    cbAll.checked = filasChecked.every(Boolean);
+    cbAll.onchange = () => {
+      filasChecked.fill(cbAll.checked);
+      renderCuerpo();
+    };
+    thAll.appendChild(cbAll);
+    trH.appendChild(thAll);
+    activas.forEach((c) => {
+      const th = document.createElement("th");
+      th.textContent = c.label;
+      trH.appendChild(th);
+    });
+    thead.replaceChildren(trH);
+
+    const frag = document.createDocumentFragment();
+    tabla.filas.forEach((fila, rIdx) => {
+      const tr = document.createElement("tr");
+      const tdC = document.createElement("td");
+      tdC.className = "check-col";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = filasChecked[rIdx];
+      cb.onchange = () => { filasChecked[rIdx] = cb.checked; cbAll.checked = filasChecked.every(Boolean); };
+      tdC.appendChild(cb);
+      tr.appendChild(tdC);
+
+      activas.forEach((c) => {
+        const td = document.createElement("td");
+        td.textContent = fila[c.key] ?? "";
+        tr.appendChild(td);
+      });
+      frag.appendChild(tr);
+    });
+    tbody.replaceChildren(frag);
+  }
+
+  btnCopiar.onclick = async () => {
+    const activas = cols.filter((c) => c.checked);
+    const seleccionadas = tabla.filas.filter((_, i) => filasChecked[i]);
+    if (!activas.length || !seleccionadas.length) return avisar("Marca al menos una fila y una columna.");
+    const tsv = [
+      activas.map((c) => c.label).join("\t"),
+      ...seleccionadas.map((f) => activas.map((c) => String(f[c.key] ?? "")).join("\t"))
+    ].join("\n");
+    await navigator.clipboard.writeText(tsv);
+    avisar(`Copiadas ${seleccionadas.length} filas para pegar.`);
+  };
+
+  renderCuerpo();
+  return box;
+}
+
+function agregarMensaje(rol, texto, meta = "", tabla = null) {
+  const div = document.createElement("div");
+  div.className = `msg ${rol === "usuario" ? "usuario" : "ia"}`;
+
+  const body = document.createElement("div");
+  body.className = "msg-texto";
+  body.textContent = texto;
+  div.appendChild(body);
+
+  const tblEl = rol !== "usuario" ? crearTablaInteractiva(tabla) : null;
+  if (tblEl) div.appendChild(tblEl);
+
+  if (meta) {
+    const span = document.createElement("span");
+    span.className = "msg-meta";
+    span.textContent = meta;
+    div.appendChild(span);
+  }
+  $("mensajes").appendChild(div);
+  $("mensajes").scrollTop = $("mensajes").scrollHeight;
+  return div;
+}
+
+function mostrarCargando() {
+  let idx = Math.floor(Math.random() * FRASES_CARGA.length);
+  const div = document.createElement("div");
+  div.className = "msg ia";
+  div.innerHTML = `<div class="cargando"><span id="fraseCarga">${FRASES_CARGA[idx]}</span><span class="puntos"></span></div>`;
+  $("mensajes").appendChild(div);
+  $("mensajes").scrollTop = $("mensajes").scrollHeight;
+
+  const timer = setInterval(() => {
+    idx = (idx + 1) % FRASES_CARGA.length;
+    const el = div.querySelector("#fraseCarga");
+    if (el) el.textContent = FRASES_CARGA[idx];
+  }, 1400);
+
+  return () => { clearInterval(timer); div.remove(); };
+}
+
+window.ThermoAirAsistente = window.ThermoAirAsistente || {
+  async enviarConsulta(texto) {
+    return api("/asistente", "POST", {
+      texto,
+      usuario_nombre: primerNombre(estadoAsistente.usuario),
+      ajustes: estadoAsistente.ajustes
+    });
+  }
+};
+
+async function enviar() {
+  const texto = $("texto").value.trim();
+  if (!texto) return;
+
+  $("enviar").disabled = true;
+  $("texto").value = "";
+  boton();
+  agregarMensaje("usuario", texto);
+  const quitarCarga = mostrarCargando();
+
+  try {
+    const r = await window.ThermoAirAsistente.enviarConsulta(texto);
+    const tokens = Number(r.tokens_usados ?? r.tokens ?? 0) || 0;
+    estadoAsistente.tokensSesion += tokens;
+    estadoAsistente.consultasTotales += Number(r.consultas_sql ?? 1) || 1;
+    $("contadorTokens").textContent = `Sesión: ${estadoAsistente.tokensSesion} tokens`;
+
+    quitarCarga();
+    agregarMensaje("ia", r.respuesta || "Sin respuesta.", `${tokens} tokens`, r.tabla || null);
+  } catch (e) {
+    quitarCarga();
+    $("texto").value = texto;
+    agregarMensaje("ia", `No pude completar eso: ${e.message}`, "0 tokens");
+    avisar(e.message);
+  } finally {
+    $("enviar").disabled = false;
+    boton();
+  }
+}
+
+const Voz = window.SpeechRecognition || window.webkitSpeechRecognition;
+let voz = null, escuchando = false;
+
+function boton() {
+  const hay = $("texto").value.trim();
+  $("enviar").innerHTML = voz ? SVG_STOP : hay ? SVG_SEND : SVG_MIC;
+  $("enviar").setAttribute("aria-label", voz ? "Detener" : hay ? "Enviar" : "Grabar voz");
+  $("enviar").classList.toggle("grabando", Boolean(voz));
+}
+
+function escuchar() {
+  const previo = $("texto").value.trim();
+  voz = new Voz();
+  voz.lang = "es-CO";
+  voz.continuous = true;
+  voz.interimResults = true;
+  voz.onresult = (e) => {
+    const dicho = [...e.results].map((r) => r[0].transcript.trim()).join(" ");
+    $("texto").value = [previo, dicho].filter(Boolean).join(" ");
+    boton();
+  };
+  voz.onerror = (e) => {
+    if (["no-speech", "aborted"].includes(e.error)) return;
+    escuchando = false;
+    avisar("Micrófono: " + e.error);
+  };
+  voz.onend = () => { if (escuchando) return escuchar(); voz = null; boton(); };
+  voz.start();
+  boton();
+}
+
+$("enviar").onclick = () => (voz ? (escuchando = false, voz.stop()) : $("texto").value.trim() ? enviar() : Voz ? (escuchando = true, escuchar()) : avisar("Usa Chrome o Edge para dictar."));
+$("texto").oninput = boton;
+$("texto").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!$("enviar").disabled && !voz) enviar(); } };
+
+$("btnLimpiarChat").onclick = () => {
+  $("mensajes").innerHTML = "";
+  saludoMostrado = false;
+  saludarSiCorresponde();
+};
+$("btnAjustes").onclick = () => $("modalAjustes").showModal();
+$("formAjustes").onsubmit = (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  estadoAsistente.ajustes = { detalle: data.detalle, limite: data.limite };
+  $("modalAjustes").close();
+  avisar("Ajustes guardados.");
+};
+$("sugerencias").onclick = (e) => {
+  const chip = e.target.closest("[data-prompt]");
+  if (!chip) return;
+  $("texto").value = chip.dataset.prompt;
+  boton();
+  $("texto").focus();
+};
+$("salir").onclick = async () => { await fetch("/api/logout", { method: "POST" }); location.href = "/index.html"; };
+
+(async () => {
+  try {
+    const s = await api("/sesion");
+    estadoAsistente.usuario = s.nombre || s.usuario || "";
+    $("quien").textContent = estadoAsistente.usuario;
+  } catch {}
+  saludarSiCorresponde();
+})();
+
+boton();
+setTimeout(saludarSiCorresponde, 700);
+</script>
+<script src="/thermoia/asistente.js" defer></script>
+</body>
+</html>
