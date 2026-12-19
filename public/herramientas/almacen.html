@@ -24,14 +24,14 @@
   .marca-subtitulo { font:700 13.5px "Plus Jakarta Sans",sans-serif; color:rgba(255,255,255,.88); }
   .btn-top { color:#fff; text-decoration:none; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22); border-radius:5px; padding:8px 16px; font:600 12.5px "Plus Jakarta Sans",sans-serif; }
   .btn-top:hover { background:rgba(255,255,255,.16); }
+  .acciones { display:flex; align-items:center; gap:12px; }
+  #quien { color:rgba(255,255,255,.88); font:600 12.5px "Plus Jakarta Sans",sans-serif; }
 
   button, input { font:inherit; color:inherit; }
   button { cursor:pointer; border:0; border-radius:6px; font-weight:600; transition:background .15s, color .15s, opacity .15s; }
   button:disabled { opacity:.6; cursor:default; }
   input { width:100%; padding:9px 12px; border:1px solid var(--borde); border-radius:6px; background:#fff; }
   input:focus { outline:none; border-color:var(--azul); box-shadow:0 0 0 3px rgba(30,53,94,.12); }
-  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
-  input[type=number] { -moz-appearance:textfield; }
 
   .btn-sal, .btn-ing, .suave { padding:9px 16px; white-space:nowrap; }
   .btn-sal, .btn-ing { color:#fff; }
@@ -93,16 +93,25 @@
   tr.dia small { float:right; color:var(--muted); font-weight:600; font-size:11.5px; }
   .hora { color:var(--muted); font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
   .p-d { font-weight:600; line-height:1.3; }
+  .prod-l { display:flex; gap:8px; align-items:baseline; }
+  .prod-l .cod-azul { white-space:nowrap; font-size:11.5px; }
   .meta { font-size:11.5px; color:var(--muted); margin-top:1px; }
   .tag { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:99px; background:#fef3c7; color:#92400e; }
   .qty { font-weight:700; font-variant-numeric:tabular-nums; }
   .qty.s { color:var(--sal); } .qty.i { color:var(--ing); }
   .vacio { text-align:center; color:var(--muted); padding:36px 12px !important; }
   .acc { width:46px; text-align:right; }
-  .btn-del { padding:4px 7px; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; display:inline-flex; opacity:.55; }
-  tr.mov:hover .btn-del, .btn-del:focus { opacity:1; }
-  .btn-del svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .btn-mas { background:none; color:var(--muted); width:30px; height:28px; font-size:18px; line-height:1; padding:0; border-radius:6px; }
+  .btn-mas:hover, .btn-mas.on { background:#eaf0fa; color:var(--azul); }
   .feed { display:none; }
+
+  /* Menú de acciones */
+  #menuAcc { position:fixed; z-index:62; min-width:140px; background:#fff; border:1px solid #cbd5e1; border-radius:9px; box-shadow:0 16px 36px -8px rgba(15,23,42,.35); padding:4px; display:flex; flex-direction:column; animation:pop .12s ease both; }
+  #menuAcc button { background:none; text-align:left; padding:8px 10px; font-weight:600; border-radius:5px; display:flex; align-items:center; gap:8px; color:var(--texto); }
+  #menuAcc button:hover { background:#eaf0fa; color:var(--azul); }
+  #menuAcc button.del { color:#be123c; }
+  #menuAcc button.del:hover { background:#fff1f2; color:#be123c; }
+  #menuAcc svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
   /* Animaciones de carga */
   .sk { display:block; height:11px; border-radius:5px; background:linear-gradient(90deg,#eef2f6 25%,#e0e7ef 37%,#eef2f6 63%); background-size:400% 100%; animation:shim 1.3s ease infinite; }
@@ -153,9 +162,7 @@
   .lote .ico-btn:hover { background:#dce6f7; }
   .lote .rm { background:#fff1f2; color:#be123c; padding:4px 7px; display:inline-flex; align-items:center; }
   .lote .rm:hover { background:#ffe4e6; }
-  .lote svg, .btn-edit svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  .btn-edit { padding:4px 7px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; display:inline-flex; align-items:center; margin-right:4px; }
-  .btn-edit:hover { background:#dbeafe; }
+  .lote svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .cod-azul { color:#1d4ed8; font-weight:700; font-variant-numeric:tabular-nums; }
   .dos { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .dos.solo { grid-template-columns:1fr; }
@@ -205,7 +212,7 @@
     .msg-foot { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:6px; font-size:12px; color:#334155; align-items:center; }
     .msg-foot i { font-style:normal; color:var(--muted); font-size:11px; margin-right:3px; }
     .msg-foot .hora { margin-left:auto; font-size:11.5px; }
-    .msg .btn-del { opacity:1; padding:3px 6px; }
+    #quien { display:none; }
     #pop { left:0 !important; right:0; bottom:0; top:auto !important; width:100%; max-height:70dvh; border-radius:14px 14px 0 0; padding:14px; }
     #popBack { background:rgba(11,22,42,.45); }
     dialog { width:100vw; max-width:100vw; margin:auto 0 0; border-radius:14px 14px 0 0; max-height:94dvh; overflow-y:auto; }
@@ -226,7 +233,7 @@
       <img src="/recursos/logo/Imagotipo_ThermoAir.svg" alt="ThermoAir" class="logo">
       <p class="marca-subtitulo">Almacén</p>
     </div>
-    <a class="btn-top" href="/inicio.html">Inicio</a>
+    <div class="acciones"><span id="quien"></span><a class="btn-top" href="/inicio.html">Inicio</a></div>
   </header>
 
   <main class="caja" id="caja">
@@ -269,6 +276,7 @@
 
 <div id="popBack" hidden></div>
 <div id="pop" hidden></div>
+<div id="menuAcc" hidden></div>
 
 <!-- NUEVO MOVIMIENTO -->
 <dialog id="modal">
@@ -278,13 +286,13 @@
     <label style="margin-top:6px">Producto</label>
     <div class="fila-prod">
       <div class="combo" id="pWrap">
-        <input class="combo-inp" id="pInp" placeholder="Código o descripción...">
+        <input class="combo-inp" id="pInp" placeholder="Descripción o código...">
         <span class="badge" id="pBadge" hidden></span>
         <div class="combo-list" id="pList"></div>
       </div>
       <div class="stepper">
         <button type="button" id="qMenos" aria-label="Restar">−</button>
-        <input id="qInp" type="number" step="0.01" min="0.01" value="1" inputmode="decimal">
+        <input id="qInp" type="text" value="1" inputmode="decimal" autocomplete="off">
         <button type="button" id="qMas" aria-label="Sumar">+</button>
       </div>
       <button type="button" class="suave" id="bAdd">+ Agregar</button>
@@ -351,9 +359,21 @@ const LOGIN_URL = "/index.html";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const norm = (v) => String(v ?? "").trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
-const numVal = (v) => { const n = Number(String(v ?? "").trim().replace(",", ".")); return Number.isFinite(n) ? n : 0; };
+
+/* ---------------- CANTIDADES ----------------
+   Visualmente se escribe y muestra con coma (1,5).
+   Internamente siempre es un Number con punto (1.5) y así viaja al servidor. */
+function numVal(v) {
+  if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+  let s = String(v ?? "").trim().replace(/\s+/g, "");
+  if (!s) return 0;
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");   // coma = decimal; puntos = miles
+  const n = Number(s);
+  return Number.isFinite(n) ? n : 0;
+}
 const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
 const fmtN = (n) => Number(n).toLocaleString("es-CO", { maximumFractionDigits: 2 });
+const aIn = (n) => String(round2(n)).replace(".", ",");   // número -> texto con coma para el campo
 
 const hoy = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota" }).format(new Date());
 const sumar = (f, d) => { const t = new Date(f + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 10); };
@@ -391,7 +411,6 @@ async function api(url, opt = {}) {
 }
 
 /* ---------------- ESTADO ---------------- */
-// Por defecto: Salidas y "Hoy". El catálogo (productos, técnicos, buses) NO se carga aquí: se pide al abrir el modal.
 const S = { vista: "salidas", desde: hoy(), hasta: hoy(), q: "", col: {}, datos: [], carga: true, prods: null, pItems: null, tItems: null, vItems: null };
 
 const VISTAS = {
@@ -407,13 +426,16 @@ const TITULO = { producto: "Producto", receptor: "Receptor", vehiculo: "Vehícul
 
 const esSalidaTipo = (t) => { const x = String(t || "").toUpperCase(); return ["SALIDA","RETIRO","CONSUMO","BAJA","DEVOLUCION_PROVEEDOR"].includes(x) || ["SALIDA","RETIRO","BAJA"].some((k) => x.includes(k)); };
 const nombreCol = (c) => String([c?.nombre, c?.apellido].filter(Boolean).join(" ").trim() || c?.usuario || `ID ${c?.id}`).toUpperCase();
+// Texto de un producto: primero nombre, después código
+const etiquetaProd = (p) => [p?.descripcion, p?.codigo].filter(Boolean).join(" · ").toUpperCase();
 
 function prep(m) {
   const tipo = String(m.tipo_movimiento || "").toUpperCase();
   const especial = tipo !== "SALIDA" && tipo !== "INGRESO";
+  m.cantidad = numVal(m.cantidad);
   m._ing = !esSalidaTipo(tipo);
   m._etiqueta = especial ? tipo.replace(/_/g, " ") : "";
-m._desc = (m.descripcion || "Producto").toUpperCase();
+  m._desc = (m.descripcion || "Producto").toUpperCase();
   m._cod = String(m.codigo || "").toUpperCase();
   m._receptor = especial ? m._etiqueta : (m.colaborador_nombre || m.observacion || "—").toUpperCase();
   m._resp = (m.registrado_por_nombre || m.colaborador_nombre || "—").toUpperCase();
@@ -422,7 +444,7 @@ m._desc = (m.descripcion || "Producto").toUpperCase();
   return m;
 }
 
-/* ---------------- CARGA (solo los movimientos del rango visible) ---------------- */
+/* ---------------- CARGA ---------------- */
 async function cargar({ silent = false } = {}) {
   S.ctl?.abort();
   const ctl = (S.ctl = new AbortController());
@@ -431,6 +453,7 @@ async function cargar({ silent = false } = {}) {
   try {
     const d = await api("/api/almacen?" + new URLSearchParams({ desde: S.desde, hasta: S.hasta }), { signal: ctl.signal });
     S.desde = d.desde || S.desde; S.hasta = d.hasta || S.hasta;
+    if (d.yo) $("quien").textContent = d.yo;
     S.datos = (d.movimientos || []).map(prep);
     S.carga = false; syncFechas(); pintar(true);
   } catch (e) {
@@ -457,7 +480,7 @@ function agrupar(lista) {
 }
 
 const skTabla = (n) => Array.from({ length: n }, (_, i) => `<tr class="skr"><td><i class="sk" style="width:62px"></i></td>
-  <td><i class="sk" style="width:${74 - (i % 3) * 12}%"></i><i class="sk" style="width:26%;height:8px;margin-top:7px"></i></td>
+  <td><i class="sk" style="width:${74 - (i % 3) * 12}%"></i></td>
   <td><i class="sk" style="width:34px;margin-left:auto"></i></td><td><i class="sk" style="width:${70 - (i % 2) * 15}%"></i></td><td><i class="sk" style="width:58%"></i></td><td></td></tr>`).join("");
 const skFeed = (n) => Array.from({ length: n }, (_, i) => `<div class="msg"><div class="msg-top"><div style="flex:1"><i class="sk" style="width:${78 - (i % 3) * 12}%"></i><i class="sk" style="width:30%;height:8px;margin-top:7px"></i></div><i class="sk" style="width:34px"></i></div>
   <div class="msg-foot"><i class="sk" style="width:38%;height:9px"></i><i class="sk" style="width:24%;height:9px"></i></div></div>`).join("");
@@ -497,7 +520,7 @@ function pintar(anim = false) {
     $("feed").innerHTML = `<div class="vacio" style="text-align:center;color:var(--muted);padding:36px 8px">${vacio}</div>`;
     return;
   }
-  const n = v.cols.length + 1, signo = ing ? "+" : "−", cls = ing ? "i" : "s";
+  const n = v.cols.length + 1, cls = ing ? "i" : "s";
   let t = "", f = "", i = 0;
   for (const d of dias) {
     const rd = `${d.items.length} ${d.items.length === 1 ? v.singular : v.plural} · ${fmtN(d.uds)} uds`;
@@ -507,13 +530,13 @@ function pintar(anim = false) {
       const st = `style="--i:${Math.min(i++, 14)}"`;
       const tag = m._etiqueta ? ` <span class="tag">${esc(m._etiqueta)}</span>` : "";
       const c4 = ing ? m._resp : m._receptor, c5 = m._ref;
-const edit = (m.id != null && !ing) ? `<button type="button" class="btn-edit" data-edit="${Number(m.id)}" aria-label="Editar">${ICON_EDIT}</button>` : "";
-      const del = m.id != null ? `<button type="button" class="btn-del" data-del="${Number(m.id)}" aria-label="Eliminar">${ICON_TRASH}</button>` : "";
+      const mas = m.id != null ? `<button type="button" class="btn-mas" data-menu="${Number(m.id)}" aria-label="Acciones">⋯</button>` : "";
+      const prod = `<div class="prod-l"><span class="p-d">${esc(m._desc)}${tag}</span>${m._cod ? `<span class="cod-azul">${esc(m._cod)}</span>` : ""}</div>`;
       t += `<tr class="mov" ${st}><td class="hora">${hora12(m.hora)}</td>
-        <td><div class="p-d">${esc(m._desc)}</div>${m._cod ? `<div class="meta"><span class="cod-azul">${esc(m._cod)}</span></div>` : ""}</td>
-        <td class="num qty ${cls}">${signo}${fmtN(m.cantidad)}</td><td>${esc(c4)}</td><td>${esc(c5)}</td><td class="acc">${edit}${del}</td></tr>`;
-      f += `<div class="msg" ${st}><div class="msg-top"><div><div class="p-d">${esc(m._desc)}${tag}</div>${m._cod ? `<div class="meta"><span class="cod-azul">${esc(m._cod)}</span></div>` : ""}</div>
-        <div style="display:flex;gap:8px;align-items:center"><span class="qty ${cls}">${signo}${fmtN(m.cantidad)}</span>${edit}${del}</div></div>
+        <td>${prod}</td>
+        <td class="num qty ${cls}">${fmtN(m.cantidad)}</td><td>${esc(c4)}</td><td>${esc(c5)}</td><td class="acc">${mas}</td></tr>`;
+      f += `<div class="msg" ${st}><div class="msg-top"><div>${prod}</div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="qty ${cls}">${fmtN(m.cantidad)}</span>${mas}</div></div>
         <div class="msg-foot"><span><i>${ing ? "Resp." : "Recibe"}</i>${esc(c4)}</span><span><i>${ing ? "Factura" : "Vehículo"}</i>${esc(c5)}</span><span class="hora">${hora12(m.hora)}</span></div></div>`;
     }
   }
@@ -531,7 +554,7 @@ document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => {
   document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("activa", x === b));
   const keys = VISTAS[S.vista].cols.filter((c) => c.f).map((c) => c.k);
   for (const k of Object.keys(S.col)) if (!keys.includes(k)) delete S.col[k];
-  moverBarra(); pintar(true);
+  cerrarMenu(); moverBarra(); pintar(true);
 }));
 window.addEventListener("resize", moverBarra);
 
@@ -548,7 +571,7 @@ function cambioFechas(desde, hasta) {
   if (difDias(desde, hasta) > MAX_DIAS) { desde = sumar(hasta, -MAX_DIAS); avisar("El rango máximo es de 3 meses."); }
   if (desde === S.desde && hasta === S.hasta) return syncFechas();
   S.desde = desde; S.hasta = hasta; syncFechas();
-  S.datos = []; S.carga = true; pintar();   // feedback inmediato (skeleton)
+  S.datos = []; S.carga = true; pintar();
   clearTimeout(tFecha); tFecha = setTimeout(cargar, 250);
 }
 $("fDesde").onchange = () => cambioFechas($("fDesde").value, S.hasta);
@@ -582,11 +605,36 @@ function abrirFiltro(k, ancla) {
 }
 $("popBack").onclick = cerrarPop;
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("pop").hidden) cerrarPop(); });
+
+/* ---------------- MENÚ DE ACCIONES (⋯) ---------------- */
+function cerrarMenu() {
+  $("menuAcc").hidden = true;
+  document.querySelectorAll(".btn-mas.on").forEach((b) => b.classList.remove("on"));
+}
+function abrirMenu(b) {
+  const id = Number(b.dataset.menu), m = S.datos.find((x) => Number(x.id) === id); if (!m) return;
+  const menu = $("menuAcc");
+  menu.dataset.id = b.dataset.menu;
+  menu.innerHTML = (m._ing ? "" : `<button type="button" data-edit="${id}">${ICON_EDIT}Editar</button>`)
+    + `<button type="button" class="del" data-del="${id}">${ICON_TRASH}Eliminar</button>`;
+  menu.hidden = false; b.classList.add("on");
+  const r = b.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+  menu.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + "px";
+  menu.style.top = (r.bottom + h + 8 > window.innerHeight ? r.top - h - 4 : r.bottom + 4) + "px";
+}
+document.addEventListener("scroll", cerrarMenu, true);
+window.addEventListener("resize", cerrarMenu);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarMenu(); });
+
 document.addEventListener("click", (e) => {
+  const mn = e.target.closest("[data-menu]");
+  const mismo = !$("menuAcc").hidden && mn && $("menuAcc").dataset.id === mn.dataset.menu;
+  cerrarMenu();
+  if (mn) { if (!mismo) abrirMenu(mn); return; }
   const f = e.target.closest("[data-f]"); if (f) return abrirFiltro(f.dataset.f, f);
   const x = e.target.closest("[data-x]"); if (x) { delete S.col[x.dataset.x]; return pintar(); }
   if (e.target.id === "limpiar") { S.col = {}; return pintar(); }
-const ed = e.target.closest("[data-edit]"); if (ed) return editarSalida(Number(ed.dataset.edit));
+  const ed = e.target.closest("[data-edit]"); if (ed) return editarSalida(Number(ed.dataset.edit));
   const d = e.target.closest("[data-del]"); if (d) pedirBorrar(Number(d.dataset.del));
 });
 
@@ -595,7 +643,7 @@ let borrarId = null;
 function pedirBorrar(id) {
   const m = S.datos.find((x) => Number(x.id) === id); if (!m) return;
   borrarId = id;
-  $("borrarTxt").textContent = `${m._desc} (${m._ing ? "+" : "−"}${fmtN(m.cantidad)}). Se revertirá su efecto en el stock.`;
+  $("borrarTxt").textContent = `${m._desc} (${fmtN(m.cantidad)} uds). Se revertirá su efecto en el stock.`;
   $("mBorrar").showModal();
 }
 $("bNo").onclick = () => $("mBorrar").close();
@@ -609,7 +657,6 @@ $("bSi").onclick = async function () {
 };
 
 /* ---------------- COMBOBOX ---------------- */
-// getItems() devuelve null mientras el catálogo está cargando.
 function combo(inp, list, getItems, onPick, onType, manual = false) {
   let idx = -1, cache = [];
   const draw = (f = "") => {
@@ -642,13 +689,12 @@ function combo(inp, list, getItems, onPick, onType, manual = false) {
   return { draw, close, abierto: () => list.classList.contains("abierto") };
 }
 
-// Una selección se comporta como una sola "palabra": un solo borrar la elimina completa
 function ficha(inp, haySel, limpiar) {
   inp.addEventListener("keydown", (e) => { if (haySel() && (e.key === "Backspace" || e.key === "Delete")) { e.preventDefault(); e.stopImmediatePropagation(); limpiar(); } }, true);
   inp.addEventListener("beforeinput", (e) => { if (haySel() && String(e.inputType).startsWith("delete")) { e.preventDefault(); limpiar(); } });
 }
 
-/* ---------------- CATÁLOGOS (se piden al abrir el modal, una sola vez) ---------------- */
+/* ---------------- CATÁLOGOS ---------------- */
 const cat = {};
 const pedir = (k, url, fn) => (cat[k] ??= api(url).then(fn).catch((e) => { delete cat[k]; throw e; }));
 const item = (label, code, raw, fill) => ({ label, code, raw, fill, h: norm(label + " " + code) });
@@ -658,7 +704,8 @@ function precargar() {
   return Promise.all([
     pedir("p", "/api/almacen/productos", (d) => {
       S.prods = d.productos || [];
-      S.pItems = S.prods.map((p) => item(String(p.descripcion || "").toUpperCase(), String(p.codigo || "").toUpperCase(), p, `${p.codigo || ""} · ${p.descripcion || ""}`.toUpperCase()));
+      // Lista: nombre primero, código a la derecha; al elegir, el campo queda "NOMBRE · CÓDIGO"
+      S.pItems = S.prods.map((p) => item(String(p.descripcion || "").toUpperCase(), String(p.codigo || "").toUpperCase(), p, etiquetaProd(p)));
     }),
     sal ? pedir("r", "/api/almacen/receptores", (d) => {
       S.tItems = (d.tecnicos || []).map((c) => item(nombreCol(c), "T", c));
@@ -670,7 +717,6 @@ function precargar() {
     }) : null
   ]);
 }
-// Adelanta la descarga cuando el usuario se acerca al botón
 ["pointerenter", "touchstart", "focus"].forEach((ev) => $("btnNuevo").addEventListener(ev, () => precargar().catch(() => {}), { passive: true }));
 
 /* ---------------- MODAL ---------------- */
@@ -689,20 +735,29 @@ function refrescarProd() {
 function limpiarProd() { $("pInp").value = ""; prodSel = null; refrescarProd(); }
 const pCombo = combo($("pInp"), $("pList"), () => S.pItems,
   (p) => { prodSel = p; refrescarProd(); },
-  (v) => { if (prodSel && norm(v) !== norm(`${prodSel.codigo || ""} · ${prodSel.descripcion || ""}`)) { prodSel = null; refrescarProd(); } });
+  (v) => { if (prodSel && norm(v) !== norm(etiquetaProd(prodSel))) { prodSel = null; refrescarProd(); } });
 ficha($("pInp"), () => prodSel, limpiarProd);
 
 function resolverProd() {
   if (prodSel) return prodSel;
   const q = norm($("pInp").value); if (!q || !S.prods) return null;
-  return S.prods.find((p) => norm(p.codigo) === q || norm(`${p.codigo} · ${p.descripcion}`) === q) || null;
+  return S.prods.find((p) => norm(p.codigo) === q || norm(etiquetaProd(p)) === q) || null;
 }
-function paso(d) { $("qInp").value = String(round2(Math.max(0.01, numVal($("qInp").value) + d))); }
+
+/* Campo de cantidad: texto con coma visible; el valor numérico se calcula siempre con numVal() */
+$("qInp").addEventListener("input", function () {
+  let v = this.value.replace(/\./g, ",").replace(/[^0-9,]/g, "");
+  const i = v.indexOf(",");
+  if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/,/g, "");
+  this.value = v;
+});
+$("qInp").addEventListener("focus", function () { this.select(); });
+function paso(d) { $("qInp").value = aIn(Math.max(0.01, numVal($("qInp").value) + d)); }
 $("qMas").onclick = () => paso(1); $("qMenos").onclick = () => paso(-1);
 
 function renderLote() {
   $("tLote").innerHTML = lote.length
-    ? lote.map((i, k) => `<tr><td><span class="cod-azul">${esc(i.prod.codigo)}</span> · ${esc(i.prod.descripcion)}</td><td>${fmtN(i.cant)}</td><td class="acc-lote"><button type="button" class="ico-btn" data-edl="${k}" aria-label="Editar">${ICON_EDIT}</button><button type="button" class="rm" data-rm="${k}" aria-label="Quitar">${ICON_TRASH}</button></td></tr>`).join("")
+    ? lote.map((i, k) => `<tr><td>${esc(String(i.prod.descripcion || "").toUpperCase())} · <span class="cod-azul">${esc(String(i.prod.codigo || "").toUpperCase())}</span></td><td>${fmtN(i.cant)}</td><td class="acc-lote"><button type="button" class="ico-btn" data-edl="${k}" aria-label="Editar">${ICON_EDIT}</button><button type="button" class="rm" data-rm="${k}" aria-label="Quitar">${ICON_TRASH}</button></td></tr>`).join("")
     : `<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:14px">Sin ítems agregados.</td></tr>`;
 }
 $("tLote").onclick = (e) => {
@@ -711,8 +766,8 @@ $("tLote").onclick = (e) => {
     const k = +ed.dataset.edl, it = lote[k]; if (!it) return;
     lote.splice(k, 1);
     prodSel = it.prod;
-    $("pInp").value = `${it.prod.codigo || ""} · ${it.prod.descripcion || ""}`.toUpperCase();
-    $("qInp").value = String(it.cant);
+    $("pInp").value = etiquetaProd(it.prod);
+    $("qInp").value = aIn(it.cant);
     refrescarProd(); renderLote(); $("qInp").focus();
     return;
   }
@@ -742,8 +797,8 @@ async function editarSalida(id) {
   lote = [];
   const p = (S.prods || []).find((x) => String(x.row_id ?? x.id) === String(m.producto_id) || norm(x.codigo) === norm(m.codigo));
   prodSel = p || { id: m.producto_id, row_id: m.producto_id, codigo: m.codigo || "", descripcion: m.descripcion || "" };
-  $("pInp").value = `${prodSel.codigo || ""} · ${prodSel.descripcion || ""}`.toUpperCase();
-  $("qInp").value = String(Number(m.cantidad) || 1);
+  $("pInp").value = etiquetaProd(prodSel);
+  $("qInp").value = aIn(numVal(m.cantidad) || 1);
   refrescarProd();
 
   const tec = (S.tItems || []).map((x) => x.raw).find((c) => Number(c.id) === Number(m.colaborador_id));
@@ -776,7 +831,6 @@ function refrescarRec() {
 function limpiarRec() { $("rInp").value = ""; recSel = null; refrescarRec(); }
 const rCombo = combo($("rInp"), $("rList"), () => S.tItems, (c) => { recSel = c; refrescarRec(); },
   (v) => { if (recSel && norm(v) !== norm(nombreCol(recSel))) { recSel = null; refrescarRec(); } }, true);
-// pointerdown + preventDefault: el input no pierde el foco, así que la lista no se cierra sola
 $("rT").addEventListener("pointerdown", (e) => {
   e.preventDefault();
   if (rCombo.abierto()) return rCombo.close();
@@ -784,7 +838,7 @@ $("rT").addEventListener("pointerdown", (e) => {
 });
 ficha($("rInp"), () => recSel, limpiarRec);
 
-/* Bus o vehículo: lista con nombre + placa como insignia; al elegir, la placa queda en el cuadro azul */
+/* Bus o vehículo */
 function refrescarVeh() {
   const on = !!vehSel, b = $("vBadge");
   $("vInp").classList.toggle("es-sel", on); $("vWrap").classList.toggle("sel", on);
@@ -821,7 +875,6 @@ function abrirModal() {
   document.activeElement?.blur?.();
 }
 $("btnNuevo").onclick = abrirModal;
-// Solo se cierra con X, Cancelar, Esc o al guardar. Un clic afuera ya NO lo cierra.
 $("mX").onclick = $("mCancel").onclick = () => $("modal").close();
 $("modal").addEventListener("cancel", (e) => { const a = document.querySelector(".combo-list.abierto"); if (a) { e.preventDefault(); a.classList.remove("abierto"); } });
 $("form").addEventListener("keydown", (e) => {
@@ -831,7 +884,7 @@ $("form").addEventListener("keydown", (e) => {
 $("form").onsubmit = async (e) => {
   e.preventDefault();
   const ing = S.vista === "ingresos";
-  if ($("pInp").value.trim() && !agregarItem()) return;   // producto escrito sin agregar
+  if ($("pInp").value.trim() && !agregarItem()) return;
   if (!lote.length) return avisar("Agrega al menos un producto.");
 
   let extra;
@@ -844,12 +897,12 @@ $("form").onsubmit = async (e) => {
       tipo_movimiento: "SALIDA",
       colaborador_id: recSel ? Number(recSel.id) : null,
       observacion: recSel ? null : texto,
-            referencia: recSel && vehSel ? vehSel.referencia : null,
+      referencia: recSel && vehSel ? vehSel.referencia : null,
       visita_id: recSel && vehSel ? (vehSel.visita_id ?? null) : null
     };
   }
 
-const btn = $("mGuardar"), txt = btn.textContent;
+  const btn = $("mGuardar"), txt = btn.textContent;
   btn.disabled = true; btn.classList.add("busy"); btn.textContent = "Guardando...";
   let guardados = 0;
   try {
@@ -860,7 +913,7 @@ const btn = $("mGuardar"), txt = btn.textContent;
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           producto_id: Number(principal.prod.row_id ?? principal.prod.id),
-          cantidad: principal.cant,
+          cantidad: round2(principal.cant),     // Number con punto (1.5)
           colaborador_id: extra.colaborador_id,
           observacion: extra.observacion,
           referencia: extra.referencia,
@@ -871,7 +924,7 @@ const btn = $("mGuardar"), txt = btn.textContent;
         await api("/api/almacen", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...extra, producto_id: Number(it.prod.row_id ?? it.prod.id), cantidad: it.cant, costo_unitario: null })
+          body: JSON.stringify({ ...extra, producto_id: Number(it.prod.row_id ?? it.prod.id), cantidad: round2(it.cant), costo_unitario: null })
         });
       }
       editSalidaId = null;
@@ -879,7 +932,7 @@ const btn = $("mGuardar"), txt = btn.textContent;
     } else {
       for (const it of [...lote]) {
         await api("/api/almacen", { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...extra, producto_id: Number(it.prod.id), cantidad: it.cant, costo_unitario: null }) });
+          body: JSON.stringify({ ...extra, producto_id: Number(it.prod.id), cantidad: round2(it.cant), costo_unitario: null }) });
         lote.shift(); guardados++;
       }
       avisar(`Guardado (${guardados} ${guardados === 1 ? "ítem" : "ítems"}).`, true);
@@ -895,6 +948,8 @@ const btn = $("mGuardar"), txt = btn.textContent;
 syncFechas(); moverBarra();
 document.fonts?.ready.then(moverBarra);
 requestAnimationFrame(() => requestAnimationFrame(() => $("barra").classList.add("anim")));
+fetch("/api/me", { credentials: "same-origin" }).then((r) => (r.ok ? r.json() : null))
+  .then((d) => { const n = d && (d.yo || d.nombre || d.usuario); if (n) $("quien").textContent = n; }).catch(() => {});
 cargar();
 </script>
 <script src="/recursos/menu.js"></script>
