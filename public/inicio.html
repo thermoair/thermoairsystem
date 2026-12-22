@@ -3,40 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f1e38">
+
 <title>ThermoAir | Inicio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
     --azul-oscuro: #0f1e38;
-    --azul: #1e355e;
+    --azul: #203764;
     --azul-hover: #2a487c;
     --acento: #3b82f6;
+
     --texto-principal: #1e293b;
     --texto-secundario: #64748b;
     --borde: #e2e8f0;
+
+    --blanco: #ffffff;
 }
 
-* {
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
     min-height: 100vh;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    color: white;
     overflow-x: hidden;
 }
 
-/* Fondo con múltiples capas geométricas */
+/* =========================
+   FONDO
+========================= */
+
 .fondo {
     position: fixed;
     inset: 0;
-    background: linear-gradient(135deg, #0b162a 0%, #172b4d 50%, #24406e 100%);
+    background: linear-gradient(
+        135deg,
+        #0b162a 0%,
+        #172b4d 50%,
+        #24406e 100%
+    );
     overflow: hidden;
     z-index: 0;
 }
@@ -50,8 +64,12 @@ body {
 .c1 {
     width: 680px;
     height: 680px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+    border: 1px solid rgba(255,255,255,.08);
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,.03),
+        transparent 70%
+    );
     right: -200px;
     top: -220px;
 }
@@ -59,7 +77,7 @@ body {
 .c2 {
     width: 480px;
     height: 480px;
-    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border: 1px dashed rgba(255,255,255,.12);
     right: -100px;
     top: -120px;
 }
@@ -67,8 +85,12 @@ body {
 .c3 {
     width: 520px;
     height: 520px;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+    border: 1px solid rgba(255,255,255,.09);
+    background: radial-gradient(
+        circle,
+        rgba(59,130,246,.08),
+        transparent 70%
+    );
     left: -180px;
     bottom: -180px;
 }
@@ -76,7 +98,7 @@ body {
 .c4 {
     width: 240px;
     height: 240px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255,255,255,.06);
     left: 12%;
     top: 15%;
 }
@@ -84,100 +106,197 @@ body {
 .c5 {
     width: 310px;
     height: 310px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    background: rgba(255, 255, 255, 0.015);
+    border: 1px solid rgba(255,255,255,.05);
+    background: rgba(255,255,255,.015);
     right: 15%;
     bottom: 8%;
 }
 
+/* =========================
+   ESTRUCTURA
+========================= */
+
 .layout {
     position: relative;
     z-index: 1;
+
     max-width: 1140px;
     margin: 0 auto;
-    padding: 36px 24px 48px;
+    padding: 36px 24px 35px;
+
     min-height: 100vh;
+
     display: flex;
     flex-direction: column;
 }
 
-/* Barra superior */
+/* =========================
+   BARRA SUPERIOR
+========================= */
+
 .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+
     padding-bottom: 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-bottom: 1px solid rgba(255,255,255,.12);
 }
 
 .marca {
     display: inline-flex;
     flex-direction: column;
     align-items: flex-start;
-    width: fit-content;
     gap: 4px;
 }
 
 .logo {
     height: 58px;
     width: auto;
-    max-width: none;
     display: block;
-    border: none;
-    outline: none;
-    box-shadow: none;
-    background: transparent;
 }
 
 .marca-subtitulo {
     margin: 0;
     font-size: 12px;
-    line-height: 1.2;
-    color: rgba(255, 255, 255, 0.72);
-    white-space: nowrap;
+    color: rgba(255,255,255,.72);
 }
 
 .btn-salir {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255,255,255,.08);
+    color: white;
+
+    border: 1px solid rgba(255,255,255,.22);
     border-radius: 5px;
+
     padding: 10px 16px;
+
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 12.5px;
     font-weight: 600;
+
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: .2s;
 }
 
 .btn-salir:hover {
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(255,255,255,.17);
 }
 
-/* Encabezado de bienvenida */
+/* =========================
+   BIENVENIDA & SKELETON
+========================= */
+
 .encabezado {
-    margin: 34px 0 28px;
+    margin: 42px 0 32px;
 }
 
 .encabezado h2 {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 28px;
+
+    font-size: clamp(27px, 4vw, 36px);
     font-weight: 800;
-    margin: 0 0 8px;
-    letter-spacing: -0.3px;
+
+    margin: 0 0 12px;
+    letter-spacing: -1px;
+    line-height: 1.2;
 }
 
 .encabezado p {
     margin: 0;
-    font-size: 14.5px;
-    color: rgba(255, 255, 255, 0.78);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: rgba(255,255,255,.72);
 }
 
-/* Cuadrícula de herramientas */
+.nombre-usuario {
+    text-transform: capitalize;
+    color: #93c5fd;
+}
+
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: rgba(255,255,255,.11);
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.18),
+        transparent
+    );
+    animation: shimmer 1.35s infinite;
+}
+
+.skeleton-titulo {
+    width: min(390px, 85vw);
+    height: 40px;
+    margin-bottom: 12px;
+}
+
+.skeleton-subtitulo {
+    width: min(290px, 68vw);
+    height: 20px;
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.bienvenida-real {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity .24s ease, transform .24s ease;
+}
+
+.bienvenida-real.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   MODULOS
+========================= */
+
+.modulos-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 17px;
+}
+
+.modulos-titulo h3 {
+    margin: 0;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    color: rgba(255,255,255,.9);
+}
+
+.modulos-titulo span {
+    font-size: 11px;
+    color: rgba(255,255,255,.5);
+}
+
 .grid-modulos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
 }
 
@@ -185,19 +304,32 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+
+    min-height: 195px;
+
     text-decoration: none;
-    background: #ffffff;
+
+    background: white;
     color: var(--texto-principal);
-    border-radius: 7px;
-    padding: 22px;
+
+    border-radius: 8px;
+    padding: 23px;
+
     border-top: 4px solid var(--azul);
-    box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+    box-shadow: 0 18px 36px -12px rgba(0,0,0,.35);
+
+    transition:
+        transform .22s ease,
+        box-shadow .22s ease,
+        border-color .22s ease;
 }
 
 .tarjeta:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 24px 44px -12px rgba(0, 0, 0, 0.48);
+    transform: translateY(-5px);
+
+    box-shadow: 0 24px 44px -12px rgba(0,0,0,.48);
+
     border-top-color: var(--acento);
 }
 
@@ -205,89 +337,365 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+
+    margin-bottom: 18px;
 }
 
 .icono-caja {
-    width: 42px;
-    height: 42px;
-    border-radius: 6px;
+    width: 45px;
+    height: 45px;
+
+    border-radius: 7px;
+
     background: #eff6ff;
     color: var(--azul);
+
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .icono-caja svg {
-    width: 21px;
-    height: 21px;
+    width: 23px;
+    height: 23px;
+
     stroke: currentColor;
-    stroke-width: 1.9;
+    stroke-width: 1.8;
+
     fill: none;
+
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
-.badge-ia {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 10.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    background: #dbeafe;
-    color: #1d4ed8;
-}
-
 .tarjeta h3 {
     font-family: 'Plus Jakarta Sans', sans-serif;
+
     font-size: 17px;
     font-weight: 700;
-    margin: 0 0 6px;
+
+    margin: 0 0 7px;
+
     color: var(--azul-oscuro);
 }
 
 .tarjeta p {
     margin: 0;
-    font-size: 13px;
-    line-height: 1.5;
+
+    font-size: 12.5px;
+    line-height: 1.6;
+
     color: var(--texto-secundario);
 }
 
 .tarjeta-pie {
-    margin-top: 18px;
-    padding-top: 12px;
+    margin-top: 19px;
+    padding-top: 13px;
+
     border-top: 1px solid #f1f5f9;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 12.5px;
+
+    font-size: 12px;
     font-weight: 700;
+
     color: var(--azul);
 }
 
+.tarjeta-pie span:last-child {
+    font-size: 19px;
+    transition: transform .2s;
+}
+
+.tarjeta:hover .tarjeta-pie span:last-child {
+    transform: translateX(4px);
+}
+
+/* =========================
+   PIE
+========================= */
+
 .pie-pagina {
     margin-top: auto;
-    padding-top: 36px;
+    padding-top: 42px;
+
     text-align: center;
+
+    font-size: 11px;
+    color: rgba(255,255,255,.48);
+}
+
+/* =========================
+   BOTON FLOTANTE IA
+========================= */
+
+.ia-flotante {
+    position: fixed;
+
+    right: 28px;
+    bottom: 27px;
+
+    width: 62px;
+    height: 62px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: linear-gradient(145deg,#3b82f6,#1d4ed8);
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.3),
+        0 0 0 5px rgba(59,130,246,.13);
+
+    z-index: 1000;
+
+    transition: transform .2s, box-shadow .2s;
+}
+
+.ia-flotante:hover {
+    transform: translateY(-4px) scale(1.05);
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.4),
+        0 0 0 7px rgba(59,130,246,.16);
+}
+
+.ia-flotante svg {
+    width: 30px;
+    height: 30px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ia-tooltip {
+    position: absolute;
+
+    right: 74px;
+
+    background: #0f1e38;
+    color: white;
+
+    padding: 9px 13px;
+
+    border-radius: 6px;
+
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.55);
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateX(5px);
+
+    transition: .2s;
+}
+
+.ia-flotante:hover .ia-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* =========================
+   VENTANA IA
+========================= */
+
+.ia-modal {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(4,12,25,.65);
+    backdrop-filter: blur(5px);
+
+    z-index: 2000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.ia-modal.abierto {
+    display: flex;
+}
+
+.ia-ventana {
+    width: min(100%, 1050px);
+    height: min(90vh, 760px);
+
+    background: white;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 25px 80px rgba(0,0,0,.4);
+
+    display: flex;
+    flex-direction: column;
+
+    animation: aparecer .22s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.ia-modal-header {
+    height: 55px;
+    flex-shrink: 0;
+
+    padding: 0 18px;
+
+    background: #0f1e38;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ia-modal-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ia-modal-titulo svg {
+    width: 21px;
+    height: 21px;
+
+    stroke: #93c5fd;
+    fill: none;
+    stroke-width: 1.8;
+}
+
+.ia-cerrar {
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: rgba(255,255,255,.1);
+    color: white;
+
+    font-size: 23px;
+
+    cursor: pointer;
+}
+
+.ia-cerrar:hover {
+    background: rgba(255,255,255,.2);
+}
+
+.ia-contenido {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+}
+
+.ia-contenido iframe {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    display: block;
+    background: white;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 850px) {
+    .grid-modulos {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
 }
 
 @media (max-width: 600px) {
+
     .layout {
-        padding: 24px 18px 36px;
+        padding: 23px 17px 30px;
+    }
+
+    .logo {
+        height: 48px;
+    }
+
+    .encabezado {
+        margin: 34px 0 28px;
     }
 
     .encabezado h2 {
-        font-size: 23px;
+        font-size: 26px;
     }
 
     .grid-modulos {
         grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .tarjeta {
+        min-height: 170px;
+        padding: 19px;
+    }
+
+    .btn-salir {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .ia-flotante {
+        width: 57px;
+        height: 57px;
+
+        right: 17px;
+        bottom: 18px;
+    }
+
+    .ia-modal {
+        padding: 8px;
+    }
+
+    .ia-ventana {
+        height: 94vh;
+        border-radius: 9px;
+    }
+
+    .pie-pagina {
+        padding-bottom: 65px;
     }
 }
 </style>
@@ -295,6 +703,7 @@ body {
 
 <body>
 
+<!-- FONDO -->
 <div class="fondo">
     <div class="circulo c1"></div>
     <div class="circulo c2"></div>
@@ -305,34 +714,61 @@ body {
 
 <div class="layout">
 
+    <!-- BARRA SUPERIOR -->
     <header class="topbar">
-<div class="marca">
+        <div class="marca">
             <img
                 src="/recursos/logo/Imagotipo_ThermoAir.svg"
                 alt="ThermoAir"
                 class="logo"
-            />
+            >
             <p class="marca-subtitulo">Plataforma de Operaciones</p>
         </div>
-        <button class="btn-salir" type="button" onclick="cerrarSesion()">Cerrar sesión</button>
+
+        <button
+            class="btn-salir"
+            type="button"
+            onclick="cerrarSesion()"
+        >
+            Cerrar sesión
+        </button>
     </header>
 
-    <section class="encabezado">
-        <h2>Panel de herramientas</h2>
-        <p>Selecciona el módulo con el que deseas trabajar.</p>
+    <!-- BIENVENIDA PERSONALIZADA -->
+    <section class="encabezado" aria-live="polite">
+        <div id="bienvenidaSkeleton" aria-hidden="true">
+            <div class="skeleton skeleton-titulo"></div>
+            <div class="skeleton skeleton-subtitulo"></div>
+        </div>
+
+        <div id="bienvenidaContenido" class="bienvenida-real" hidden>
+            <h2 id="saludo"></h2>
+            <p id="mensaje-bienvenida"></p>
+        </div>
     </section>
+
+    <!-- MODULOS -->
+    <div class="modulos-titulo">
+        <h3>Módulos de trabajo</h3>
+        <span>6 herramientas disponibles</span>
+    </div>
 
     <main class="grid-modulos">
 
+        <!-- PRODUCTOS -->
         <a class="tarjeta" href="./herramientas/productos.html">
             <div>
                 <div class="tarjeta-top">
                     <div class="icono-caja">
-                        <svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/>
+                            <path d="m3.3 7 8.7 5 8.7-5"/>
+                            <path d="M12 22V12"/>
+                        </svg>
                     </div>
                 </div>
                 <h3>Productos</h3>
-                <p>Catálogo de repuestos, referencias y precios.</p>
+                <p>Catálogo de repuestos, referencias, características y precios.</p>
             </div>
             <div class="tarjeta-pie">
                 <span>Abrir módulo</span>
@@ -340,59 +776,17 @@ body {
             </div>
         </a>
 
-        <a class="tarjeta" href="./herramientas/buses.html">
-            <div>
-                <div class="tarjeta-top">
-                    <div class="icono-caja">
-                        <svg viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
-                    </div>
-                </div>
-                <h3>Buses</h3>
-                <p>Control de unidades, flotas y vehículos registrados.</p>
-            </div>
-            <div class="tarjeta-pie">
-                <span>Abrir módulo</span>
-                <span>→</span>
-            </div>
-        </a>
-
-        <a class="tarjeta" href="./herramientas/trabajos.html">
-            <div>
-                <div class="tarjeta-top">
-                    <div class="icono-caja">
-                        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-                    </div>
-                </div>
-                <h3>Trabajos</h3>
-                <p>Órdenes técnicas, reparaciones y seguimiento operativo.</p>
-            </div>
-            <div class="tarjeta-pie">
-                <span>Abrir módulo</span>
-                <span>→</span>
-            </div>
-        </a>
-
-        <a class="tarjeta" href="./herramientas/servicios.html">
-            <div>
-                <div class="tarjeta-top">
-                    <div class="icono-caja">
-                        <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
-                    </div>
-                </div>
-                <h3>Servicios</h3>
-                <p>Mantenimientos, instalaciones y atención programada.</p>
-            </div>
-            <div class="tarjeta-pie">
-                <span>Abrir módulo</span>
-                <span>→</span>
-            </div>
-        </a>
-
+        <!-- ALMACEN -->
         <a class="tarjeta" href="./herramientas/almacen.html">
             <div>
                 <div class="tarjeta-top">
                     <div class="icono-caja">
-                        <svg viewBox="0 0 24 24"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect x="6" y="10" width="12" height="12"/></svg>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/>
+                            <path d="M6 18h12"/>
+                            <path d="M6 14h12"/>
+                            <rect x="6" y="10" width="12" height="12"/>
+                        </svg>
                     </div>
                 </div>
                 <h3>Almacén</h3>
@@ -404,15 +798,64 @@ body {
             </div>
         </a>
 
+        <!-- BUSES -->
+        <a class="tarjeta" href="./herramientas/buses.html">
+            <div>
+                <div class="tarjeta-top">
+                    <div class="icono-caja">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M8 6v6"/>
+                            <path d="M15 6v6"/>
+                            <path d="M2 12h19.6"/>
+                            <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/>
+                            <circle cx="7" cy="18" r="2"/>
+                            <path d="M9 18h5"/>
+                            <circle cx="16" cy="18" r="2"/>
+                        </svg>
+                    </div>
+                </div>
+                <h3>Buses</h3>
+                <p>Control de unidades, flotas, vehículos y visitas al taller.</p>
+            </div>
+            <div class="tarjeta-pie">
+                <span>Abrir módulo</span>
+                <span>→</span>
+            </div>
+        </a>
+
+        <!-- TRABAJOS -->
+        <a class="tarjeta" href="./herramientas/trabajos.html">
+            <div>
+                <div class="tarjeta-top">
+                    <div class="icono-caja">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                </div>
+                <h3>Trabajos</h3>
+                <p>Gestión de trabajos técnicos, reparaciones y servicios realizados.</p>
+            </div>
+            <div class="tarjeta-pie">
+                <span>Abrir módulo</span>
+                <span>→</span>
+            </div>
+        </a>
+
+        <!-- FACTURACION -->
         <a class="tarjeta" href="./herramientas/facturacion.html">
             <div>
                 <div class="tarjeta-top">
                     <div class="icono-caja">
-                        <svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+                            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/>
+                            <path d="M12 17.5v-11"/>
+                        </svg>
                     </div>
                 </div>
                 <h3>Facturación</h3>
-                <p>Registro y consulta de facturas y documentos.</p>
+                <p>Registro, gestión y consulta de facturas y documentos.</p>
             </div>
             <div class="tarjeta-pie">
                 <span>Abrir módulo</span>
@@ -420,64 +863,220 @@ body {
             </div>
         </a>
 
-        <a class="tarjeta" href="./herramientas/reportes.html">
-            <div>
-                <div class="tarjeta-top">
-                    <div class="icono-caja">
-                        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                    </div>
-                </div>
-                <h3>Reportes</h3>
-                <p>Indicadores, resúmenes y exportación de datos.</p>
-            </div>
-            <div class="tarjeta-pie">
-                <span>Abrir módulo</span>
-                <span>→</span>
-            </div>
-        </a>
-
+        <!-- PENDIENTES -->
         <a class="tarjeta" href="./herramientas/pendientes.html">
             <div>
                 <div class="tarjeta-top">
                     <div class="icono-caja">
-                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v10"/></svg>
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M8 7v7"/>
+                            <path d="M12 7v4"/>
+                            <path d="M16 7v10"/>
+                        </svg>
                     </div>
                 </div>
                 <h3>Pendientes</h3>
-                <p>Escritorio personal, tablón de tareas y papelera.</p>
+                <p>Escritorio personal, tablón de tareas y seguimiento.</p>
             </div>
             <div class="tarjeta-pie">
                 <span>Abrir módulo</span>
-                <span>→</span>
-            </div>
-        </a>
-
-        <a class="tarjeta" href="./herramientas/asistente.html">
-            <div>
-                <div class="tarjeta-top">
-                    <div class="icono-caja">
-                        <svg viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
-                    </div>
-                    <span class="badge-ia">IA</span>
-                </div>
-                <h3>Asistente</h3>
-                <p>Consulta y apoyo operativo con inteligencia artificial.</p>
-            </div>
-            <div class="tarjeta-pie">
-                <span>Abrir asistente</span>
                 <span>→</span>
             </div>
         </a>
 
     </main>
 
+    <!-- PIE DE PAGINA -->
     <footer class="pie-pagina">
-        ThermoAir S.A.S. • Sistema Interno
+        ThermoAir S.A.S. · Sistema Interno
     </footer>
 
 </div>
 
+<!-- BOTON FLOTANTE THERMOIA -->
+<button
+    class="ia-flotante"
+    type="button"
+    onclick="abrirIA()"
+    aria-label="Abrir ThermoIA"
+    title="Abrir ThermoIA"
+>
+    <span class="ia-tooltip">Hablar con ThermoIA</span>
+
+    <svg viewBox="0 0 24 24">
+        <rect x="4" y="7" width="16" height="13" rx="3"/>
+        <path d="M12 3v4"/>
+        <circle cx="12" cy="2.5" r=".5" fill="currentColor"/>
+        <circle cx="9" cy="12" r="1" fill="currentColor"/>
+        <circle cx="15" cy="12" r="1" fill="currentColor"/>
+        <path d="M9 16h6"/>
+        <path d="M2 11v4"/>
+        <path d="M22 11v4"/>
+    </svg>
+</button>
+
+<!-- VENTANA INTEGRADA THERMOIA -->
+<div
+    class="ia-modal"
+    id="iaModal"
+    onclick="cerrarIAModal(event)"
+>
+    <div class="ia-ventana">
+        <header class="ia-modal-header">
+            <div class="ia-modal-titulo">
+                <svg viewBox="0 0 24 24">
+                    <rect x="4" y="7" width="16" height="13" rx="3"/>
+                    <path d="M12 3v4"/>
+                    <circle cx="9" cy="12" r="1"/>
+                    <circle cx="15" cy="12" r="1"/>
+                    <path d="M9 16h6"/>
+                </svg>
+                ThermoIA · Asistente inteligente
+            </div>
+
+            <button
+                class="ia-cerrar"
+                type="button"
+                onclick="cerrarIA()"
+                aria-label="Cerrar asistente"
+            >
+                ×
+            </button>
+        </header>
+
+        <div class="ia-contenido">
+            <iframe
+                id="iaFrame"
+                title="ThermoIA"
+                data-src="/herramientas/asistente.html"
+                allow="clipboard-read; clipboard-write"
+            ></iframe>
+        </div>
+    </div>
+</div>
+
 <script>
+/* =====================================
+   BIENVENIDA PERSONALIZADA (SKELETON)
+===================================== */
+
+function mostrarBienvenida(tituloHtml, subtituloTexto) {
+    const skeleton = document.getElementById("bienvenidaSkeleton");
+    const contenido = document.getElementById("bienvenidaContenido");
+    const saludo = document.getElementById("saludo");
+    const mensaje = document.getElementById("mensaje-bienvenida");
+
+    saludo.innerHTML = tituloHtml;
+    mensaje.textContent = subtituloTexto;
+
+    skeleton.hidden = true;
+    contenido.hidden = false;
+
+    requestAnimationFrame(() => {
+        contenido.classList.add("visible");
+    });
+}
+
+async function cargarBienvenida() {
+    try {
+        const respuesta = await fetch("/api/datos", {
+            method: "GET",
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        if (respuesta.status === 401 || respuesta.status === 403) {
+            window.location.href = "/index.html";
+            return;
+        }
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudo consultar el usuario.");
+        }
+
+        const datos = await respuesta.json();
+        const nombreOriginal = String(datos.yo || "").trim();
+
+        if (!nombreOriginal) {
+            throw new Error("No se encontró el nombre del usuario.");
+        }
+
+        const primerNombre = nombreOriginal
+            .split(/\s+/)[0]
+            .toLocaleLowerCase("es-CO");
+
+        const nombreCapitalizado =
+            primerNombre.charAt(0).toLocaleUpperCase("es-CO") +
+            primerNombre.slice(1);
+
+        const hora = Number(
+            new Intl.DateTimeFormat("es-CO", {
+                timeZone: "America/Bogota",
+                hour: "2-digit",
+                hourCycle: "h23"
+            }).format(new Date())
+        );
+
+        let saludoDia;
+        if (hora >= 5 && hora < 12) {
+            saludoDia = "Buenos días";
+        } else if (hora >= 12 && hora < 19) {
+            saludoDia = "Buenas tardes";
+        } else {
+            saludoDia = "Buenas noches";
+        }
+
+        mostrarBienvenida(
+            `${saludoDia}, <span class="nombre-usuario">${nombreCapitalizado}</span>.`,
+            "¿En qué trabajaremos el día de hoy?"
+        );
+    } catch (error) {
+        console.error("Error al cargar bienvenida:", error);
+        mostrarBienvenida(
+            "Bienvenido a ThermoAir.",
+            "Selecciona el módulo con el que deseas trabajar."
+        );
+    }
+}
+
+/* =====================================
+   THERMOIA
+===================================== */
+
+function abrirIA() {
+    const modal = document.getElementById("iaModal");
+    const frame = document.getElementById("iaFrame");
+
+    modal.classList.add("abierto");
+    document.body.style.overflow = "hidden";
+
+    if (!frame.src || frame.src === window.location.href) {
+        frame.src = frame.dataset.src;
+    }
+}
+
+function cerrarIA() {
+    document.getElementById("iaModal").classList.remove("abierto");
+    document.body.style.overflow = "";
+}
+
+function cerrarIAModal(event) {
+    if (event.target.id === "iaModal") {
+        cerrarIA();
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        cerrarIA();
+    }
+});
+
+/* =====================================
+   CERRAR SESION
+===================================== */
+
 async function cerrarSesion() {
     try {
         await fetch("/api/logout", {
@@ -485,11 +1084,19 @@ async function cerrarSesion() {
             credentials: "same-origin"
         });
     } catch (error) {
-        console.error(error);
+        console.error("Error cerrando sesión:", error);
     } finally {
         window.location.href = "/index.html";
     }
 }
+
+/* =====================================
+   INICIALIZACION
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function() {
+    cargarBienvenida();
+});
 </script>
 
 </body>
