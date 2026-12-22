@@ -147,9 +147,14 @@ Reglas: responsable por defecto ${yo.nombre}; semana lun-dom; usa fechas del CAL
   };
   const unicos = (arr) => [...new Set(arr.filter((x) => x !== null && x !== undefined && x !== ""))];
 
+  const moverStock = async (pid, delta) => {
+    const p = ok(await supabase.from("productos").select("stock").eq("row_id", pid).maybeSingle());
+    if (p) ok(await supabase.from("productos").update({ stock: String(r2(Number(p.stock || 0) + delta)) }).eq("row_id", pid));
+  };
+
   async function registrarMovimientoAlmacen({
     tipo_movimiento, producto_id, cantidad, costo_unitario = null, colaborador_id = null,
-    registrado_por = null, referencia = null, observacion = null, fecha = null, hora = null, visita_id = null
+    registrado_por = null, referencia = null, observacion = null, fecha = null, hora = null, visita_id = null, trabajo_id = null
   }) {
     const actual = ahoraBogota();
     const rawTipo = limpio(tipo_movimiento, 40);
@@ -168,6 +173,7 @@ Reglas: responsable por defecto ${yo.nombre}; semana lun-dom; usa fechas del CAL
       hora: /^\d{2}:\d{2}(:\d{2})?$/.test(hora || "") ? hora : actual.hora,
       referencia: limpio(referencia, 120) || null,
       visita_id: visita_id ? Number(visita_id) : null,
+      trabajo_id: trabajo_id || null,
       observacion: obsFinal
     };
     return ok(await supabase.from("almacen").insert([payload]).select("*").single());
@@ -332,6 +338,44 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     return { ok: true, movimiento, stock: stockNuevo };
   }));
 
+    app.patch("/api/almacen/:id", ruta(async ({ body, params }) => {
+    const id = Number(params.id);
+    const m = ok(await supabase.from("almacen").select("*").eq("id", id).maybeSingle());
+    if (!m) throw fallo(404, "Movimiento no encontrado.");
+    if (!esTipoSalida(m.tipo_movimiento)) throw fallo(400, "Solo se pueden editar salidas.");
+
+    const cantidad = r2(numDec(body.cantidad));
+    if (!(cantidad > 0)) throw fallo(400, "La cantidad debe ser mayor a 0.");
+    const prodNuevo = Number(body.producto_id || m.producto_id);
+    const leerProd = async (pid) => ok(await supabase.from("productos").select("row_id, stock").eq("row_id", pid).maybeSingle());
+    const nuevo = await leerProd(prodNuevo);
+    if (!nuevo) throw fallo(404, "Producto no encontrado.");
+
+    let visita_id = body.visita_id ? Number(body.visita_id) : null;
+    let referencia = limpio(body.referencia, 120) || null;
+    if (visita_id && visita_id !== Number(m.visita_id)) {
+      const v = await visitaAbierta(visita_id);
+      referencia = await etiquetaBus(v.bus_id);
+    }
+    const etiqueta = String(m.observacion || "").match(/^\[[A-Z_]+\]/)?.[0] || "";
+    const texto = limpio(body.observacion, 500).replace(/^\[[A-Z_]+\]\s*/i, "");
+
+    ok(await supabase.from("almacen").update({
+      producto_id: prodNuevo, cantidad, visita_id, referencia,
+      colaborador_id: body.colaborador_id ? Number(body.colaborador_id) : null,
+      observacion: [etiqueta, texto].filter(Boolean).join(" ") || null
+    }).eq("id", id));
+
+    // Devuelve la cantidad anterior al stock y descuenta la nueva
+    const ajustar = async (pid, delta) => {
+      const p = await leerProd(pid);
+      if (p) ok(await supabase.from("productos").update({ stock: String(r2(Number(p.stock || 0) + delta)) }).eq("row_id", pid));
+    };
+    await ajustar(m.producto_id, Number(m.cantidad));
+    await ajustar(prodNuevo, -cantidad);
+    return { ok: true };
+  }));
+
   app.delete("/api/almacen/:id", ruta(async ({ params }) => {
     const id = Number(params.id);
     const m = ok(await supabase.from("almacen").select("*").eq("id", id).maybeSingle());
@@ -369,7 +413,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     const r = new Map(ids.map((id) => [String(id), { n_salidas: 0, total_salidas: 0, n_trabajos: 0, total_trabajos: 0, total: 0, tecnicos: [] }]));
     if (!ids.length) return r;
     const [movs, trabs, tecs] = await Promise.all([
-      porLotes(ids, (x) => leer(supabase.from("almacen").select("visita_id, producto_id, cantidad, tipo_movimiento").in("visita_id", x)), 25),
+      porLotes(ids, (x) => leer(supabase.from("almacen").select("visita_id, producto_id, cantidad, tipo_movimiento, trabajo_id").in("visita_id", x)), 25),
       porLotes(ids, (x) => leer(supabase.from("visita_trabajos").select("visita_id, valor").in("visita_id", x)), 25),
       porLotes(ids, (x) => leer(supabase.from("visita_tecnicos").select("visita_id, colaborador_id").in("visita_id", x)), 100)
     ]);
@@ -378,7 +422,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     for (const m of movs) {
       const x = r.get(String(m.visita_id));
       if (!x || !esTipoSalida(m.tipo_movimiento)) continue;
-      x.n_salidas++; x.total_salidas += (Number(m.cantidad) || 0) * (precio.get(String(m.producto_id)) || 0);
+      x.n_salidas++; x.total_salidas += (Number(m.cantidad) || 0) * (m.trabajo_id ? 0 : precio.get(String(m.producto_id)) || 0);
     }
     for (const t of trabs) { const x = r.get(String(t.visita_id)); if (x) { x.n_trabajos++; x.total_trabajos += Number(t.valor) || 0; } }
     for (const t of tecs) { const x = r.get(String(t.visita_id)); if (x) x.tecnicos.push({ id: t.colaborador_id, nombre: col.get(String(t.colaborador_id)) || "—" }); }
@@ -452,7 +496,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     const prods = await porLotes(unicos(sal.map((m) => m.producto_id)), (x) => leer(supabase.from("productos").select("row_id, codigo, descripcion, precio_venta").in("row_id", x)));
     const mp = new Map(prods.map((p) => [String(p.row_id), p]));
     const salidas = sal.map((m) => {
-      const p = mp.get(String(m.producto_id)), pu = Number(p?.precio_venta) || 0;
+      const p = mp.get(String(m.producto_id)), pu = m.trabajo_id ? 0 : Number(p?.precio_venta) || 0;
       return { id: m.id, codigo: p?.codigo || "", descripcion: p?.descripcion || "", cantidad: Number(m.cantidad), precio_unitario: pu,
         subtotal: dinero(Number(m.cantidad) * pu), fecha: m.fecha, hora: m.hora,
         receptor: m.colaborador_id ? col.get(String(m.colaborador_id)) : (m.observacion || "") };
@@ -581,11 +625,151 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     return { ok: true };
   }));
 
-  app.delete("/api/trabajos/:id", ruta(async ({ params }) => {
-    const t = ok(await supabase.from("visita_trabajos").select("id, visita_id").eq("id", Number(params.id)).maybeSingle());
+
+  /* ======================= TRABAJOS Y SERVICIOS ======================= */
+  async function quitarSalidas(trabajoId) {
+    const movs = await leer(supabase.from("almacen").select("id, producto_id, cantidad").eq("trabajo_id", trabajoId));
+    for (const m of movs) {
+      ok(await supabase.from("almacen").delete().eq("id", m.id));
+      await moverStock(m.producto_id, Number(m.cantidad));
+    }
+  }
+
+  // Valida todo ANTES de escribir
+  async function preparar(it) {
+    const cantidad = r2(numDec(it.cantidad ?? 1)), precio = r2(it.precio);
+    if (!(cantidad > 0)) throw fallo(400, "La cantidad debe ser mayor a 0.");
+    if (precio < 0) throw fallo(400, "El precio no es válido.");
+    const codigo = limpio(it.codigo, 20).toUpperCase() || null;
+    let descripcion = limpio(it.descripcion, 200).toUpperCase();
+    const productos = [];
+    if (codigo) {
+      const sv = await leer(supabase.from("servicios").select("*").eq("codigo", codigo).maybeSingle());
+      if (!sv) throw fallo(404, "El servicio " + codigo + " no existe.");
+      descripcion = String(sv.descripcion || descripcion).toUpperCase();
+      const links = await leer(supabase.from("servicios_productos").select("codigo_producto").eq("codigo_servicio", codigo));
+      for (const l of links) {
+        const p = (await leer(supabase.from("productos").select("row_id, precio_compra").eq("codigo", l.codigo_producto).limit(1)))[0];
+        if (!p) throw fallo(409, "El producto " + l.codigo_producto + " del servicio " + codigo + " no existe.");
+        productos.push(p);
+      }
+    }
+    if (!descripcion) throw fallo(400, "Describe el trabajo.");
+    return { codigo, descripcion, cantidad, precio, productos };
+  }
+
+  async function contextoTrabajo(body) {
+    if (!Number(body.visita_id)) throw fallo(400, "Elige un bus que esté en el taller.");
+    const colaborador_id = Number(body.colaborador_id);
+    if (!colaborador_id) throw fallo(400, "El técnico es obligatorio.");
+    const v = await visitaAbierta(body.visita_id);
+    return { visita_id: v.id, colaborador_id, referencia: await etiquetaBus(v.bus_id) };
+  }
+
+  async function crearSalidas(trabajo, item, ctx, yo) {
+    for (const p of item.productos) {
+      await registrarMovimientoAlmacen({
+        ...ctx, tipo_movimiento: "salida", producto_id: p.row_id, cantidad: item.cantidad,
+        costo_unitario: p.precio_compra || null, registrado_por: yo.id,
+        fecha: trabajo.fecha, hora: trabajo.hora, trabajo_id: trabajo.id,
+        observacion: "INCLUIDO EN " + item.codigo
+      });
+      await moverStock(p.row_id, -item.cantidad);
+    }
+  }
+
+  const filaTrabajo = (item, ctx) => ({
+    visita_id: ctx.visita_id, colaborador_id: ctx.colaborador_id, codigo_servicio: item.codigo,
+    descripcion: item.descripcion, cantidad: item.cantidad, valor: r2(item.cantidad * item.precio)
+  });
+
+  const trabajoAbierto = async (id) => {
+    const t = await leer(supabase.from("visita_trabajos").select("*").eq("id", Number(id)).maybeSingle());
     if (!t) throw fallo(404, "Trabajo no encontrado.");
     await visitaEditable(t.visita_id);
+    return t;
+  };
+
+  app.get("/api/trabajos", ruta(async ({ query }) => {
+    const hoy = ahoraBogota().fecha;
+    const f = (x) => (FECHA_RE.test(x || "") ? x : hoy);
+    const trabajos = await paginar(() => supabase.from("visita_trabajos").select("*")
+      .gte("fecha", f(query.desde)).lte("fecha", f(query.hasta))
+      .order("fecha", { ascending: false }).order("hora", { ascending: false }).order("id", { ascending: false }));
+    const porId = async (tabla, cols, ids) => new Map((await porLotes(unicos(ids),
+      (x) => leer(supabase.from(tabla).select(cols).in("id", x)))).map((r) => [String(r.id), r]));
+    const vis = await porId("visitas", "id, bus_id, fecha_salida", trabajos.map((t) => t.visita_id));
+    const [buses, col] = await Promise.all([
+      porId("buses", "id, placa, nombre", [...vis.values()].map((v) => v.bus_id)),
+      mapaColab()
+    ]);
+    return { trabajos: trabajos.map((t) => {
+      const v = vis.get(String(t.visita_id)), b = buses.get(String(v?.bus_id));
+      return { ...t, tecnico: col.get(String(t.colaborador_id)) || "", bus: [b?.nombre, b?.placa].filter(Boolean).join(" · "), abierta: !v?.fecha_salida };
+    }) };
+  }));
+
+  app.post("/api/trabajos", ruta(async ({ yo, body }) => {
+    const ctx = await contextoTrabajo(body);
+    if (!Array.isArray(body.items) || !body.items.length) throw fallo(400, "Agrega al menos un trabajo.");
+    const items = [];
+    for (const it of body.items) items.push(await preparar(it));
+    const hechos = [], { fecha, hora } = ahoraBogota();
+    try {
+      for (const item of items) {
+        const t = await leer(supabase.from("visita_trabajos").insert([{ ...filaTrabajo(item, ctx), registrado_por: yo.id, fecha, hora }]).select("*").single());
+        hechos.push(t.id);
+        await crearSalidas(t, item, ctx, yo);
+      }
+    } catch (e) {
+      for (const id of hechos) { await quitarSalidas(id); ok(await supabase.from("visita_trabajos").delete().eq("id", id)); }
+      throw e;
+    }
+    return { ok: true };
+  }));
+
+  app.patch("/api/trabajos/:id", ruta(async ({ yo, body, params }) => {
+    const t = await trabajoAbierto(params.id);
+    const ctx = await contextoTrabajo(body), item = await preparar(body);
+    await quitarSalidas(t.id);
+    ok(await supabase.from("visita_trabajos").update(filaTrabajo(item, ctx)).eq("id", t.id));
+    await crearSalidas(t, item, ctx, yo);
+    return { ok: true };
+  }));
+
+  app.delete("/api/trabajos/:id", ruta(async ({ params }) => {
+    const t = await trabajoAbierto(params.id);
+    await quitarSalidas(t.id);
     ok(await supabase.from("visita_trabajos").delete().eq("id", t.id));
+    return { ok: true };
+  }));
+
+  app.get("/api/servicios", ruta(async () => {
+    const sv = await leer(supabase.from("servicios").select("*").order("codigo"));
+    const l = await leer(supabase.from("servicios_productos").select("*"));
+    return { servicios: sv.map((x) => ({ ...x, productos: l.filter((y) => y.codigo_servicio === x.codigo).map((y) => y.codigo_producto) })) };
+  }));
+
+  async function guardarServicio(codigo, body, nuevo) {
+    const descripcion = limpio(body.descripcion, 150).toUpperCase();
+    if (!descripcion) throw fallo(400, "Falta la descripción.");
+    const precio = String(body.precio ?? "").trim() ? String(r2(num(body.precio))) : null;
+    if (nuevo) ok(await supabase.from("servicios").insert([{ codigo, descripcion, precio }]));
+    else ok(await supabase.from("servicios").update({ descripcion, precio }).eq("codigo", codigo));
+    ok(await supabase.from("servicios_productos").delete().eq("codigo_servicio", codigo));
+    const prods = unicos([...new Set(Array.isArray(body.productos) ? body.productos : [])]);
+    if (prods.length) ok(await supabase.from("servicios_productos").insert(prods.map((p) => ({ codigo_servicio: codigo, codigo_producto: p }))));
+    return { ok: true, codigo };
+  }
+
+  app.post("/api/servicios", ruta(async ({ body }) => {
+    const sv = await leer(supabase.from("servicios").select("codigo"));
+    const max = Math.max(0, ...sv.map((x) => Number(String(x.codigo).match(/^SR(\d+)$/)?.[1] || 0)));
+    return guardarServicio("SR" + String(max + 1).padStart(2, "0"), body, true);
+  }));
+  app.patch("/api/servicios/:codigo", ruta(async ({ body, params }) => guardarServicio(params.codigo, body, false)));
+  app.delete("/api/servicios/:codigo", ruta(async ({ params }) => {
+    ok(await supabase.from("servicios").delete().eq("codigo", params.codigo));
     return { ok: true };
   }));
 
@@ -690,6 +874,40 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     categorias: ok(await supabase.from("categorias").select("categoria, codigo")),
     subcategorias: ok(await supabase.from("subcategorias").select("categorias, subcategoria, codigo"))
   })));
+
+  const codigoCatalogo = (v) => norm(v).replace(/[^A-Z]/g, "");
+
+  app.post("/api/catalogos/categorias", ruta(async ({ body }) => {
+    const categoria = limpio(body.categoria, 80).toUpperCase();
+    const codigo = codigoCatalogo(body.codigo);
+    if (!categoria || codigo.length !== 2) throw fallo(400, "Ingresa el nombre y un código de 2 letras.");
+
+    const cats = ok(await supabase.from("categorias").select("categoria, codigo"));
+    if (cats.some((c) => norm(c.categoria) === norm(categoria))) throw fallo(409, `La categoría ${categoria} ya existe.`);
+    if (cats.some((c) => norm(c.codigo) === codigo)) throw fallo(409, `El código ${codigo} ya está ocupado.`);
+
+    ok(await supabase.from("categorias").insert([{ categoria, codigo }]));
+    return { ok: true };
+  }));
+
+  app.post("/api/catalogos/subcategorias", ruta(async ({ body }) => {
+    const categoria = limpio(body.categoria, 80).toUpperCase();
+    const subcategoria = limpio(body.subcategoria, 80).toUpperCase();
+    const codigo = codigoCatalogo(body.codigo);
+    if (!categoria || !subcategoria || codigo.length !== 2) throw fallo(400, "Selecciona categoría, nombre y código de 2 letras.");
+
+    const cats = ok(await supabase.from("categorias").select("categoria"));
+    const padre = cats.find((c) => norm(c.categoria) === norm(categoria));
+    if (!padre) throw fallo(404, "La categoría padre no existe.");
+
+    const subs = ok(await supabase.from("subcategorias").select("categorias, subcategoria, codigo"));
+    const hermanas = subs.filter((s) => norm(s.categorias) === norm(categoria));
+    if (hermanas.some((s) => norm(s.subcategoria) === norm(subcategoria))) throw fallo(409, `La subcategoría ${subcategoria} ya existe en ${categoria}.`);
+    if (hermanas.some((s) => norm(s.codigo) === codigo)) throw fallo(409, `El código ${codigo} ya está ocupado en ${categoria}.`);
+
+    ok(await supabase.from("subcategorias").insert([{ categorias: padre.categoria, subcategoria, codigo }]));
+    return { ok: true };
+  }));
 
   app.post("/api/productos/codigo", ruta(async ({ body }) => {
     try { return { codigo: await generarCodigo(body) }; } catch (e) { return { codigo: null, aviso: e.message }; }
