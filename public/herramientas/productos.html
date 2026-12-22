@@ -142,13 +142,12 @@
 <div class="fondo"><div class="circulo c1"></div><div class="circulo c2"></div><div class="circulo c3"></div><div class="circulo c4"></div><div class="circulo c5"></div></div>
 
 <div class="layout">
-  <header>
-    <div class="marca">
-      <img src="/recursos/logo/Imagotipo_ThermoAir.svg" alt="ThermoAir" class="logo">
-      <p class="marca-subtitulo">Productos</p>
-    </div>
-    <a class="btn-top" href="/inicio.html">Inicio</a>
-  </header>
+<header>
+  <div class="marca" data-shell-menu role="button" tabindex="0" aria-label="Abrir menú" style="cursor:pointer">
+    <img src="/recursos/logo/Imagotipo_ThermoAir.svg" alt="ThermoAir" class="logo">
+    <p class="marca-subtitulo">Productos</p>
+  </div>
+</header>
 
   <main class="caja">
     <div class="toolbar">
@@ -626,7 +625,7 @@ $("btnCrearCat").onclick = async function () {
   if (!validarNuevaCat()) return avisar("Ese código de categoría ya existe.");
   this.disabled = true; this.textContent = "Creando...";
   try {
-    await api("/api/categorias", "POST", { categoria, codigo });
+        await api("/api/catalogos/categorias", "POST", { categoria, codigo });
     await cargarCatalogos();
     $("ncNombre").value = ""; $("ncCodigo").value = ""; $("ncHint").textContent = "";
     avisar(`Categoría "${categoria}" (${codigo}) creada`, true);
@@ -657,7 +656,7 @@ $("btnCrearSub").onclick = async function () {
   if (!validarNuevaSub()) return avisar("Ese código ya está ocupado en esta categoría.");
   this.disabled = true; this.textContent = "Creando...";
   try {
-    await api("/api/subcategorias", "POST", { categoria, subcategoria, codigo });
+        await api("/api/catalogos/subcategorias", "POST", { categoria, subcategoria, codigo });
     await cargarCatalogos();
     $("nsNombre").value = ""; $("nsCodigo").value = ""; $("nsHint").textContent = "";
     avisar(`Subcategoría "${subcategoria}" (${codigo}) creada`, true);
@@ -730,5 +729,6 @@ $("btnOtro").onclick = () => { $("mResultado").close(); $("mAgregar").showModal(
 /* Precarga simultánea al abrir la página */
 Promise.all([cargarProductos(), cargarCatalogos()]);
 </script>
+<script src="/recursos/shell.js"></script>
 </body>
 </html>

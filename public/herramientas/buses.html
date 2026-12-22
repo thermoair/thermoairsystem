@@ -2,42 +2,41 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ThermoAir · Buses y Visitas</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
   :root{--osc:#0f1e38;--az:#1e355e;--azh:#2a487c;--tx:#182235;--mut:#64748b;--bd:#e2e8f0;--ok:#15803d;--mal:#b91c1c;--amb:#b45309}
-  *{box-sizing:border-box;margin:0;padding:0}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
-  body{min-height:100vh;background:#172b4d;color:var(--tx);font:400 13.5px Inter,"Segoe UI",sans-serif;overflow-x:hidden}
+  html{overflow-x:clip}
+  body{min-height:100dvh;background:#172b4d;color:var(--tx);font:400 13.5px Inter,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
   input:not([type=date]):not([type=time]):not([type=file]),textarea{text-transform:uppercase}
   .fondo{position:fixed;inset:0;background:linear-gradient(135deg,#0b162a 0%,#172b4d 50%,#24406e 100%);pointer-events:none;z-index:0}
   .circulo{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
   .c1{width:680px;height:680px;right:-200px;top:-220px}
   .c2{width:480px;height:480px;border-style:dashed;border-color:rgba(255,255,255,.12);right:-100px;top:-120px}
-  .layout{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:24px 20px 40px;min-height:100vh;display:flex;flex-direction:column;gap:16px}
+  .layout{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:24px 20px 40px;min-height:100dvh;display:flex;flex-direction:column;gap:16px;min-width:0}
   header{color:#fff;display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12)}
   .marca{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
-  .logo{height:42px;display:block}
+  .logo{height:42px;display:block;max-width:100%}
   .marca-subtitulo{font:700 13.5px "Plus Jakarta Sans",sans-serif;color:rgba(255,255,255,.88)}
-  .btn-top{color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:5px;padding:8px 16px;font:600 12.5px "Plus Jakarta Sans",sans-serif}
-  .btn-top:hover{background:rgba(255,255,255,.16)}
-  main{display:grid;gap:16px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .stats div,.caja{background:#fff;border-radius:7px;border-top:4px solid var(--az);padding:16px 18px;box-shadow:0 18px 36px -12px rgba(0,0,0,.35)}
+  main{display:grid;gap:16px;min-width:0}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .stats div,.caja{background:#fff;border-radius:8px;border-top:4px solid var(--az);padding:16px 18px;box-shadow:0 18px 36px -12px rgba(0,0,0,.35);min-width:0}
   .stats span{display:block;color:var(--mut);font-size:12px}
-  .stats b{display:block;margin-top:4px;font:800 23px "Plus Jakarta Sans",sans-serif;color:var(--osc)}
-  .tabs{display:inline-flex;gap:6px;background:rgba(11,22,42,.55);border:1px solid rgba(255,255,255,.14);padding:5px;border-radius:8px;width:fit-content}
-  .tab{padding:8px 16px;border-radius:6px;font:700 12.5px "Plus Jakarta Sans",sans-serif;color:rgba(255,255,255,.78);display:inline-flex;align-items:center;gap:7px;background:none;border:0;cursor:pointer}
+  .stats b{display:block;margin-top:4px;font:800 23px "Plus Jakarta Sans",sans-serif;color:var(--osc);overflow-wrap:anywhere}
+  .tabs{display:inline-flex;gap:6px;background:rgba(11,22,42,.55);border:1px solid rgba(255,255,255,.14);padding:5px;border-radius:8px;width:fit-content;max-width:100%}
+  .tab{padding:8px 16px;border-radius:6px;font:700 12.5px "Plus Jakarta Sans",sans-serif;color:rgba(255,255,255,.78);display:inline-flex;align-items:center;gap:7px;background:none;border:0;cursor:pointer;white-space:nowrap}
   .tab.on{background:#fff;color:var(--osc)}
   .tab b{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(59,130,246,.2)}
   .tab.on b{background:#eaf0fa;color:var(--az)}
   h2{font:700 17px "Plus Jakarta Sans",sans-serif;color:var(--osc)}
   h3{font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--osc)}
-  button,input,textarea,select{font:inherit;color:inherit}
+  button,input,textarea,select{font:inherit;color:inherit;max-width:100%}
   button{cursor:pointer;border:0;border-radius:6px;font-weight:600;transition:background .15s,opacity .15s}
   button:disabled{opacity:.6;cursor:default}
-  input,textarea,select{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:6px;background:#fff}
+  input,textarea,select{width:100%;min-width:0;padding:9px 12px;border:1px solid var(--bd);border-radius:6px;background:#fff}
   select{text-transform:none}
   textarea{resize:vertical;min-height:70px}
   input:focus,textarea:focus,select:focus{outline:none;border-color:var(--az);box-shadow:0 0 0 3px rgba(30,53,94,.12)}
@@ -45,25 +44,25 @@
   .principal:hover{background:var(--azh)}
   .suave{padding:8px 13px;background:#eaf0fa;color:var(--az);font-size:12.5px;white-space:nowrap}
   .suave:hover{background:#dbe6f7}
-  .peligro{padding:8px 13px;background:#fff1f2;color:#be123c;border:1px solid #fecdd3;font-size:12.5px}
-  .verde{padding:8px 13px;background:var(--ok);color:#fff;font-size:12.5px}
-  .fila{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
-  .herr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .verde{padding:8px 13px;background:var(--ok);color:#fff;font-size:12.5px;white-space:nowrap}
+  .link-almacen{font:700 11px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:.3px;color:var(--az);text-decoration:none;white-space:nowrap}
+  .link-almacen:hover{opacity:.8}
+  .fila{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;min-width:0}
+  .herr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
   .seg{display:flex;gap:3px;background:#f1f5f9;padding:3px;border-radius:7px}
-  .seg button{background:none;padding:6px 12px;font-size:12px;color:var(--mut)}
+  .seg button{background:none;padding:6px 12px;font-size:12px;color:var(--mut);white-space:nowrap}
   .seg button.on{background:#fff;color:var(--az);box-shadow:0 2px 6px rgba(15,23,42,.1)}
   .meta{font-size:12px;color:var(--mut);line-height:1.45}
-  .vacio{color:var(--mut);padding:30px 8px;text-align:center;grid-column:1/-1}
+  .vacio{color:var(--mut);padding:20px 8px;text-align:center;grid-column:1/-1}
   .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
   .pill.on{background:#dcfce7;color:#166534}
   .pill.off{background:#f1f5f9;color:#475569}
-  .pill.warn{background:#fef3c7;color:#92400e}
   .plate{display:inline-block;background:#fff;border:2px solid #0f1e38;border-radius:5px;padding:1px 8px;font:800 13px "Plus Jakarta Sans",sans-serif;letter-spacing:1px;color:#0f1e38}
   .plate.big{font-size:17px;padding:2px 12px}
 
   /* Tarjetas de visitas */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-  .vcard{border:1px solid var(--bd);border-radius:9px;background:#fff;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;min-width:0}
+  .vcard{border:1px solid var(--bd);border-radius:9px;background:#fff;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;min-width:0}
   .vcard:hover{transform:translateY(-3px);box-shadow:0 14px 28px -10px rgba(15,23,42,.35)}
   .vimg{position:relative;height:150px;background:linear-gradient(135deg,#dbe6f7,#eef2f8);display:flex;align-items:center;justify-content:center;color:#94a3b8}
   .vimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -73,38 +72,56 @@
   .vbody{padding:12px 14px;display:grid;gap:5px;flex:1}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
   .chip{font-size:11px;font-weight:600;background:#eaf0fa;color:var(--az);padding:2px 8px;border-radius:999px}
-  .vtotal{margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd);display:flex;justify-content:space-between;align-items:baseline}
+  .vtotal{margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .vtotal b{font:800 15px "Plus Jakarta Sans",sans-serif;color:var(--osc)}
   .vtotal span{font-size:11px;color:var(--mut)}
 
   /* Tarjetas de buses */
-  .bcard{border:1px solid var(--bd);border-top:3px solid var(--az);border-radius:8px;padding:13px 15px;background:#fafbfd;display:grid;gap:7px;cursor:pointer;transition:box-shadow .15s}
+  .bcard{border:1px solid var(--bd);border-top:3px solid var(--az);border-radius:8px;padding:13px 15px;background:#fafbfd;display:grid;gap:7px;cursor:pointer;transition:box-shadow .15s;min-width:0}
   .bcard:hover{box-shadow:0 10px 22px -10px rgba(15,23,42,.35)}
   .btop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 
   /* Diálogos */
-  dialog{margin:auto;border:0;border-top:4px solid var(--az);border-radius:10px;padding:22px;width:min(520px,94vw);box-shadow:0 24px 60px rgba(0,0,0,.4);overflow:visible;color:var(--tx)}
-  dialog.ancho{width:min(940px,96vw);max-height:92vh;overflow-y:auto;padding:0}
+  dialog{margin:auto;border:0;border-top:4px solid var(--az);border-radius:10px;padding:22px;width:min(520px,94vw);max-height:94dvh;overflow:auto;color:var(--tx);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+  dialog.ancho{width:min(940px,96vw);max-height:92dvh;overflow-y:auto;padding:0}
   dialog::backdrop{background:rgba(11,22,42,.58);backdrop-filter:blur(2px)}
   dialog h2{margin-bottom:10px}
   dialog label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:11px 0 4px}
   .pie-modal{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
-  .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .x{background:#f1f5f9;width:30px;height:30px;font-size:18px;line-height:1;padding:0;color:var(--mut);flex-shrink:0}
+  .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .dos>div,.combo{min-width:0}
+  .x{background:#f1f5f9;width:32px;height:32px;font-size:18px;line-height:1;padding:0;color:var(--mut);flex-shrink:0}
   .combo{position:relative}
   .combo::after{content:"▾";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none;font-size:12px}
   .combo-inp{padding-right:30px!important}
+  .combo-inp.ok{border-color:var(--ok);background:#f6fef9}
+  html.tactil .combo-inp{cursor:pointer;caret-color:transparent}
   .combo-list{position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:200px;overflow-y:auto;background:#fff;border:1px solid #cbd5e1;border-radius:7px;box-shadow:0 12px 28px -6px rgba(15,23,42,.22);z-index:40;display:none;padding:4px}
-  .combo-list.abierto{display:block}
+  html:not(.tactil) .combo-list.abierto{display:block}
   .combo-opt{padding:8px 10px;border-radius:5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;text-transform:uppercase}
   .combo-opt:hover,.combo-opt.activo{background:#eaf0fa;color:var(--az);font-weight:600}
   .combo-opt small{background:#e2e8f0;color:#475569;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700}
   .combo-empty{padding:9px 10px;font-size:12px;color:var(--mut);text-align:center}
+
+  /* Selector a pantalla completa (solo táctil, estilo almacen.html) */
+  dialog.sel-full{position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:none;margin:0;border:0;border-top:4px solid var(--az);border-radius:0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;background:#f8fafc;overflow:hidden}
+  dialog.sel-full:not([open]){display:none}
+  .sel-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .sel-top h3{margin:0;font-size:16px}
+  .sel-q{font-size:16px!important;padding:11px 13px!important;background:#fff!important}
+  .sel-meta{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mut)}
+  .sel-l{flex:1;overflow-y:auto;display:grid;gap:6px;align-content:start;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+  .op{width:100%;text-align:left;padding:12px 13px;border-radius:8px;background:#fff;border:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;text-transform:uppercase}
+  .op.on{background:#eaf0fa;border-color:var(--az);color:var(--az);font-weight:700}
+  .op.libre{background:#f0fdf4;border-color:#86efac;color:#166534}
+  .op-t{overflow-wrap:anywhere}
+  .op-c{background:#e2e8f0;color:#475569;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;flex-shrink:0}
+
   .tchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
   .tchip{display:inline-flex;align-items:center;gap:6px;background:#eaf0fa;color:var(--az);font-size:12px;font-weight:600;padding:3px 4px 3px 10px;border-radius:999px}
   .tchip button{background:var(--az);color:#fff;width:18px;height:18px;border-radius:50%;font-size:12px;line-height:1;padding:0}
-  .foto-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .foto-prev{width:64px;height:64px;border-radius:7px;border:1px dashed #cbd5e1;background:#f8fafc;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut);overflow:hidden}
+  .foto-panel{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .foto-prev{width:64px;height:64px;border-radius:7px;border:1px dashed #cbd5e1;background:#f8fafc;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut);overflow:hidden;flex-shrink:0}
   .foto-prev img{width:100%;height:100%;object-fit:cover}
 
   /* Detalle de visita */
@@ -112,36 +129,85 @@
   .dfoto{width:120px;height:90px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#dbe6f7,#eef2f8);display:flex;align-items:center;justify-content:center;color:#94a3b8;flex-shrink:0;cursor:pointer}
   .dfoto img{width:100%;height:100%;object-fit:cover}
   .dfoto svg{width:40px;height:40px}
-  .dinfo{flex:1;min-width:200px;display:grid;gap:4px}
+  .dinfo{flex:1;min-width:190px;display:grid;gap:4px}
   .dacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .dbody{padding:18px 22px 24px;display:grid;gap:18px}
-  .tot3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .tot3 div{border:1px solid var(--bd);border-radius:8px;padding:11px 14px;background:#fafbfd}
+  .tot3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .tot3 div{border:1px solid var(--bd);border-radius:8px;padding:11px 14px;background:#fafbfd;min-width:0}
   .tot3 div:last-child{background:var(--osc);border-color:var(--osc);color:#fff}
   .tot3 span{display:block;font-size:11.5px;opacity:.75}
-  .tot3 b{display:block;font:800 19px "Plus Jakarta Sans",sans-serif;margin-top:2px}
-  .sec h4{font:700 13px "Plus Jakarta Sans",sans-serif;color:var(--az);text-transform:uppercase;letter-spacing:.3px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .twrap{overflow-x:auto;border:1px solid var(--bd);border-radius:7px}
+  .tot3 b{display:block;font:800 19px "Plus Jakarta Sans",sans-serif;margin-top:2px;overflow-wrap:anywhere}
+  .sec h4{font:700 13px "Plus Jakarta Sans",sans-serif;color:var(--az);text-transform:uppercase;letter-spacing:.3px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .twrap{overflow-x:auto;border:1px solid var(--bd);border-radius:7px;-webkit-overflow-scrolling:touch}
   table{width:100%;border-collapse:collapse;font-size:12.5px}
-  th{background:#f1f5f9;color:var(--mut);font:700 11px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;text-align:left;padding:8px 10px;white-space:nowrap}
+  th{background:#f1f5f9;color:var(--az);font:700 11px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;text-align:left;padding:8px 10px;white-space:nowrap}
   td{padding:8px 10px;border-top:1px solid #eef2f6;vertical-align:middle}
   th.r,td.r{text-align:right;font-variant-numeric:tabular-nums}
   .cod{color:#1d4ed8;font-weight:700}
-  .tform{display:grid;grid-template-columns:1fr 150px 190px auto;gap:8px;margin-top:10px}
   .nota{font-size:11.5px;color:var(--mut)}
   .rowclick{cursor:pointer}.rowclick:hover td{background:#f5f8fd}
+
+  /* Feed limpio en móvil (menos bordes y menos fatiga visual) */
+  .det-feed{display:none;border-top:1px solid var(--bd)}
+  .det-msg{padding:10px 2px;display:grid;gap:4px;border-bottom:1px solid #eef2f6}
+  .det-msg:last-child{border-bottom:0}
+  .det-msg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .det-msg-tit{font-weight:600;color:var(--osc);font-size:13px;overflow-wrap:anywhere}
+  .det-msg-cant{font-weight:700;color:var(--az);font-size:12.5px;white-space:nowrap}
+  .det-msg-foot{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mut)}
+  .det-msg-foot b{color:var(--tx);font-weight:600}
+
   .sk{display:block;height:14px;border-radius:5px;background:linear-gradient(90deg,#eef2f6 25%,#e0e7ef 37%,#eef2f6 63%);background-size:400% 100%;animation:shim 1.3s ease infinite;margin:14px 22px}
+  .sk-card{border:1px solid var(--bd);border-radius:9px;background:#fff;overflow:hidden;display:flex;flex-direction:column;pointer-events:none}
+  .sk-img{height:150px;background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 37%,#e2e8f0 63%);background-size:400% 100%;animation:shim 1.3s ease infinite}
+  .sk-body{padding:12px 14px;display:grid;gap:8px}
+  .sk-line{height:13px;border-radius:5px;background:linear-gradient(90deg,#eef2f6 25%,#e0e7ef 37%,#eef2f6 63%);background-size:400% 100%;animation:shim 1.3s ease infinite;margin:0}
+  .sk-line.w-40{width:40%}.sk-line.w-65{width:65%}.sk-line.w-85{width:85%}
+  .sk-bcard{border:1px solid var(--bd);border-top:3px solid #cbd5e1;border-radius:8px;padding:13px 15px;background:#fafbfd;display:grid;gap:9px;pointer-events:none}
   @keyframes shim{0%{background-position:100% 0}100%{background-position:0 0}}
   .visor{position:fixed;inset:0;background:rgba(11,22,42,.78);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
   .visor img{max-width:94vw;max-height:88vh;border-radius:8px}
-  #aviso{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;padding:10px 18px;border-radius:8px;z-index:3000;box-shadow:0 8px 20px rgba(0,0,0,.3);max-width:92vw}
+  #aviso{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#fff;padding:10px 18px;border-radius:8px;z-index:3000;box-shadow:0 8px 20px rgba(0,0,0,.3);max-width:92vw}
   .pie-pagina{margin-top:auto;padding-top:24px;text-align:center;font-size:12px;color:rgba(255,255,255,.55)}
-  @media(max-width:800px){
-    .stats,.dos,.tot3{grid-template-columns:1fr}.layout{padding:16px 12px 30px}
-    .tform{grid-template-columns:1fr 1fr}.tform input:first-child{grid-column:1/-1}.tform select{grid-column:1/-1}
-    dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:14px 14px 0 0;max-height:94dvh;overflow-y:auto}
-    dialog.ancho{width:100vw}
-    .fila{align-items:stretch}
+
+  @media(max-width:860px){
+    .layout{padding:calc(14px + env(safe-area-inset-top)) 10px calc(32px + env(safe-area-inset-bottom));gap:12px}
+    .stats{gap:8px}
+    .stats div{padding:10px 8px;border-top-width:3px;box-shadow:none}
+    .stats span{font-size:10.5px;line-height:1.2}
+    .stats b{font-size:15px;margin-top:3px}
+    .tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}
+    .tab{justify-content:center;padding:8px 10px;font-size:12px}
+    .caja{padding:12px;box-shadow:none}
+    .fila{flex-direction:column;align-items:stretch;gap:8px;margin-bottom:10px}
+    .herr{width:100%}
+    .herr input[type=search]{flex:1 1 100%;width:100%!important;min-height:42px;font-size:16px}
+    .herr .principal{flex:1 1 auto;min-height:42px}
+    .seg{width:100%}
+    .seg button{flex:1;padding:7px 6px;font-size:11.5px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .vcard,.bcard{box-shadow:none}
+    .vimg{height:108px}
+    .vbody{padding:9px 10px;gap:3px}
+    .vbody h3{font-size:13px}
+    .foto-panel button{flex:1 1 auto;min-height:40px}
+    .dhead{padding:14px;gap:10px}
+    .dfoto{width:78px;height:62px}
+    .dbody{padding:12px 14px 20px;gap:14px}
+    .tot3{gap:6px}
+    .tot3 div{padding:8px 8px}
+    .tot3 span{font-size:10px}
+    .tot3 b{font-size:13.5px}
+    .twrap{display:none}
+    .det-feed{display:block}
+    .pie-modal{flex-direction:row}
+    .pie-modal button{flex:1;min-height:44px}
+    dialog:not(.sel-full){width:100vw;max-width:100vw;margin:auto 0 0;border-radius:14px 14px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+    dialog.ancho{width:100vw;max-height:95dvh;border-radius:14px 14px 0 0;padding:0}
+  }
+  @media(max-width:520px){
+    .dos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    #formBus .dos{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -149,13 +215,12 @@
 <div class="fondo"><div class="circulo c1"></div><div class="circulo c2"></div></div>
 
 <div class="layout">
-  <header>
-    <div class="marca">
-      <img src="/recursos/logo/Imagotipo_ThermoAir.svg" alt="ThermoAir" class="logo">
-      <p class="marca-subtitulo">Buses y Visitas</p>
-    </div>
-    <a class="btn-top" href="/inicio.html">Inicio</a>
-  </header>
+<header>
+  <div class="marca" data-shell-menu role="button" tabindex="0" aria-label="Abrir menú" style="cursor:pointer">
+    <img src="/recursos/logo/Imagotipo_ThermoAir.svg" alt="ThermoAir" class="logo">
+    <p class="marca-subtitulo">Buses y Visitas</p>
+  </div>
+</header>
 
   <main>
     <section class="stats">
@@ -179,11 +244,15 @@
           </div>
         </div>
         <div class="herr">
-          <input id="qVis" type="search" placeholder="Buscar placa, bus, cliente..." style="width:230px">
+          <input id="qVis" type="search" placeholder="Buscar placa, bus, cliente...">
           <button class="principal" type="button" id="btnNuevaVisita">+ Nueva visita</button>
         </div>
       </div>
-      <div class="grid" id="gridVisitas"></div>
+      <div class="grid" id="gridVisitas">
+        <div class="sk-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line w-65"></div><div class="sk-line w-40"></div><div class="sk-line w-85"></div></div></div>
+        <div class="sk-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line w-65"></div><div class="sk-line w-40"></div><div class="sk-line w-85"></div></div></div>
+        <div class="sk-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line w-65"></div><div class="sk-line w-40"></div><div class="sk-line w-85"></div></div></div>
+      </div>
       <div style="text-align:center;margin-top:14px" id="masWrap" hidden><button class="suave" type="button" id="btnMas">Ver más</button></div>
     </section>
 
@@ -196,11 +265,15 @@
           <button type="button" data-f="fuera">Fuera</button>
         </div>
         <div class="herr">
-          <input id="qBus" type="search" placeholder="Buscar placa, nombre o cliente..." style="width:230px">
+          <input id="qBus" type="search" placeholder="Buscar placa, nombre o cliente...">
           <button class="principal" type="button" id="btnNuevoBus">+ Nuevo bus</button>
         </div>
       </div>
-      <div class="grid" id="gridBuses"></div>
+      <div class="grid" id="gridBuses">
+        <div class="sk-bcard"><div class="sk-line w-40"></div><div class="sk-line w-85"></div><div class="sk-line w-65"></div></div>
+        <div class="sk-bcard"><div class="sk-line w-40"></div><div class="sk-line w-85"></div><div class="sk-line w-65"></div></div>
+        <div class="sk-bcard"><div class="sk-line w-40"></div><div class="sk-line w-85"></div><div class="sk-line w-65"></div></div>
+      </div>
     </section>
   </main>
 
@@ -212,6 +285,17 @@
 
 <!-- DETALLE DE BUS -->
 <dialog id="modalBusDet" class="ancho"><div id="busBody"></div></dialog>
+
+<!-- SELECTOR A PANTALLA COMPLETA (solo táctil, estilo almacen.html) -->
+<dialog id="sel" class="sel-full">
+  <div class="sel-top">
+    <h3 id="selTitulo">Seleccionar</h3>
+    <button type="button" class="x" id="selX" aria-label="Cerrar">×</button>
+  </div>
+  <input id="selQ" class="sel-q" type="search" placeholder="Buscar...">
+  <div class="sel-meta"><span id="selN">0 resultados</span><span>Toca una opción</span></div>
+  <div class="sel-l" id="selL"></div>
+</dialog>
 
 <!-- CREAR / EDITAR BUS -->
 <dialog id="modalBus">
@@ -250,7 +334,6 @@
       <div class="foto-prev" id="prevFoto">Sin foto</div>
       <button type="button" class="suave" id="btnCamara">Tomar foto</button>
       <button type="button" class="suave" id="btnGaleria">Elegir foto</button>
-      <button type="button" class="suave" id="btnQuitar" hidden>Quitar</button>
       <input type="file" id="fCamara" accept="image/*" capture="environment" hidden>
       <input type="file" id="fGaleria" accept="image/*" hidden>
     </div>
@@ -280,7 +363,7 @@
 
 <script>
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const norm = (v) => String(v ?? "").trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
 const money = (n) => new Intl.NumberFormat("es-CO", { style:"currency", currency:"COP", maximumFractionDigits:0 }).format(Number(n) || 0);
 const fN = (n) => Number(n).toLocaleString("es-CO", { maximumFractionDigits: 2 });
@@ -292,6 +375,28 @@ const ahora = () => { const d = new Date(); return {
 const dias = (a, b) => Math.round((new Date(b + "T12:00:00Z") - new Date(a + "T12:00:00Z")) / 864e5);
 const dur = (v) => { const d = dias(v.fecha_entrada, v.fecha_salida || ahora().fecha); return d <= 0 ? (v.fecha_salida ? "Mismo día" : "Hoy") : `${d} ${d === 1 ? "día" : "días"}`; };
 const ICON_BUS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 11h18M7 21v-4M17 21v-4"/><circle cx="7.5" cy="14" r=".8"/><circle cx="16.5" cy="14" r=".8"/></svg>`;
+
+/* ---------------- MODO TÁCTIL (solo celular/tablet) ---------------- */
+const MQ = matchMedia("(hover:none) and (pointer:coarse)");
+const tactil = () => MQ.matches;
+const CAMPOS_SEL = ["inpCliente", "inpBus", "inpTec"];
+const comboLocks = { inpCliente: false, inpBus: false, inpTec: false };
+
+function aplicarModo() {
+  const t = tactil();
+  document.documentElement.classList.toggle("tactil", t);
+  CAMPOS_SEL.forEach((id) => {
+    const e = $(id); if (!e) return;
+    const ro = t || comboLocks[id];
+    e.readOnly = ro;
+    t ? e.setAttribute("inputmode", "none") : e.removeAttribute("inputmode");
+  });
+  const sel = $("sel");
+  if (!t && sel?.open) sel.close();
+}
+
+MQ.addEventListener?.("change", aplicarModo);
+aplicarModo();
 
 function avisar(msg, ok = false) {
   const a = $("aviso"); a.textContent = msg; a.style.background = ok ? "#16a34a" : "#0f1e38"; a.hidden = false;
@@ -323,13 +428,17 @@ function maskPlaca(v) {
 document.querySelectorAll(".placa").forEach((i) => i.addEventListener("input", () => { i.value = maskPlaca(i.value); }));
 
 /* ---------------- ESTADO ---------------- */
-const S = { buses:[], clientes:[], visitas:[], tec:[], busMap:new Map(), fV:"activas", fB:"todos", lim:30 };
+const S = { buses:[], clientes:[], visitas:[], tec:[], busMap:new Map(), fV:"activas", fB:"todos", lim:30, cargando:true };
 let D = null, detId = null, busDetId = null;
 
 async function cargar() {
-  const d = await api("/api/buses-taller");
-  S.buses = d.buses || []; S.clientes = d.clientes || []; S.visitas = d.visitas || [];
-  S.busMap = new Map(S.buses.map((b) => [String(b.id), b]));
+  try {
+    const d = await api("/api/buses-taller");
+    S.buses = d.buses || []; S.clientes = d.clientes || []; S.visitas = d.visitas || [];
+    S.busMap = new Map(S.buses.map((b) => [String(b.id), b]));
+  } finally {
+    S.cargando = false;
+  }
   pintar();
   if ($("modalBusDet").open) renderBusDet();
 }
@@ -358,6 +467,10 @@ const carga = new IntersectionObserver((es) => es.forEach(async (e) => {
 pintar.fotos = new Map();
 
 function pintarVisitas() {
+  if (S.cargando) {
+    $("gridVisitas").innerHTML = Array.from({ length: 3 }, () => `<div class="sk-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line w-65"></div><div class="sk-line w-40"></div><div class="sk-line w-85"></div></div></div>`).join("");
+    return;
+  }
   const q = norm($("qVis").value), hist = S.fV === "historial";
   let lista = S.visitas.filter((v) => hist ? !!v.fecha_salida : !v.fecha_salida)
     .filter((v) => { const b = busDe(v); return !q || norm(`${placaDe(b)} ${nombreDe(b)} ${b?.cliente || ""} ${v.observaciones || ""}`).includes(q); });
@@ -380,6 +493,10 @@ function pintarVisitas() {
 }
 
 function pintarBuses() {
+  if (S.cargando) {
+    $("gridBuses").innerHTML = Array.from({ length: 3 }, () => `<div class="sk-bcard"><div class="sk-line w-40"></div><div class="sk-line w-85"></div><div class="sk-line w-65"></div></div>`).join("");
+    return;
+  }
   const q = norm($("qBus").value);
   const lista = S.buses.filter((b) => (S.fB === "todos" || (S.fB === "dentro") === !!b.visita_activa_id) && (!q || norm(`${b.placa} ${b.nombre} ${b.cliente}`).includes(q)));
   $("gridBuses").innerHTML = lista.length ? lista.map((b) => `<article class="bcard" data-b="${b.id}">
@@ -407,37 +524,155 @@ document.querySelectorAll("[data-cerrar]").forEach((b) => (b.onclick = () => $(b
 $("visor").onclick = () => ($("visor").style.display = "none");
 const verFoto = (src) => { if (!src) return; $("visorImg").src = src; $("visor").style.display = "flex"; };
 
-/* ---------------- COMBOBOX ---------------- */
-function combo(inp, list, getItems, onPick, vacio = "Sin coincidencias") {
-  let idx = -1, cache = [];
-  const draw = (f = "") => {
-    const q = norm(f); cache = getItems().filter((i) => !q || norm(i.label + " " + i.code).includes(q)).slice(0, 60); idx = -1;
-    list.innerHTML = cache.length ? cache.map((i, k) => `<div class="combo-opt" data-k="${k}"><span>${esc(i.label)}</span>${i.code ? `<small>${esc(i.code)}</small>` : ""}</div>`).join("") : `<div class="combo-empty">${esc(vacio)}</div>`;
-    list.classList.add("abierto");
+/* ---------------- COMBOBOX ESCRITORIO + SELECTOR A PANTALLA COMPLETA (TÁCTIL) ---------------- */
+let busSel = null, fotoData = "", fotoCambio = false, editVisitaId = null, esperandoFoto = false; const tecSel = new Map();
+const busesLibres = () => S.buses.filter((b) => !b.visita_activa_id);
+const combos = {};
+
+const CAMPOS_CFG = {
+  inpCliente: {
+    t: "Cliente", ph: "Buscar cliente o escribir uno nuevo", libre: true, vacio: "Se creará al guardar",
+    items: () => S.clientes.map((c) => ({ label: c.nombre, code: "", raw: c, h: norm(c.nombre) })),
+    act: () => norm($("inpCliente").value),
+    elegir: (i) => { $("inpCliente").value = i.label; $("inpCliente").classList.add("ok"); }
+  },
+  inpBus: {
+    t: "Bus disponible", ph: "Buscar por placa o nombre", libre: false, vacio: "No hay buses disponibles",
+    items: () => (editVisitaId ? [] : busesLibres().map((b) => {
+      const lbl = `${placaDe(b)} · ${nombreDe(b)}`;
+      const code = b.cliente === "Sin cliente" ? "" : b.cliente;
+      return { label: lbl, code, raw: b, h: norm(`${lbl} ${code}`) };
+    })),
+    act: () => busSel?.id,
+    matchAct: (i, a) => a != null && String(i.raw?.id) === String(a),
+    elegir: (i) => { busSel = i.raw; $("inpBus").value = i.label; $("inpBus").classList.add("ok"); }
+  },
+  inpTec: {
+    t: "Técnico", ph: "Buscar técnico para asignar", libre: false, vacio: "Sin técnicos disponibles",
+    items: () => S.tec.filter((t) => !tecSel.has(t.id)).map((t) => ({ label: t.nombre, code: "Técnico", raw: t, fill: "", h: norm(t.nombre) })),
+    act: () => null,
+    elegir: (i) => { tecSel.set(i.raw.id, i.raw.nombre); pintarTec(); $("inpTec").value = ""; $("inpTec").classList.remove("ok"); }
+  }
+};
+
+function combo(id, listId, onType) {
+  const inp = $(id), list = $(listId), cfg = CAMPOS_CFG[id];
+  let idx = -1, vis = [];
+  const filtrar = (q) => {
+    const terms = norm(q).split(" ").filter(Boolean);
+    return cfg.items().filter((i) => terms.every((t) => i.h.includes(t))).slice(0, 80);
   };
   const close = () => list.classList.remove("abierto");
-  const pick = (k) => { const i = cache[k]; if (!i) return; inp.value = i.fill ?? i.label; close(); onPick(i.raw); };
-  inp.addEventListener("focus", () => draw(inp.value));
-  inp.addEventListener("input", () => { draw(inp.value); onPick(null); });
+  const drawPC = () => {
+    if (tactil() || comboLocks[id]) return;
+    vis = filtrar(inp.value); idx = -1;
+    list.innerHTML = vis.length
+      ? vis.map((i, k) => `<div class="combo-opt" data-k="${k}"><span>${esc(i.label)}</span>${i.code ? `<small>${esc(i.code)}</small>` : ""}</div>`).join("")
+      : `<div class="combo-empty">${esc(cfg.vacio)}</div>`;
+    list.classList.add("abierto");
+  };
+  const pick = (i) => { if (!i) return; close(); cfg.elegir(i); };
+  combos[id] = { close, drawPC };
+
+  inp.addEventListener("focus", () => { if (!tactil()) drawPC(); });
+  inp.addEventListener("input", () => {
+    if (tactil()) return;
+    inp.classList.remove("ok");
+    drawPC();
+    onType?.(inp.value);
+  });
   inp.addEventListener("keydown", (e) => {
+    if (tactil()) { if (e.key !== "Tab") e.preventDefault(); abrirSel(id); return; }
     const o = list.querySelectorAll(".combo-opt"); if (!list.classList.contains("abierto") || !o.length) return;
     if (e.key === "ArrowDown") { e.preventDefault(); idx = (idx + 1) % o.length; }
     else if (e.key === "ArrowUp") { e.preventDefault(); idx = (idx - 1 + o.length) % o.length; }
-    else if (e.key === "Enter" && idx >= 0) { e.preventDefault(); pick(idx); return; }
+    else if (e.key === "Enter" && idx >= 0) { e.preventDefault(); pick(vis[idx]); return; }
     else if (e.key === "Escape") { e.stopPropagation(); close(); return; }
-    o.forEach((x, i) => x.classList.toggle("activo", i === idx)); if (idx >= 0) o[idx].scrollIntoView({ block:"nearest" });
+    o.forEach((x, k) => x.classList.toggle("activo", k === idx));
+    if (idx >= 0) o[idx].scrollIntoView({ block:"nearest" });
   });
-  list.addEventListener("pointerdown", (e) => { const o = e.target.closest(".combo-opt"); if (!o) return; e.preventDefault(); pick(+o.dataset.k); });
+  list.addEventListener("pointerdown", (e) => { const o = e.target.closest(".combo-opt"); if (!o) return; e.preventDefault(); pick(vis[+o.dataset.k]); });
   inp.addEventListener("blur", () => setTimeout(close, 150));
 }
 
+let campoSel = null, visiblesSel = [];
+function dibujarSel() {
+  if (!campoSel) return;
+  const cfg = CAMPOS_CFG[campoSel];
+  const txt = $("selQ").value.trim().toUpperCase();
+  const terms = norm(txt).split(" ").filter(Boolean);
+  visiblesSel = cfg.items().filter((i) => terms.every((t) => i.h.includes(t))).slice(0, 80);
+  const act = cfg.act();
+  let h = cfg.libre && txt
+    ? `<button type="button" class="op libre" data-libre><span class="op-t">Usar «${esc(txt)}»</span><span class="op-c">Nuevo</span></button>`
+    : "";
+  h += visiblesSel.map((i, k) => {
+    const on = cfg.matchAct ? cfg.matchAct(i, act) : (act && i.label === act);
+    return `<button type="button" class="op${on ? " on" : ""}" data-k="${k}"><span class="op-t">${esc(i.label)}</span>${i.code ? `<span class="op-c">${esc(i.code)}</span>` : ""}</button>`;
+  }).join("");
+  $("selL").innerHTML = h || `<div class="combo-empty">${esc(cfg.vacio)}</div>`;
+  $("selN").textContent = `${visiblesSel.length}${visiblesSel.length === 80 ? "+" : ""} resultado${visiblesSel.length === 1 ? "" : "s"}`;
+}
+function ajustarSel() {
+  const v = window.visualViewport, s = $("sel");
+  if (v && s.open) { s.style.height = v.height + "px"; s.style.top = v.offsetTop + "px"; }
+}
+function abrirSel(id) {
+  if (comboLocks[id]) return;
+  campoSel = id;
+  const cfg = CAMPOS_CFG[id], s = $("sel");
+  $("selTitulo").textContent = cfg.t;
+  $("selQ").value = "";
+  $("selQ").placeholder = cfg.ph;
+  s.showModal();
+  ajustarSel();
+  dibujarSel();
+  $("selQ").focus();
+}
+CAMPOS_SEL.forEach((id) => $(id).addEventListener("click", () => { if (tactil()) abrirSel(id); }));
+$("selQ").addEventListener("input", dibujarSel);
+$("selQ").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  const libre = $("selL").querySelector("[data-libre]");
+  if (visiblesSel.length === 1 || (visiblesSel.length && !libre)) {
+    CAMPOS_CFG[campoSel].elegir(visiblesSel[0]); $("sel").close();
+  } else if (libre) libre.click();
+});
+$("selX").onclick = () => $("sel").close();
+$("sel").addEventListener("close", () => { $("sel").style.height = ""; $("sel").style.top = ""; campoSel = null; });
+window.visualViewport?.addEventListener("resize", ajustarSel);
+window.visualViewport?.addEventListener("scroll", ajustarSel);
+$("selL").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b || !campoSel) return;
+  if (b.hasAttribute("data-libre")) {
+    const val = $("selQ").value.trim().toUpperCase();
+    $("inpCliente").value = val; $("inpCliente").classList.remove("ok");
+  } else if (visiblesSel[+b.dataset.k]) {
+    CAMPOS_CFG[campoSel].elegir(visiblesSel[+b.dataset.k]);
+  }
+  $("sel").close();
+};
+
+combo("inpCliente", "listCliente");
+combo("inpBus", "listBus", () => { busSel = null; });
+combo("inpTec", "listTec");
+
 /* ---------------- BUS: crear / editar ---------------- */
 let editBusId = null;
-combo($("inpCliente"), $("listCliente"), () => S.clientes.map((c) => ({ label: c.nombre, code: "" })), () => {}, "Se creará al guardar");
 function abrirFormBus(b = null) {
   editBusId = b?.id ?? null; $("formBus").reset();
   $("tBus").textContent = b ? "Editar bus" : "Crear bus"; $("gBus").textContent = b ? "Guardar cambios" : "Guardar bus";
-  if (b) { const f = $("formBus"); f.nombre.value = b.nombre || ""; f.placa.value = b.placa || ""; f.cliente.value = b.cliente && b.cliente !== "Sin cliente" ? b.cliente : ""; }
+  $("inpCliente").classList.remove("ok");
+  if (b) {
+    const f = $("formBus");
+    f.nombre.value = b.nombre || "";
+    f.placa.value = b.placa || "";
+    const cli = b.cliente && b.cliente !== "Sin cliente" ? b.cliente : "";
+    f.cliente.value = cli;
+    if (cli) $("inpCliente").classList.add("ok");
+  }
+  aplicarModo();
   $("modalBus").showModal(); document.activeElement?.blur?.();
 }
 $("btnNuevoBus").onclick = () => abrirFormBus();
@@ -455,37 +690,96 @@ $("formBus").onsubmit = async (e) => {
 };
 
 /* ---------------- VISITA: crear / editar ---------------- */
-let busSel = null, fotoData = "", fotoCambio = false, editVisitaId = null; const tecSel = new Map();
-const busesLibres = () => S.buses.filter((b) => !b.visita_activa_id);
-combo($("inpBus"), $("listBus"), () => (editVisitaId ? [] : busesLibres().map((b) => ({ label: `${placaDe(b)} · ${nombreDe(b)}`, code: b.cliente === "Sin cliente" ? "" : b.cliente, raw: b }))), (b) => { busSel = b; }, "No hay buses disponibles (¿ya está en taller o no está registrado?)");
-combo($("inpTec"), $("listTec"), () => S.tec.filter((t) => !tecSel.has(t.id)).map((t) => ({ label: t.nombre, code: "", raw: t, fill: "" })), (t) => { if (t) { tecSel.set(t.id, t.nombre); pintarTec(); $("inpTec").value = ""; } }, "Sin técnicos");
 function pintarTec() { $("tecChips").innerHTML = [...tecSel].map(([id, n]) => `<span class="tchip">${esc(n)}<button type="button" data-rt="${id}">×</button></span>`).join(""); }
 $("tecChips").onclick = (e) => { const b = e.target.closest("[data-rt]"); if (b) { tecSel.delete(Number(b.dataset.rt)); pintarTec(); } };
 
-function setFoto(url = "", cambio = true) { fotoData = url; fotoCambio = cambio; $("prevFoto").innerHTML = url ? `<img src="${esc(url)}" alt="">` : "Sin foto"; $("btnQuitar").hidden = !url; }
+function setFoto(url = "", cambio = true) { fotoData = url; fotoCambio = cambio; $("prevFoto").innerHTML = url ? `<img src="${esc(url)}" alt="">` : "Sin foto"; }
 function comprimir(file, maxW = 1024, q = 0.7) {
   return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => {
     let w = img.width, h = img.height; if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
     const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h); res(c.toDataURL("image/jpeg", q)); };
     img.onerror = rej; img.src = r.result; }; r.onerror = rej; r.readAsDataURL(file); });
 }
-const onFile = async (f) => { if (!f) return; try { setFoto(await comprimir(f)); } catch { avisar("No se pudo leer la foto."); } };
-$("btnCamara").onclick = () => $("fCamara").click(); $("btnGaleria").onclick = () => $("fGaleria").click(); $("btnQuitar").onclick = () => setFoto("");
-$("fCamara").onchange = (e) => onFile(e.target.files?.[0]); $("fGaleria").onchange = (e) => onFile(e.target.files?.[0]);
+function guardarBorradorVisita() {
+  try {
+    sessionStorage.setItem("thermo_visita_draft", JSON.stringify({
+      editVisitaId, busSel, busText: $("inpBus").value, fecha: $("vFecha").value, hora: $("vHora").value,
+      obs: $("vObs").value, tecs: [...tecSel.entries()], fotoData, fotoCambio, detId
+    }));
+  } catch {}
+}
+function lanzarInputFoto(inputEl) {
+  esperandoFoto = true;
+  guardarBorradorVisita();
+  inputEl.value = "";
+  inputEl.click();
+}
+const onFile = async (f) => {
+  esperandoFoto = false;
+  if (!f) return;
+  try {
+    const dataUrl = await comprimir(f);
+    setFoto(dataUrl, true);
+    guardarBorradorVisita();
+    if (!$("modalVisita").open) $("modalVisita").showModal();
+  } catch { avisar("No se pudo leer la foto."); }
+};
+$("btnCamara").onclick = () => lanzarInputFoto($("fCamara"));
+$("btnGaleria").onclick = () => lanzarInputFoto($("fGaleria"));
+$("fCamara").onchange = (e) => onFile(e.target.files?.[0]);
+$("fGaleria").onchange = (e) => onFile(e.target.files?.[0]);
+window.addEventListener("focus", () => {
+  if (!esperandoFoto) return;
+  setTimeout(() => {
+    esperandoFoto = false;
+    if (!$("modalVisita").open) {
+      try {
+        const raw = sessionStorage.getItem("thermo_visita_draft");
+        if (raw) {
+          const d = JSON.parse(raw);
+          editVisitaId = d.editVisitaId ?? null;
+          busSel = d.busSel ?? null;
+          tecSel.clear();
+          (d.tecs || []).forEach(([k, v]) => tecSel.set(k, v));
+          pintarTec();
+          $("inpBus").value = d.busText || "";
+          $("inpBus").classList.toggle("ok", !!busSel);
+          $("vFecha").value = d.fecha || "";
+          $("vHora").value = d.hora || "";
+          $("vObs").value = d.obs || "";
+          if (d.fotoData) setFoto(d.fotoData, !!d.fotoCambio);
+          comboLocks.inpBus = !!editVisitaId;
+          aplicarModo();
+          $("modalVisita").showModal();
+        }
+      } catch {}
+    }
+  }, 180);
+});
 
 function abrirFormVisita(v = null, busPre = null) {
   editVisitaId = v?.id ?? null; $("formVisita").reset(); tecSel.clear(); busSel = null;
   $("tVisita").textContent = v ? "Editar visita" : "Nueva visita"; $("gVisita").textContent = v ? "Guardar cambios" : "Guardar visita";
-  $("inpBus").readOnly = !!v;
+  comboLocks.inpBus = !!v;
+  $("inpBus").classList.remove("ok");
+  $("inpTec").classList.remove("ok");
   if (v) {
-    const b = busDe(v); busSel = b; $("inpBus").value = `${placaDe(b)} · ${nombreDe(b)}`;
+    const b = busDe(v); busSel = b;
+    $("inpBus").value = `${placaDe(b)} · ${nombreDe(b)}`;
+    $("inpBus").classList.add("ok");
     $("vFecha").value = v.fecha_entrada || ""; $("vHora").value = String(v.hora_entrada || "").slice(0, 5); $("vObs").value = v.observaciones || "";
     (D?.tecnicos || []).forEach((t) => tecSel.set(t.id, t.nombre)); setFoto(D?.visita?.foto || "", false);
   } else {
-    if (busPre) { busSel = busPre; $("inpBus").value = `${placaDe(busPre)} · ${nombreDe(busPre)}`; }
+    if (busPre) {
+      busSel = busPre;
+      $("inpBus").value = `${placaDe(busPre)} · ${nombreDe(busPre)}`;
+      $("inpBus").classList.add("ok");
+    }
     setFoto("", false);
   }
-  pintarTec(); $("modalVisita").showModal(); document.activeElement?.blur?.();
+  pintarTec();
+  aplicarModo();
+  $("modalVisita").showModal(); document.activeElement?.blur?.();
 }
 $("btnNuevaVisita").onclick = () => abrirFormVisita();
 $("formVisita").onsubmit = async (e) => {
@@ -499,6 +793,7 @@ $("formVisita").onsubmit = async (e) => {
   try {
     if (editVisitaId) { if (fotoCambio) body.foto = fotoData || null; await enviar("/api/visitas/" + editVisitaId, body, "PATCH"); }
     else await enviar("/api/visitas", { ...body, bus_id: bus.id, foto: fotoData || null });
+    sessionStorage.removeItem("thermo_visita_draft");
     $("modalVisita").close(); avisar(editVisitaId ? "Visita actualizada." : "Visita registrada.", true); await cargar();
     if (editVisitaId) await recargarDet();
   } catch (err) { avisar(err.message); } finally { btn.disabled = false; }
@@ -514,7 +809,25 @@ async function recargarDet() { if (!detId) return; try { D = await api("/api/vis
 
 function renderDet() {
   const { visita: v, bus: b, salidas, trabajos, tecnicos, totales } = D, abierta = !v.fecha_salida;
-  const opciones = S.tec.map((t) => `<option value="${t.id}">${esc(t.nombre)}</option>`).join("");
+  const salidasFeed = salidas.length
+    ? salidas.map((s) => `<div class="det-msg">
+        <div class="det-msg-top">
+          <div><div class="det-msg-tit">${esc(s.descripcion || "Producto")}</div><div class="meta"><span class="cod">${esc(s.codigo || "S/C")}</span> · ${fDate(s.fecha)} ${fHora(s.hora)}</div></div>
+          <span class="det-msg-cant">${fN(s.cantidad)} uds</span>
+        </div>
+        <div class="det-msg-foot"><span>Vr. unit.: <b>${money(s.precio_unitario)}</b></span><span>Subtotal: <b>${money(s.subtotal)}</b></span><span>Recibió: <b>${esc(s.receptor || "—")}</b></span></div>
+      </div>`).join("")
+    : `<p class="vacio">Sin salidas registradas para esta visita.</p>`;
+
+  const trabajosFeed = trabajos.length
+    ? trabajos.map((t) => `<div class="det-msg">
+        <div class="det-msg-top">
+          <div><div class="det-msg-tit">${esc(t.descripcion)}</div><div class="meta">${fDate(t.fecha)} ${fHora(t.hora)} · ${esc(t.tecnico || "—")}</div></div>
+          <span class="det-msg-cant">${money(t.valor)}</span>
+        </div>
+      </div>`).join("")
+    : `<p class="vacio">Sin trabajos registrados.</p>`;
+
   $("detBody").innerHTML = `
   <div class="dhead">
     <div class="dfoto" data-act="foto">${v.foto ? `<img src="${esc(v.foto)}" alt="">` : ICON_BUS}</div>
@@ -541,38 +854,31 @@ function renderDet() {
       <div class="meta" style="color:var(--tx)"><b>Técnicos:</b> ${tecnicos.length ? esc(tecnicos.map((t) => t.nombre).join(", ")) : "Sin asignar"}</div>
       <div class="meta" style="color:var(--tx);margin-top:4px"><b>Observaciones:</b> ${esc(v.observaciones || "—")}</div>
     </div>
-    <div class="sec"><h4><span>Salidas de almacén (${salidas.length})</span><a class="meta" href="/herramientas/almacen.html">Registrar en Almacén →</a></h4>
+    <div class="sec"><h4><span>Salidas de almacén (${salidas.length})</span><a class="link-almacen" href="/herramientas/almacen.html">Registrar en Almacén</a></h4>
       <div class="twrap"><table><thead><tr><th>Fecha</th><th>Código</th><th>Producto</th><th class="r">Cant.</th><th class="r">Vr. unit.</th><th class="r">Subtotal</th><th>Recibió</th></tr></thead><tbody>
       ${salidas.length ? salidas.map((s) => `<tr><td>${fDate(s.fecha)}<div class="meta">${fHora(s.hora)}</div></td><td class="cod">${esc(s.codigo || "S/C")}</td><td>${esc(s.descripcion || "Producto")}</td><td class="r">${fN(s.cantidad)}</td><td class="r">${money(s.precio_unitario)}</td><td class="r"><b>${money(s.subtotal)}</b></td><td>${esc(s.receptor || "—")}</td></tr>`).join("")
         : `<tr><td colspan="7" class="meta" style="text-align:center;padding:16px">Sin salidas registradas para esta visita.</td></tr>`}
-      </tbody></table></div></div>
-    <div class="sec"><h4><span>Trabajos realizados (${trabajos.length})</span></h4>
-      <div class="twrap"><table><thead><tr><th>Fecha</th><th>Trabajo</th><th>Técnico</th><th class="r">Valor</th><th></th></tr></thead><tbody>
-      ${trabajos.length ? trabajos.map((t) => `<tr><td>${fDate(t.fecha)}<div class="meta">${fHora(t.hora)}</div></td><td>${esc(t.descripcion)}</td><td>${esc(t.tecnico || "—")}</td><td class="r"><b>${money(t.valor)}</b></td><td class="r">${abierta ? `<button class="peligro" data-dt="${t.id}" type="button">Quitar</button>` : ""}</td></tr>`).join("")
-        : `<tr><td colspan="5" class="meta" style="text-align:center;padding:16px">Sin trabajos registrados.</td></tr>`}
       </tbody></table></div>
-      ${abierta ? `<div class="tform"><input id="tDesc" maxlength="200" placeholder="Descripción del trabajo..."><input id="tVal" inputmode="numeric" placeholder="Valor $"><select id="tTec"><option value="">Técnico (opcional)</option>${opciones}</select><button class="principal" data-act="addTrab" type="button">+ Agregar</button></div>` : `<p class="nota" style="margin-top:8px">Reabre la visita para agregar o quitar trabajos.</p>`}
+      <div class="det-feed">${salidasFeed}</div>
+    </div>
+    <div class="sec"><h4><span>Trabajos realizados (${trabajos.length})</span><a class="link-almacen" href="/herramientas/trabajos.html">Gestionar en Trabajos</a></h4>
+      <div class="twrap"><table><thead><tr><th>Fecha</th><th>Trabajo</th><th>Técnico</th><th class="r">Valor</th></tr></thead><tbody>
+      ${trabajos.length ? trabajos.map((t) => `<tr><td>${fDate(t.fecha)}<div class="meta">${fHora(t.hora)}</div></td><td>${esc(t.descripcion)}</td><td>${esc(t.tecnico || "—")}</td><td class="r"><b>${money(t.valor)}</b></td></tr>`).join("")
+        : `<tr><td colspan="4" class="meta" style="text-align:center;padding:16px">Sin trabajos registrados.</td></tr>`}
+      </tbody></table></div>
+      <div class="det-feed">${trabajosFeed}</div>
     </div>
     <p class="nota">Factura preliminar: los repuestos se valoran con el precio de venta actual del catálogo. Los valores pueden cambiar hasta facturar.</p>
   </div>`;
 }
 
-$("detBody").addEventListener("input", (e) => { if (e.target.id === "tVal") { const n = e.target.value.replace(/\D/g, ""); e.target.value = n ? Number(n).toLocaleString("es-CO") : ""; } });
 $("detBody").addEventListener("click", async (e) => {
-  const del = e.target.closest("[data-dt]");
-  if (del) { if (!confirm("¿Quitar este trabajo?")) return; try { await enviar("/api/trabajos/" + del.dataset.dt, null, "DELETE"); await cargar(); await recargarDet(); } catch (err) { avisar(err.message); } return; }
   const a = e.target.closest("[data-act]")?.dataset.act; if (!a) return;
   if (a === "x") return $("modalDet").close();
   if (a === "foto") return verFoto(D.visita.foto);
   if (a === "editar") return abrirFormVisita({ ...D.visita, ...S.visitas.find((x) => x.id === D.visita.id) });
   if (a === "cerrar") { const n = ahora(); $("cFecha").value = n.fecha; $("cHora").value = n.hora; return $("modalCerrar").showModal(); }
-  if (a === "reabrir") { try { await enviar(`/api/visitas/${detId}/reabrir`); avisar("Visita reabierta.", true); await cargar(); await recargarDet(); } catch (err) { avisar(err.message); } return; }
-  if (a === "addTrab") {
-    const descripcion = $("tDesc").value.trim().toUpperCase(), valor = Number($("tVal").value.replace(/\D/g, "")) || 0;
-    if (!descripcion) return avisar("Describe el trabajo realizado.");
-    try { await enviar(`/api/visitas/${detId}/trabajos`, { descripcion, valor, colaborador_id: $("tTec").value || null }); avisar("Trabajo agregado.", true); await cargar(); await recargarDet(); }
-    catch (err) { avisar(err.message); }
-  }
+  if (a === "reabrir") { try { await enviar(`/api/visitas/${detId}/reabrir`); avisar("Visita reabierta.", true); await cargar(); await recargarDet(); } catch (err) { avisar(err.message); } }
 });
 $("btnConfCerrar").onclick = async () => {
   try { await enviar(`/api/visitas/${detId}/cerrar`, { fecha_salida: $("cFecha").value, hora_salida: $("cHora").value }); $("modalCerrar").close(); avisar("Visita finalizada.", true); await cargar(); await recargarDet(); }
@@ -585,6 +891,16 @@ function renderBusDet() {
   const b = S.busMap.get(String(busDetId)); if (!b) return;
   const vs = S.visitas.filter((v) => String(v.bus_id) === String(b.id)), dentro = !!b.visita_activa_id;
   const trab = vs.reduce((a, v) => a + v.n_trabajos, 0), sal = vs.reduce((a, v) => a + v.n_salidas, 0);
+  const histFeed = vs.length
+    ? vs.map((v) => `<div class="det-msg rowclick" data-vv="${v.id}">
+        <div class="det-msg-top">
+          <div><div class="det-msg-tit">${fDate(v.fecha_entrada)} → ${fDate(v.fecha_salida)} · ${dur(v)}</div><div class="meta">Rep.: ${money(v.total_salidas)} · Trab.: ${money(v.total_trabajos)}</div></div>
+          <span class="pill ${v.fecha_salida ? "off" : "on"}">${v.fecha_salida ? "Finalizada" : "En taller"}</span>
+        </div>
+        <div class="det-msg-foot"><span>Total: <b>${money(v.total)}</b></span></div>
+      </div>`).join("")
+    : `<p class="vacio">Este bus aún no tiene visitas.</p>`;
+
   $("busBody").innerHTML = `
   <div class="dhead">
     <div class="dinfo"><div><span class="plate big">${esc(placaDe(b))}</span></div><h2 style="margin:0">${esc(nombreDe(b))}</h2><div class="meta">Cliente: ${esc(b.cliente)}</div></div>
@@ -594,7 +910,7 @@ function renderBusDet() {
       <button class="x" data-ba="x" type="button" aria-label="Cerrar">×</button></div>
   </div>
   <div class="dbody">
-    <div class="tot3" style="grid-template-columns:repeat(4,1fr)">
+    <div class="tot3" style="grid-template-columns:repeat(4,minmax(0,1fr))">
       <div><span>Visitas</span><b>${b.n_visitas}</b></div><div><span>Última visita</span><b style="font-size:15px">${fDate(b.ultima_visita)}</b></div>
       <div><span>Repuestos / trabajos</span><b>${sal} / ${trab}</b></div><div><span>Total acumulado</span><b>${money(b.total_acumulado)}</b></div>
     </div>
@@ -602,7 +918,9 @@ function renderBusDet() {
       <div class="twrap"><table><thead><tr><th>Entrada</th><th>Salida</th><th>Duración</th><th class="r">Repuestos</th><th class="r">Trabajos</th><th class="r">Total</th><th>Estado</th></tr></thead><tbody>
       ${vs.length ? vs.map((v) => `<tr class="rowclick" data-vv="${v.id}"><td>${fDate(v.fecha_entrada)}</td><td>${fDate(v.fecha_salida)}</td><td>${dur(v)}</td><td class="r">${money(v.total_salidas)}</td><td class="r">${money(v.total_trabajos)}</td><td class="r"><b>${money(v.total)}</b></td><td><span class="pill ${v.fecha_salida ? "off" : "on"}">${v.fecha_salida ? "Finalizada" : "En taller"}</span></td></tr>`).join("")
         : `<tr><td colspan="7" class="meta" style="text-align:center;padding:16px">Este bus aún no tiene visitas.</td></tr>`}
-      </tbody></table></div></div>
+      </tbody></table></div>
+      <div class="det-feed">${histFeed}</div>
+    </div>
   </div>`;
 }
 $("busBody").addEventListener("click", (e) => {
@@ -619,6 +937,6 @@ $("busBody").addEventListener("click", (e) => {
 pintar();
 Promise.all([cargar(), api("/api/tecnicos").then((d) => (S.tec = d.tecnicos || [])).catch(() => {})]).catch((e) => avisar(e.message));
 </script>
-<script src="/recursos/menu.js"></script>
+<script src="/recursos/shell.js"></script>
 </body>
 </html>

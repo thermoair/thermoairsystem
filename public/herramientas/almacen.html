@@ -2,239 +2,330 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1e38">
 <title>ThermoAir | Almacén</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --osc:#0f1e38; --azul:#1e355e; --azh:#2a487c; --texto:#182235; --muted:#64748b; --borde:#e2e8f0;
-          --ing:#15803d; --sal:#b91c1c; --ac:var(--sal); }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  [hidden] { display:none !important; }
-  body { height:100dvh; overflow:hidden; background:#172b4d; color:var(--texto); font:400 13px Inter,"Segoe UI",sans-serif; }
-  .fondo { position:fixed; inset:0; overflow:hidden; background:linear-gradient(135deg,#0b162a 0%,#172b4d 50%,#24406e 100%); }
-  .circulo { position:absolute; border-radius:50%; border:1px solid rgba(255,255,255,.08); }
-  .c1 { width:680px; height:680px; right:-200px; top:-220px; }
-  .c2 { width:480px; height:480px; right:-100px; top:-120px; border:1px dashed rgba(255,255,255,.12); }
-  .c3 { width:520px; height:520px; left:-180px; bottom:-180px; background:radial-gradient(circle,rgba(59,130,246,.08),transparent 70%); }
+:root{--osc:#0f1e38;--azul:#1e355e;--azh:#2a487c;--texto:#182235;--muted:#64748b;--borde:#e2e8f0;--ing:#15803d;--sal:#b91c1c;--ac:var(--sal)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+body{height:100dvh;overflow:hidden;background:#172b4d;color:var(--texto);font:400 13px Inter,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+body.nav-open{overflow:hidden}
+.fondo{position:fixed;inset:0;overflow:hidden;background:linear-gradient(135deg,#0b162a 0%,#172b4d 50%,#24406e 100%)}
+.circulo{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+.c1{width:680px;height:680px;right:-200px;top:-220px}
+.c2{width:480px;height:480px;right:-100px;top:-120px;border:1px dashed rgba(255,255,255,.12)}
+.c3{width:520px;height:520px;left:-180px;bottom:-180px;background:radial-gradient(circle,rgba(59,130,246,.08),transparent 70%)}
 
-  .layout { position:relative; z-index:1; width:min(1320px,100%); height:100dvh; margin:0 auto; padding:18px 22px 22px; display:flex; flex-direction:column; gap:16px; animation:entra .45s ease both; }
-  header { color:#fff; display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,.12); flex-shrink:0; }
-  .marca { display:inline-flex; flex-direction:column; align-items:center; gap:3px; }
-  .logo { height:42px; display:block; }
-  .marca-subtitulo { font:700 13.5px "Plus Jakarta Sans",sans-serif; color:rgba(255,255,255,.88); }
-  .btn-top { color:#fff; text-decoration:none; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22); border-radius:5px; padding:8px 16px; font:600 12.5px "Plus Jakarta Sans",sans-serif; }
-  .btn-top:hover { background:rgba(255,255,255,.16); }
-  .acciones { display:flex; align-items:center; gap:12px; }
-  #quien { color:rgba(255,255,255,.88); font:600 12.5px "Plus Jakarta Sans",sans-serif; }
+.layout{position:relative;z-index:1;width:min(1320px,100%);height:100dvh;margin:0 auto;padding:18px 22px 22px;display:flex;flex-direction:column;gap:16px;animation:entra .45s ease both}
+header{color:#fff;display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12);flex-shrink:0}
+.marca-btn{display:inline-flex;align-items:center;gap:12px;background:none;color:#fff;padding:5px 12px 5px 5px;border-radius:9px;text-align:left}
+.marca-btn:hover{background:rgba(255,255,255,.08)}
+.burger{width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
+.burger svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.marca{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.logo{height:40px;display:block}
+.marca-subtitulo{font:700 13.5px "Plus Jakarta Sans",sans-serif;color:rgba(255,255,255,.88)}
+.btn-top{color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:5px;padding:8px 16px;font:600 12.5px "Plus Jakarta Sans",sans-serif}
+.btn-top:hover{background:rgba(255,255,255,.16)}
+.acciones{display:flex;align-items:center;gap:12px}
+#quien{color:rgba(255,255,255,.88);font:600 12.5px "Plus Jakarta Sans",sans-serif}
 
-  button, input { font:inherit; color:inherit; }
-  button { cursor:pointer; border:0; border-radius:6px; font-weight:600; transition:background .15s, color .15s, opacity .15s; }
-  button:disabled { opacity:.6; cursor:default; }
-  input { width:100%; padding:9px 12px; border:1px solid var(--borde); border-radius:6px; background:#fff; }
-  input:focus { outline:none; border-color:var(--azul); box-shadow:0 0 0 3px rgba(30,53,94,.12); }
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:6px;font-weight:600;transition:background .15s,color .15s,opacity .15s}
+button:disabled{opacity:.6;cursor:default}
+input{width:100%;padding:9px 12px;border:1px solid var(--borde);border-radius:6px;background:#fff}
+input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(30,53,94,.12)}
+.btn-sal,.btn-ing,.suave{padding:9px 16px;white-space:nowrap}
+.btn-sal,.btn-ing{color:#fff}
+.btn-sal{background:var(--sal)}.btn-sal:hover{background:#991b1b}
+.btn-ing{background:var(--ing)}.btn-ing:hover{background:#166534}
+.suave{background:#eaf0fa;color:var(--azul)}.suave:hover{background:#dce6f7}
+.busy{position:relative;padding-left:34px}
+.busy::before{content:"";position:absolute;left:12px;top:50%;width:14px;height:14px;margin-top:-7px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:girar .7s linear infinite}
 
-  .btn-sal, .btn-ing, .suave { padding:9px 16px; white-space:nowrap; }
-  .btn-sal, .btn-ing { color:#fff; }
-  .btn-sal { background:var(--sal); } .btn-sal:hover { background:#991b1b; }
-  .btn-ing { background:var(--ing); } .btn-ing:hover { background:#166534; }
-  .suave { background:#eaf0fa; color:var(--azul); } .suave:hover { background:#dce6f7; }
-  .busy { position:relative; padding-left:34px; }
-  .busy::before { content:""; position:absolute; left:12px; top:50%; width:14px; height:14px; margin-top:-7px; border:2px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%; animation:girar .7s linear infinite; }
+/* ---------- BARRA LATERAL ---------- */
+.nav-back{position:fixed;inset:0;z-index:80;background:rgba(4,12,25,.6);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.sidebar{position:fixed;top:0;bottom:0;left:0;z-index:81;width:min(86vw,304px);display:flex;flex-direction:column;color:#fff;background:linear-gradient(170deg,#0b162a 0%,#172b4d 62%,#1e355e 100%);border-right:1px solid rgba(255,255,255,.1);box-shadow:20px 0 50px -10px rgba(0,0,0,.5);transform:translateX(-102%);visibility:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility .28s;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body.nav-open .nav-back{opacity:1;visibility:visible}
+body.nav-open .sidebar{transform:none;visibility:visible}
+.sb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 16px 16px 20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sb-head .marca{align-items:flex-start}
+.sb-x{width:36px;height:36px;font-size:22px;line-height:1;padding:0;background:rgba(255,255,255,.1);color:#fff}
+.sb-x:hover{background:rgba(255,255,255,.2)}
+.sb-lbl{padding:18px 22px 8px;font:700 11px "Plus Jakarta Sans",sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#93c5fd}
+.sb-nav{flex:1;overflow-y:auto;padding:0 12px;display:flex;flex-direction:column;gap:3px}
+.nl{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;color:rgba(255,255,255,.82);text-decoration:none;font:600 13.5px "Plus Jakarta Sans",sans-serif}
+.nl:hover{background:rgba(255,255,255,.08);color:#fff}
+.nl[aria-current=page]{background:rgba(59,130,246,.2);color:#fff;box-shadow:inset 3px 0 0 #60a5fa}
+.nl i{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nl[aria-current=page] i{background:#3b82f6}
+.nl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sb-foot{padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:12px}
+.sb-user{display:flex;align-items:center;gap:10px;min-width:0}
+.sb-av{width:36px;height:36px;border-radius:50%;background:#3b82f6;display:flex;align-items:center;justify-content:center;font:700 13px "Plus Jakarta Sans",sans-serif;flex-shrink:0}
+.sb-user div{min-width:0}
+#navUser{display:block;font:700 13px "Plus Jakarta Sans",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-user small{color:rgba(255,255,255,.6);font-size:11px}
+.sb-out{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;padding:10px;font:600 12.5px "Plus Jakarta Sans",sans-serif;width:100%}
+.sb-out:hover{background:rgba(255,255,255,.17)}
 
-  main.caja { position:relative; flex:1; min-height:0; background:#fff; border-radius:7px; border-top:4px solid var(--ac); padding:14px 16px; box-shadow:0 18px 36px -12px rgba(0,0,0,.35); display:flex; flex-direction:column; gap:10px; transition:border-color .25s; }
-  main.caja.ingresos { --ac:var(--ing); }
-  .loadbar { position:absolute; top:-4px; left:0; right:0; height:4px; overflow:hidden; border-radius:7px 7px 0 0; opacity:0; transition:opacity .2s; pointer-events:none; }
-  .load .loadbar { opacity:1; }
-  .loadbar::after { content:""; position:absolute; top:0; bottom:0; width:38%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent); animation:barra 1s ease-in-out infinite; }
+/* ---------- CAJA PRINCIPAL ---------- */
+main.caja{position:relative;flex:1;min-height:0;background:#fff;border-radius:7px;border-top:4px solid var(--ac);padding:14px 16px;box-shadow:0 18px 36px -12px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px;transition:border-color .25s}
+main.caja.ingresos{--ac:var(--ing)}
+.loadbar{position:absolute;top:-4px;left:0;right:0;height:4px;overflow:hidden;border-radius:7px 7px 0 0;opacity:0;transition:opacity .2s;pointer-events:none}
+.load .loadbar{opacity:1}
+.loadbar::after{content:"";position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);animation:barra 1s ease-in-out infinite}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-shrink:0}
+.tabs{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1f5f9;padding:4px;border-radius:8px}
+.barra{position:absolute;top:4px;bottom:4px;left:4px;width:0;background:#fff;border-radius:6px;box-shadow:0 3px 10px rgba(15,23,42,.14);pointer-events:none}
+.barra.anim{transition:transform .26s cubic-bezier(.22,1,.36,1),width .26s cubic-bezier(.22,1,.36,1)}
+.tabs button{position:relative;z-index:1;background:none;padding:8px 18px;color:var(--muted);font:700 12.5px "Plus Jakarta Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.tabs button.activa{color:var(--osc)}
+.tabs b{font-size:11px;padding:1px 7px;border-radius:99px;background:#e2e8f0;color:#475569;min-width:22px;text-align:center}
+.tabs button.activa b{background:var(--ac);color:#fff}
+.filtros{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex-shrink:0}
+.rapidos{display:flex;gap:4px;background:#f1f5f9;padding:3px;border-radius:7px}
+.rapidos button{background:none;padding:6px 11px;font-size:12px;color:var(--muted)}
+.rapidos button.on{background:#fff;color:var(--azul);box-shadow:0 2px 6px rgba(15,23,42,.1)}
+.fechas{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.fechas input{width:140px;padding:7px 9px}
+#q{flex:1;min-width:180px}
+.subbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-shrink:0;min-height:24px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#eaf0fa;color:var(--azul);font-size:11.5px;font-weight:600;padding:3px 4px 3px 10px;border-radius:99px;max-width:260px;animation:pop .2s ease both}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{background:var(--azul);color:#fff;width:18px;height:18px;border-radius:50%;font-size:12px;line-height:1;padding:0;flex-shrink:0}
+.chip-limpiar{background:none;color:var(--muted);font-size:11.5px;text-decoration:underline;padding:3px 6px}
+.resumen{font-size:12px;color:var(--muted);white-space:nowrap}
+.resumen b{color:var(--ac)}
+.pills-m{display:none;gap:6px;overflow-x:auto;flex-shrink:0;padding-bottom:2px;scrollbar-width:none}
+.pill{flex-shrink:0;background:#f1f5f9;color:#334155;padding:7px 13px;border-radius:99px;font-size:12px;border:1px solid transparent;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill.on{background:#eaf0fa;color:var(--azul);border-color:#bfd0ee}
+.table-wrap{flex:1;min-height:0;overflow:auto;border:1px solid var(--borde);border-radius:6px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px}
+thead th{position:sticky;top:0;z-index:3;background:var(--azul);color:#fff;padding:10px 12px;text-align:left;font:600 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap}
+thead th.fh{cursor:pointer;user-select:none}
+thead th.fh:hover{background:var(--azh)}
+thead th svg{width:11px;height:11px;margin-left:5px;vertical-align:-1px;opacity:.55;fill:none;stroke:currentColor;stroke-width:2.4}
+thead th.fa svg{opacity:1;fill:#fff}
+thead th.fa{box-shadow:inset 0 -3px 0 #fbbf24}
+th.num,td.num{text-align:right}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef2f6;vertical-align:middle;overflow-wrap:anywhere}
+tbody tr.mov:hover{background:#f5f8fd}
+tr.dia td{background:#f1f5f9;padding:7px 12px;position:sticky;top:35px;z-index:2;border-bottom:1px solid var(--borde)}
+tr.dia .dl{font:700 12px "Plus Jakarta Sans",sans-serif;color:var(--osc)}
+tr.dia small{float:right;color:var(--muted);font-weight:600;font-size:11.5px}
+.hora{color:var(--muted);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.p-d{font-weight:600;line-height:1.3}
+.prod-l{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.prod-l .cod-azul{white-space:nowrap;font-size:11.5px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:#fef3c7;color:#92400e}
+.qty{font-weight:700;font-variant-numeric:tabular-nums}
+.qty.s{color:var(--sal)}.qty.i{color:var(--ing)}
+.vacio{text-align:center;color:var(--muted);padding:36px 12px!important}
+.acc{width:46px;text-align:right}
+.btn-mas{background:none;color:var(--muted);width:30px;height:28px;font-size:18px;line-height:1;padding:0;border-radius:6px}
+.btn-mas:hover,.btn-mas.on{background:#eaf0fa;color:var(--azul)}
+.feed{display:none}
+.cod-azul{color:#1d4ed8;font-weight:700;font-variant-numeric:tabular-nums}
 
-  .top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-shrink:0; }
-  .tabs { position:relative; display:inline-grid; grid-template-columns:1fr 1fr; gap:4px; background:#f1f5f9; padding:4px; border-radius:8px; }
-  .barra { position:absolute; top:4px; bottom:4px; left:4px; width:0; background:#fff; border-radius:6px; box-shadow:0 3px 10px rgba(15,23,42,.14); pointer-events:none; }
-  .barra.anim { transition:transform .26s cubic-bezier(.22,1,.36,1), width .26s cubic-bezier(.22,1,.36,1); }
-  .tabs button { position:relative; z-index:1; background:none; padding:8px 18px; color:var(--muted); font:700 12.5px "Plus Jakarta Sans",sans-serif; display:inline-flex; align-items:center; justify-content:center; gap:7px; }
-  .tabs button.activa { color:var(--osc); }
-  .tabs b { font-size:11px; padding:1px 7px; border-radius:99px; background:#e2e8f0; color:#475569; min-width:22px; text-align:center; }
-  .tabs button.activa b { background:var(--ac); color:#fff; }
+#menuAcc{position:fixed;z-index:62;min-width:150px;background:#fff;border:1px solid #cbd5e1;border-radius:9px;box-shadow:0 16px 36px -8px rgba(15,23,42,.35);padding:4px;display:flex;flex-direction:column;animation:pop .12s ease both}
+#menuAcc button{background:none;text-align:left;padding:9px 10px;border-radius:5px;display:flex;align-items:center;gap:8px;color:var(--texto)}
+#menuAcc button:hover{background:#eaf0fa;color:var(--azul)}
+#menuAcc button.del{color:#be123c}
+#menuAcc button.del:hover{background:#fff1f2}
+#menuAcc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-  .filtros { display:flex; gap:10px; align-items:center; flex-wrap:wrap; flex-shrink:0; }
-  .rapidos { display:flex; gap:4px; background:#f1f5f9; padding:3px; border-radius:7px; }
-  .rapidos button { background:none; padding:6px 11px; font-size:12px; color:var(--muted); }
-  .rapidos button.on { background:#fff; color:var(--azul); box-shadow:0 2px 6px rgba(15,23,42,.1); }
-  .fechas { display:flex; align-items:center; gap:6px; color:var(--muted); }
-  .fechas input { width:140px; padding:7px 9px; }
-  #q { flex:1; min-width:180px; }
+.sk{display:block;height:11px;border-radius:5px;background:linear-gradient(90deg,#eef2f6 25%,#e0e7ef 37%,#eef2f6 63%);background-size:400% 100%;animation:shim 1.3s ease infinite}
+tr.skr td{padding:13px 12px}
+.anim tr.mov,.anim .msg{animation:sube .38s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i) * 24ms)}
+.mini{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-2px;border:2px solid #cbd5e1;border-top-color:var(--azul);border-radius:50%;animation:girar .7s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+@keyframes shim{0%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes barra{0%{left:-40%}100%{left:102%}}
+@keyframes sube{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes subir{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
 
-  .subbar { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-shrink:0; min-height:24px; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; }
-  .chip { display:inline-flex; align-items:center; gap:6px; background:#eaf0fa; color:var(--azul); font-size:11.5px; font-weight:600; padding:3px 4px 3px 10px; border-radius:99px; max-width:260px; animation:pop .2s ease both; }
-  .chip span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .chip button { background:var(--azul); color:#fff; width:18px; height:18px; border-radius:50%; font-size:12px; line-height:1; padding:0; flex-shrink:0; }
-  .chip-limpiar { background:none; color:var(--muted); font-size:11.5px; text-decoration:underline; padding:3px 6px; }
-  .resumen { font-size:12px; color:var(--muted); white-space:nowrap; }
-  .resumen b { color:var(--ac); }
+#popBack{position:fixed;inset:0;z-index:60}
+#pop{position:fixed;z-index:61;width:272px;max-height:340px;background:#fff;border:1px solid #cbd5e1;border-radius:9px;box-shadow:0 16px 36px -8px rgba(15,23,42,.35);padding:10px;display:flex;flex-direction:column;gap:8px;animation:pop .15s ease both}
+.pop-h{font:700 12px "Plus Jakarta Sans",sans-serif;color:var(--azul);text-transform:uppercase}
+.pop-l{overflow-y:auto;display:flex;flex-direction:column;gap:2px;min-height:40px}
+.pop-l button{background:none;text-align:left;padding:8px 9px;font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:center;border-radius:5px}
+.pop-l button:hover{background:#eaf0fa;color:var(--azul)}
+.pop-l button.sel{background:var(--azul);color:#fff}
+.pop-l small{background:#e2e8f0;color:#475569;padding:0 6px;border-radius:4px;font-weight:700}
+.pop-clear{background:#fff1f2;color:#be123c;padding:8px}
 
-  .pills-m { display:none; gap:6px; overflow-x:auto; flex-shrink:0; padding-bottom:2px; }
-  .pill { flex-shrink:0; background:#f1f5f9; color:#334155; padding:6px 12px; border-radius:99px; font-size:12px; border:1px solid transparent; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .pill.on { background:#eaf0fa; color:var(--azul); border-color:#bfd0ee; }
+/* ---------- MODAL ---------- */
+dialog{margin:auto;border:0;border-top:4px solid var(--ac);border-radius:10px;padding:0;width:min(700px,96vw);box-shadow:0 24px 60px rgba(0,0,0,.4);overflow:visible;color:var(--texto)}
+dialog[open]{animation:pop .2s cubic-bezier(.22,1,.36,1) both}
+dialog::backdrop{background:rgba(11,22,42,.6);backdrop-filter:blur(2px)}
+dialog.ingresos{--ac:var(--ing)}
+.m-in{padding:20px 22px}
+.m-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px 14px 22px;background:var(--osc);color:#fff;border-radius:6px 6px 0 0}
+.m-head h2{font:700 16px "Plus Jakarta Sans",sans-serif;color:#fff}
+.x{background:rgba(255,255,255,.12);color:#fff;width:32px;height:32px;font-size:20px;line-height:1;padding:0;flex-shrink:0}
+.x:hover{background:rgba(255,255,255,.22)}
+.m-body{padding:4px 22px 6px}
+dialog label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 5px}
+dialog .combo-inp,dialog #fInp{text-transform:uppercase}
+.fila-prod{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.stepper{display:flex;align-items:stretch;border:1px solid var(--borde);border-radius:6px;overflow:hidden}
+.stepper button{background:#f1f5f9;width:34px;font-size:16px;color:var(--azul);border-radius:0}
+.stepper button:hover{background:#e2e8f0}
+.stepper input{width:64px;border:0;border-radius:0;text-align:center;font-weight:700;padding:9px 4px;box-shadow:none!important}
+.hint{font-size:12px;color:var(--muted);font-weight:600;min-height:17px;margin-top:6px}
+.hint.mal{color:#dc2626}
+.lote{max-height:170px;overflow-y:auto;border:1px solid var(--borde);border-radius:7px;margin-top:4px}
+.lote td,.lote th{padding:7px 10px;font-size:12.5px}
+.lote th{background:#f8fafc;color:var(--muted);font:700 11px "Plus Jakarta Sans",sans-serif;text-align:left;text-transform:uppercase;position:static;letter-spacing:0}
+.lote .acc-lote{white-space:nowrap;text-align:right}
+.lote .ico-btn{background:#f1f5f9;color:var(--azul);padding:4px 7px;display:inline-flex;align-items:center;margin-left:4px}
+.lote .ico-btn:hover{background:#dce6f7}
+.lote .rm{background:#fff1f2;color:#be123c;padding:4px 7px;display:inline-flex;align-items:center}
+.lote .rm:hover{background:#ffe4e6}
+.lote svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dos.solo{grid-template-columns:1fr}
+.info{background:#f1f5f9;border-left:3px solid var(--ac);padding:9px 12px;border-radius:6px;font-size:12.5px;margin-top:12px}
+.pie-modal{display:flex;justify-content:flex-end;gap:10px;padding:16px 22px 20px}
 
-  .table-wrap { flex:1; min-height:0; overflow:auto; border:1px solid var(--borde); border-radius:6px; }
-  table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:12.5px; }
-  thead th { position:sticky; top:0; z-index:3; background:var(--azul); color:#fff; padding:10px 12px; text-align:left; font:600 11px "Plus Jakarta Sans",sans-serif; letter-spacing:.3px; text-transform:uppercase; white-space:nowrap; }
-  thead th.fh { cursor:pointer; user-select:none; }
-  thead th.fh:hover { background:var(--azh); }
-  thead th svg { width:11px; height:11px; margin-left:5px; vertical-align:-1px; opacity:.55; fill:none; stroke:currentColor; stroke-width:2.4; }
-  thead th.fa svg { opacity:1; fill:#fff; }
-  thead th.fa { box-shadow:inset 0 -3px 0 #fbbf24; }
-  th.num, td.num { text-align:right; }
-  tbody td { padding:9px 12px; border-bottom:1px solid #eef2f6; vertical-align:middle; overflow-wrap:anywhere; }
-  tbody tr.mov:hover { background:#f5f8fd; }
-  tr.dia td { background:#f1f5f9; padding:7px 12px; position:sticky; top:35px; z-index:2; border-bottom:1px solid var(--borde); }
-  tr.dia .dl { font:700 12px "Plus Jakarta Sans",sans-serif; color:var(--osc); }
-  tr.dia small { float:right; color:var(--muted); font-weight:600; font-size:11.5px; }
-  .hora { color:var(--muted); font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .p-d { font-weight:600; line-height:1.3; }
-  .prod-l { display:flex; gap:8px; align-items:baseline; }
-  .prod-l .cod-azul { white-space:nowrap; font-size:11.5px; }
-  .meta { font-size:11.5px; color:var(--muted); margin-top:1px; }
-  .tag { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:99px; background:#fef3c7; color:#92400e; }
-  .qty { font-weight:700; font-variant-numeric:tabular-nums; }
-  .qty.s { color:var(--sal); } .qty.i { color:var(--ing); }
-  .vacio { text-align:center; color:var(--muted); padding:36px 12px !important; }
-  .acc { width:46px; text-align:right; }
-  .btn-mas { background:none; color:var(--muted); width:30px; height:28px; font-size:18px; line-height:1; padding:0; border-radius:6px; }
-  .btn-mas:hover, .btn-mas.on { background:#eaf0fa; color:var(--azul); }
-  .feed { display:none; }
+.combo{position:relative}
+.combo-inp{padding-right:32px!important}
+.combo::after{content:"▾";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:12px}
+.combo.rec::after,.combo.sel::after{display:none}
+.combo-list{position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:210px;overflow-y:auto;background:#fff;border:1px solid #cbd5e1;border-radius:7px;box-shadow:0 12px 28px -6px rgba(15,23,42,.22);z-index:40;display:none;padding:4px}
+.combo-list.abierto{display:block;animation:pop .12s ease both}
+.combo-opt{padding:8px 10px;border-radius:5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:500}
+.combo-opt:hover,.combo-opt.activo{background:#eaf0fa;color:var(--azul);font-weight:600}
+.combo-opt small{background:#e2e8f0;color:#475569;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700;white-space:nowrap}
+.combo-opt:hover small,.combo-opt.activo small{background:var(--azul);color:#fff}
+.combo-empty{padding:12px 10px;font-size:12.5px;color:var(--muted);text-align:center}
+.t-btn,.badge{position:absolute;right:5px;top:50%;transform:translateY(-50%);height:26px;font:800 13px "Plus Jakarta Sans",sans-serif}
+.t-btn{width:28px;background:#eaf0fa;color:var(--azul);border:1px solid #bfd0ee;padding:0}
+.t-btn:hover{background:#dce6f7}
+.t-btn.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.badge{display:flex;align-items:center;padding:0 9px;background:var(--azul);color:#fff;border-radius:6px;font-size:11.5px;pointer-events:none;animation:pop .15s ease both}
+.combo-inp.es-sel{background:#f0f5ff;border-color:#93b0e3;font-weight:700;color:var(--azul)}
+.confirm p{font-size:13.5px;line-height:1.5;color:var(--muted)}
+.confirm .pie-modal{padding:18px 0 0}
 
-  /* Menú de acciones */
-  #menuAcc { position:fixed; z-index:62; min-width:140px; background:#fff; border:1px solid #cbd5e1; border-radius:9px; box-shadow:0 16px 36px -8px rgba(15,23,42,.35); padding:4px; display:flex; flex-direction:column; animation:pop .12s ease both; }
-  #menuAcc button { background:none; text-align:left; padding:8px 10px; font-weight:600; border-radius:5px; display:flex; align-items:center; gap:8px; color:var(--texto); }
-  #menuAcc button:hover { background:#eaf0fa; color:var(--azul); }
-  #menuAcc button.del { color:#be123c; }
-  #menuAcc button.del:hover { background:#fff1f2; color:#be123c; }
-  #menuAcc svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+#aviso{position:fixed;inset:auto 0 calc(18px + env(safe-area-inset-bottom)) 0;margin:0 auto;width:fit-content;max-width:92vw;height:auto;border:0;color:#fff;padding:10px 18px;border-radius:8px;z-index:99;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.25);overflow:visible;animation:sube .25s ease both}
 
-  /* Animaciones de carga */
-  .sk { display:block; height:11px; border-radius:5px; background:linear-gradient(90deg,#eef2f6 25%,#e0e7ef 37%,#eef2f6 63%); background-size:400% 100%; animation:shim 1.3s ease infinite; }
-  tr.skr td { padding:13px 12px; }
-  .anim tr.mov, .anim .msg { animation:sube .38s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--i) * 24ms); }
-  .mini { display:inline-block; width:12px; height:12px; margin-right:6px; vertical-align:-2px; border:2px solid #cbd5e1; border-top-color:var(--azul); border-radius:50%; animation:girar .7s linear infinite; }
-  @keyframes girar { to { transform:rotate(360deg); } }
-  @keyframes shim { 0% { background-position:100% 0; } 100% { background-position:0 0; } }
-  @keyframes barra { 0% { left:-40%; } 100% { left:102%; } }
-  @keyframes sube { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
-  @keyframes entra { from { opacity:0; } to { opacity:1; } }
-  @keyframes pop { from { opacity:0; transform:scale(.85); } to { opacity:1; transform:none; } }
+/* ---------- SELECTOR A PANTALLA COMPLETA (solo táctil) ---------- */
+#sel{position:fixed;inset:0 0 auto 0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:0;overflow:hidden;background:#f8fafc;box-shadow:none}
+#sel[open]{display:flex;flex-direction:column;animation:subir .28s cubic-bezier(.22,1,.36,1) both}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px 12px 18px;background:var(--osc);color:#fff}
+.sheet-h b{display:block;font:700 16px "Plus Jakarta Sans",sans-serif}
+.sheet-h small{display:block;margin-top:2px;font-size:11.5px;color:rgba(255,255,255,.6)}
+.sheet-q{position:relative;background:var(--osc);padding:0 14px 14px;box-shadow:inset 0 -3px 0 var(--ac)}
+.sheet-q svg{position:absolute;left:28px;top:14px;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;pointer-events:none;transform:translateY(-1px)}
+#selQ{height:46px;padding:0 14px 0 42px;border:0;border-radius:10px;text-transform:uppercase;font-weight:600}
+#selN{padding:12px 20px 2px;font-size:11.5px;font-weight:700;color:var(--muted)}
+#selL{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 12px calc(18px + env(safe-area-inset-bottom))}
+.op{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;margin-top:7px;background:#fff;border:1px solid var(--borde);border-radius:10px;text-align:left;font-size:14px;font-weight:600;color:var(--texto);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.op:active{background:#eaf0fa}
+.op-t{flex:1;line-height:1.3;overflow-wrap:anywhere}
+.op-c{flex-shrink:0;background:#eaf0fa;color:#1d4ed8;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px}
+.op.on{background:#eaf0fa;border-color:#93b0e3;color:var(--azul);box-shadow:inset 4px 0 0 var(--azul)}
+.op.libre{border-style:dashed;border-color:#93b0e3;background:#f0f5ff;color:var(--azul)}
+.op.sk-op{pointer-events:none}
 
-  /* Popover de filtro */
-  #popBack { position:fixed; inset:0; z-index:60; }
-  #pop { position:fixed; z-index:61; width:272px; max-height:340px; background:#fff; border:1px solid #cbd5e1; border-radius:9px; box-shadow:0 16px 36px -8px rgba(15,23,42,.35); padding:10px; display:flex; flex-direction:column; gap:8px; animation:pop .15s ease both; }
-  .pop-h { font:700 12px "Plus Jakarta Sans",sans-serif; color:var(--azul); text-transform:uppercase; }
-  .pop-l { overflow-y:auto; display:flex; flex-direction:column; gap:2px; min-height:40px; }
-  .pop-l button { background:none; text-align:left; padding:7px 9px; font-weight:500; display:flex; justify-content:space-between; gap:8px; align-items:center; border-radius:5px; }
-  .pop-l button:hover { background:#eaf0fa; color:var(--azul); }
-  .pop-l button.sel { background:var(--azul); color:#fff; }
-  .pop-l small { background:#e2e8f0; color:#475569; padding:0 6px; border-radius:4px; font-weight:700; }
-  .pop-clear { background:#fff1f2; color:#be123c; padding:7px; }
+/* ---------- RESPONSIVO ---------- */
+@media (max-width:860px){
+  body,.layout{height:auto;overflow:auto;min-height:100dvh}
+  .layout{padding:calc(10px + env(safe-area-inset-top)) 12px 28px;gap:12px}
+  .logo{height:34px}
+  .burger{width:36px;height:36px}
+  #quien{display:none}
+  main.caja{min-height:70dvh;padding:12px}
+  .table-wrap{display:none}
+  .pills-m{display:flex}
+  .top{flex-wrap:wrap}
+  .tabs{flex:1}.tabs button{padding:10px 18px}
+  .fechas input{flex:1;width:auto;min-width:0}.fechas{flex:1 1 100%}
+  .rapidos{flex:1 1 100%}.rapidos button{flex:1;padding:8px 4px}
+  #q{flex:1 1 100%}
+  #btnNuevo{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;border-radius:99px;padding:14px 22px;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+  #btnNuevo.busy{padding-left:34px}
+  .feed{display:block;padding-bottom:84px}
+  .dia-sep{position:sticky;top:0;z-index:5;text-align:center;margin:12px 0 8px}
+  .dia-sep span{display:inline-block;background:#e2e8f0;color:#334155;font:700 11.5px "Plus Jakarta Sans",sans-serif;padding:4px 13px;border-radius:99px;box-shadow:0 2px 6px rgba(15,23,42,.08)}
+  .dia-sep small{color:var(--muted);font-weight:600;margin-left:6px}
+  .msg{background:#fff;border:1px solid var(--borde);border-left:4px solid var(--ac);border-radius:10px;padding:11px 12px;margin-bottom:8px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  .msg-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .msg .qty{font-size:15px;min-width:40px;text-align:center;padding:3px 9px;border-radius:7px;background:#fef2f2}
+  main.caja.ingresos .msg .qty{background:#f0fdf4}
+  .msg-foot{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;padding-top:8px;border-top:1px solid #f1f5f9;font-size:12px;color:#334155;align-items:center}
+  .msg-foot i{font-style:normal;color:var(--muted);font-size:11px;margin-right:4px}
+  .msg-foot .hora{margin-left:auto;font-size:11.5px}
+  #pop{left:0!important;right:0;bottom:0;top:auto!important;width:100%;max-height:72dvh;border-radius:16px 16px 0 0;padding:16px 14px calc(14px + env(safe-area-inset-bottom))}
+  #popBack{background:rgba(11,22,42,.5)}
+  .pop-l button{min-height:46px;font-size:14px}
+  #aviso{bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+@media (max-width:600px){.btn-top{display:none}.marca-btn{padding-right:6px}}
+@media (max-width:560px){.fila-prod{grid-template-columns:1fr 1fr}.fila-prod .combo{grid-column:1/-1}.dos{grid-template-columns:1fr}}
+@media (hover:none) and (pointer:coarse){input{font-size:16px!important}button,input{touch-action:manipulation}input[type=date]{-webkit-appearance:none;appearance:none;min-height:42px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-  /* Modal */
-  dialog { margin:auto; border:0; border-top:4px solid var(--ac); border-radius:10px; padding:0; width:min(700px,96vw); box-shadow:0 24px 60px rgba(0,0,0,.4); overflow:visible; color:var(--texto); }
-  dialog[open] { animation:pop .2s cubic-bezier(.22,1,.36,1) both; }
-  dialog::backdrop { background:rgba(11,22,42,.58); backdrop-filter:blur(2px); }
-  dialog.ingresos { --ac:var(--ing); }
-  .m-in { padding:20px 22px; }
-  .m-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
-  dialog h2 { font:700 17px "Plus Jakarta Sans",sans-serif; color:var(--ac); }
-  .x { background:#f1f5f9; width:30px; height:30px; font-size:18px; line-height:1; padding:0; color:var(--muted); }
-  dialog label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin:12px 0 4px; }
-  dialog .combo-inp, dialog #fInp { text-transform:uppercase; }
-  .fila-prod { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:8px; align-items:center; }
-  .stepper { display:flex; align-items:stretch; border:1px solid var(--borde); border-radius:6px; overflow:hidden; }
-  .stepper button { background:#f1f5f9; width:34px; font-size:16px; color:var(--azul); border-radius:0; }
-  .stepper button:hover { background:#e2e8f0; }
-  .stepper input { width:64px; border:0; border-radius:0; text-align:center; font-weight:700; padding:9px 4px; box-shadow:none !important; }
-  .hint { font-size:12px; color:var(--muted); font-weight:600; min-height:17px; margin-top:6px; }
-  .hint.mal { color:#dc2626; }
-  .lote { max-height:170px; overflow-y:auto; border:1px solid var(--borde); border-radius:7px; margin-top:4px; }
-  .lote td, .lote th { padding:7px 10px; font-size:12.5px; }
-  .lote th { background:#f8fafc; color:var(--muted); font:700 11px "Plus Jakarta Sans",sans-serif; text-align:left; text-transform:uppercase; position:static; letter-spacing:0; }
-  .lote .acc-lote { white-space:nowrap; text-align:right; }
-  .lote .ico-btn { background:#f1f5f9; color:var(--azul); padding:4px 7px; display:inline-flex; align-items:center; margin-left:4px; }
-  .lote .ico-btn:hover { background:#dce6f7; }
-  .lote .rm { background:#fff1f2; color:#be123c; padding:4px 7px; display:inline-flex; align-items:center; }
-  .lote .rm:hover { background:#ffe4e6; }
-  .lote svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  .cod-azul { color:#1d4ed8; font-weight:700; font-variant-numeric:tabular-nums; }
-  .dos { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .dos.solo { grid-template-columns:1fr; }
-  .info { background:#f1f5f9; border-left:3px solid var(--ac); padding:9px 12px; border-radius:6px; font-size:12.5px; margin-top:12px; }
-  .pie-modal { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
-
-  /* Combobox */
-  .combo { position:relative; }
-  .combo-inp { padding-right:32px !important; }
-  .combo::after { content:"▾"; position:absolute; right:11px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; font-size:12px; }
-  .combo.rec::after, .combo.sel::after { display:none; }
-  .combo-list { position:absolute; left:0; right:0; top:calc(100% + 4px); max-height:210px; overflow-y:auto; background:#fff; border:1px solid #cbd5e1; border-radius:7px; box-shadow:0 12px 28px -6px rgba(15,23,42,.22); z-index:40; display:none; padding:4px; }
-  .combo-list.abierto { display:block; animation:pop .12s ease both; }
-  .combo-opt { padding:8px 10px; border-radius:5px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12.5px; font-weight:500; }
-  .combo-opt:hover, .combo-opt.activo { background:#eaf0fa; color:var(--azul); font-weight:600; }
-  .combo-opt small { background:#e2e8f0; color:#475569; padding:1px 6px; border-radius:4px; font-size:11px; font-weight:700; white-space:nowrap; }
-  .combo-opt:hover small, .combo-opt.activo small { background:var(--azul); color:#fff; }
-  .combo-empty { padding:9px 10px; font-size:12px; color:var(--muted); text-align:center; }
-  .t-btn, .badge { position:absolute; right:5px; top:50%; transform:translateY(-50%); height:26px; font:800 13px "Plus Jakarta Sans",sans-serif; }
-  .t-btn { width:28px; background:#eaf0fa; color:var(--azul); border:1px solid #bfd0ee; padding:0; }
-  .t-btn:hover { background:#dce6f7; }
-  .t-btn.on { background:var(--azul); color:#fff; border-color:var(--azul); }
-  .badge { display:flex; align-items:center; padding:0 9px; background:var(--azul); color:#fff; border-radius:6px; font-size:11.5px; pointer-events:none; animation:pop .15s ease both; }
-  .combo-inp.es-sel { background:#f0f5ff; border-color:#93b0e3; font-weight:700; color:var(--azul); }
-
-  .confirm p { font-size:13.5px; line-height:1.5; color:var(--muted); }
-  #aviso { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); color:#fff; padding:10px 18px; border-radius:8px; z-index:99; font-size:13px; box-shadow:0 8px 20px rgba(0,0,0,.25); max-width:92vw; animation:sube .25s ease both; }
-
-  @media (max-width:860px) {
-    body, .layout { height:auto; overflow:auto; min-height:100dvh; }
-    .layout { padding:14px 12px 28px; }
-    main.caja { min-height:70dvh; padding:12px; }
-    .table-wrap { display:none; }
-    .pills-m { display:flex; }
-    .top { flex-wrap:wrap; }
-    .tabs { flex:1; }
-    .fechas input { flex:1; width:auto; min-width:0; } .fechas { flex:1 1 100%; }
-    .rapidos { flex:1 1 100%; } .rapidos button { flex:1; padding:7px 4px; }
-    #q { flex:1 1 100%; }
-    .feed { display:block; }
-    .dia-sep { position:sticky; top:0; z-index:5; text-align:center; margin:12px 0 8px; }
-    .dia-sep span { display:inline-block; background:#e2e8f0; color:#334155; font:700 11.5px "Plus Jakarta Sans",sans-serif; padding:4px 13px; border-radius:99px; box-shadow:0 2px 6px rgba(15,23,42,.08); }
-    .dia-sep small { color:var(--muted); font-weight:600; margin-left:6px; }
-    .msg { background:#f8fafc; border:1px solid var(--borde); border-left:4px solid var(--ac); border-radius:8px; padding:9px 11px; margin-bottom:7px; }
-    .msg-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
-    .msg .qty { font-size:16px; }
-    .msg-foot { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:6px; font-size:12px; color:#334155; align-items:center; }
-    .msg-foot i { font-style:normal; color:var(--muted); font-size:11px; margin-right:3px; }
-    .msg-foot .hora { margin-left:auto; font-size:11.5px; }
-    #quien { display:none; }
-    #pop { left:0 !important; right:0; bottom:0; top:auto !important; width:100%; max-height:70dvh; border-radius:14px 14px 0 0; padding:14px; }
-    #popBack { background:rgba(11,22,42,.45); }
-    dialog { width:100vw; max-width:100vw; margin:auto 0 0; border-radius:14px 14px 0 0; max-height:94dvh; overflow-y:auto; }
-    .m-in { padding:16px 14px 20px; }
-    .fila-prod { grid-template-columns:1fr 1fr; }
-    .fila-prod .combo { grid-column:1/-1; }
-    .dos { grid-template-columns:1fr; }
-    .pie-modal button { flex:1; }
-  }
+/* Modo táctil (celular/tablet): modal a pantalla completa y selector propio */
+html.tactil .combo-list{display:none!important}
+html.tactil .combo-inp[readonly]{cursor:pointer;background:#fff}
+html.tactil .combo.rec::after{display:none}
+html.tactil #modal{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;overflow:hidden}
+html.tactil #modal[open]{display:flex;flex-direction:column;animation:subir .28s cubic-bezier(.22,1,.36,1) both}
+html.tactil #form{display:flex;flex-direction:column;flex:1;min-height:0}
+html.tactil .m-head{border-radius:0;padding:calc(14px + env(safe-area-inset-top)) 12px 14px 18px;box-shadow:inset 0 -3px 0 var(--ac)}
+html.tactil .m-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 18px;background:#f8fafc}
+html.tactil .pie-modal{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--borde);background:#fff;margin:0}
+html.tactil .pie-modal button{flex:1;min-height:48px;font-size:14px}
+html.tactil .x{width:44px;height:44px}
+html.tactil .combo-inp,html.tactil #fInp,html.tactil .stepper input{min-height:46px}
+html.tactil .stepper button{min-width:46px}
+html.tactil #bAdd{min-height:48px}
+html.tactil .stepper{background:#fff}
+html.tactil .lote{max-height:none;background:#fff}
+html.tactil .lote .ico-btn,html.tactil .lote .rm,html.tactil .btn-mas{min-width:40px;min-height:40px;justify-content:center}
+html.tactil .t-btn{height:34px;width:38px;right:6px}
+html.tactil .badge{height:32px}
+html.tactil #mBorrar{width:100vw;max-width:100vw;height:auto;margin:auto 0 0;border:0;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom);overflow:hidden}
+html.tactil #mBorrar .pie-modal{background:none;border:0;padding:18px 0 0}
+html:has(dialog[open]){overflow:hidden}
 </style>
 </head>
 <body>
 <div class="fondo"><div class="circulo c1"></div><div class="circulo c2"></div><div class="circulo c3"></div></div>
 
+<!-- BARRA LATERAL -->
+<div class="nav-back" id="navBack"></div>
+<aside class="sidebar" id="sidebar" aria-label="Módulos" inert>
+  <div class="sb-head">
+    <div class="marca"><img src="/recursos/logo/Imagotipo_ThermoAir.svg" alt="ThermoAir" class="logo"><span class="marca-subtitulo">Plataforma de Operaciones</span></div>
+    <button type="button" class="sb-x" id="navX" aria-label="Cerrar menú">×</button>
+  </div>
+  <div class="sb-lbl">Módulos</div>
+  <nav class="sb-nav" id="navList"></nav>
+  <div class="sb-foot">
+    <div class="sb-user"><span class="sb-av" id="navAv">·</span><div><span id="navUser">Usuario</span><small>Sesión activa</small></div></div>
+    <button type="button" class="sb-out" id="navOut">Cerrar sesión</button>
+  </div>
+</aside>
+
 <div class="layout">
-  <header>
-    <div class="marca">
-      <img src="/recursos/logo/Imagotipo_ThermoAir.svg" alt="ThermoAir" class="logo">
-      <p class="marca-subtitulo">Almacén</p>
-    </div>
-    <div class="acciones"><span id="quien"></span><a class="btn-top" href="/inicio.html">Inicio</a></div>
-  </header>
+<header>
+  <div class="marca" data-shell-menu role="button" tabindex="0" aria-label="Abrir menú" style="cursor:pointer">
+    <img src="/recursos/logo/Imagotipo_ThermoAir.svg" alt="ThermoAir" class="logo">
+    <p class="marca-subtitulo">Almacén</p>
+  </div>
+</header>
 
   <main class="caja" id="caja">
     <div class="loadbar"></div>
@@ -246,7 +337,6 @@
       </nav>
       <button type="button" class="btn-sal" id="btnNuevo">+ Salida</button>
     </div>
-
     <div class="filtros">
       <div class="rapidos" id="rapidos">
         <button type="button" data-d="1">Hoy</button>
@@ -254,22 +344,12 @@
         <button type="button" data-d="30">30 días</button>
         <button type="button" data-d="92">3 meses</button>
       </div>
-      <div class="fechas"><input type="date" id="fDesde"><span>→</span><input type="date" id="fHasta"></div>
+      <div class="fechas"><input type="date" id="fDesde" aria-label="Desde"><span>→</span><input type="date" id="fHasta" aria-label="Hasta"></div>
       <input id="q" type="search" placeholder="Buscar producto, receptor, vehículo...">
     </div>
-
-    <div class="subbar">
-      <div class="chips" id="chips"></div>
-      <div class="resumen" id="resumen"></div>
-    </div>
+    <div class="subbar"><div class="chips" id="chips"></div><div class="resumen" id="resumen"></div></div>
     <div class="pills-m" id="pills"></div>
-
-    <div class="table-wrap">
-      <table>
-        <thead id="thead"></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
+    <div class="table-wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
     <div class="feed" id="feed"></div>
   </main>
 </div>
@@ -280,59 +360,58 @@
 
 <!-- NUEVO MOVIMIENTO -->
 <dialog id="modal">
-  <form id="form" class="m-in" autocomplete="off">
+  <form id="form" autocomplete="off">
     <div class="m-head"><h2 id="mTitulo">Nueva salida</h2><button type="button" class="x" id="mX" aria-label="Cerrar">×</button></div>
-
-    <label style="margin-top:6px">Producto</label>
-    <div class="fila-prod">
-      <div class="combo" id="pWrap">
-        <input class="combo-inp" id="pInp" placeholder="Descripción o código...">
-        <span class="badge" id="pBadge" hidden></span>
-        <div class="combo-list" id="pList"></div>
+    <div class="m-body">
+      <label style="margin-top:14px">Producto</label>
+      <div class="fila-prod">
+        <div class="combo" id="pWrap">
+          <input class="combo-inp" id="pInp" placeholder="Descripción o código...">
+          <span class="badge" id="pBadge" hidden></span>
+          <div class="combo-list" id="pList"></div>
+        </div>
+        <div class="stepper">
+          <button type="button" id="qMenos" aria-label="Restar">−</button>
+          <input id="qInp" type="text" value="1" inputmode="decimal" autocomplete="off" aria-label="Cantidad">
+          <button type="button" id="qMas" aria-label="Sumar">+</button>
+        </div>
+        <button type="button" class="suave" id="bAdd">+ Agregar</button>
       </div>
-      <div class="stepper">
-        <button type="button" id="qMenos" aria-label="Restar">−</button>
-        <input id="qInp" type="text" value="1" inputmode="decimal" autocomplete="off">
-        <button type="button" id="qMas" aria-label="Sumar">+</button>
+      <div class="hint" id="pHint"></div>
+      <div class="lote">
+        <table>
+          <thead><tr><th>Producto</th><th style="width:74px">Cant.</th><th style="width:88px"></th></tr></thead>
+          <tbody id="tLote"></tbody>
+        </table>
       </div>
-      <button type="button" class="suave" id="bAdd">+ Agregar</button>
-    </div>
-    <div class="hint" id="pHint"></div>
 
-    <div class="lote">
-      <table>
-        <thead><tr><th>Producto</th><th style="width:74px">Cant.</th><th style="width:78px"></th></tr></thead>
-        <tbody id="tLote"></tbody>
-      </table>
-    </div>
-
-    <div id="bloqueSal">
-      <div class="dos solo" id="gridRec">
-        <div>
-          <label>Receptor</label>
-          <div class="combo rec">
-            <input class="combo-inp" id="rInp" placeholder="Introducir receptor...">
-            <button type="button" class="t-btn" id="rT" title="Ver técnicos">T</button>
-            <div class="combo-list" id="rList"></div>
+      <div id="bloqueSal">
+        <div class="dos solo" id="gridRec">
+          <div>
+            <label>Receptor</label>
+            <div class="combo rec">
+              <input class="combo-inp" id="rInp" placeholder="Introducir receptor...">
+              <button type="button" class="t-btn" id="rT" title="Ver técnicos" aria-label="Ver técnicos">T</button>
+              <div class="combo-list" id="rList"></div>
+            </div>
+          </div>
+          <div id="gVeh" hidden>
+            <label>Bus o Vehículo</label>
+            <div class="combo" id="vWrap">
+              <input class="combo-inp" id="vInp" placeholder="Bus en taller...">
+              <span class="badge" id="vBadge" hidden></span>
+              <div class="combo-list" id="vList"></div>
+            </div>
           </div>
         </div>
-        <div id="gVeh" hidden>
-          <label>Bus o Vehículo</label>
-          <div class="combo" id="vWrap">
-            <input class="combo-inp" id="vInp" placeholder="Bus en taller...">
-            <span class="badge" id="vBadge" hidden></span>
-            <div class="combo-list" id="vList"></div>
-          </div>
-        </div>
+      </div>
+
+      <div id="bloqueIng" hidden>
+        <label>Factura</label>
+        <input id="fInp" placeholder="Nº de factura">
+        <div class="info">Responsable: <b>usuario en sesión</b></div>
       </div>
     </div>
-
-    <div id="bloqueIng" hidden>
-      <label>Factura</label>
-      <input id="fInp" placeholder="Nº de factura">
-      <div class="info">Responsable: <b>usuario en sesión</b></div>
-    </div>
-
     <div class="pie-modal">
       <button type="button" class="suave" id="mCancel">Cancelar</button>
       <button type="submit" class="btn-sal" id="mGuardar">Guardar salida</button>
@@ -343,7 +422,7 @@
 <!-- CONFIRMAR BORRADO -->
 <dialog id="mBorrar" style="width:min(400px,94vw)">
   <div class="m-in confirm">
-    <h2 style="color:#b91c1c;margin-bottom:10px">¿Eliminar movimiento?</h2>
+    <h2 style="color:#b91c1c;margin-bottom:10px;font:700 17px 'Plus Jakarta Sans',sans-serif">¿Eliminar movimiento?</h2>
     <p id="borrarTxt"></p>
     <div class="pie-modal">
       <button type="button" class="suave" id="bNo">Cancelar</button>
@@ -352,7 +431,18 @@
   </div>
 </dialog>
 
-<div id="aviso" hidden></div>
+<!-- SELECTOR PANTALLA COMPLETA (solo táctil) -->
+<dialog id="sel" aria-labelledby="selTitulo">
+  <div class="sheet-h"><div><b id="selTitulo"></b><small>Toca una opción para elegirla</small></div><button type="button" class="x" id="selX" aria-label="Cerrar">×</button></div>
+  <div class="sheet-q">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="selQ" type="search" autocomplete="off" autocorrect="off" spellcheck="false">
+  </div>
+  <div id="selN"></div>
+  <div id="selL"></div>
+</dialog>
+
+<div id="aviso" popover="manual" role="status" aria-live="polite" hidden></div>
 
 <script>
 const LOGIN_URL = "/index.html";
@@ -360,26 +450,36 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const norm = (v) => String(v ?? "").trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
 
-/* ---------------- CANTIDADES ----------------
-   Visualmente se escribe y muestra con coma (1,5).
-   Internamente siempre es un Number con punto (1.5) y así viaja al servidor. */
+/* ---------------- MODO TÁCTIL (solo celular/tablet) ---------------- */
+const MQ = matchMedia("(hover:none) and (pointer:coarse)");
+const tactil = () => MQ.matches;
+const CAMPOS_SEL = ["pInp", "rInp", "vInp"];
+function aplicarModo() {
+  const t = tactil();
+  document.documentElement.classList.toggle("tactil", t);
+  CAMPOS_SEL.forEach((id) => { const e = $(id); e.readOnly = t; t ? e.setAttribute("inputmode", "none") : e.removeAttribute("inputmode"); });
+  if (!t && $("sel").open) $("sel").close();
+}
+MQ.addEventListener?.("change", aplicarModo);
+aplicarModo();
+
+/* ---------------- CANTIDADES (coma visible, punto interno) ---------------- */
 function numVal(v) {
   if (typeof v === "number") return Number.isFinite(v) ? v : 0;
   let s = String(v ?? "").trim().replace(/\s+/g, "");
   if (!s) return 0;
-  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");   // coma = decimal; puntos = miles
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
   const n = Number(s);
   return Number.isFinite(n) ? n : 0;
 }
 const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
 const fmtN = (n) => Number(n).toLocaleString("es-CO", { maximumFractionDigits: 2 });
-const aIn = (n) => String(round2(n)).replace(".", ",");   // número -> texto con coma para el campo
+const aIn = (n) => String(round2(n)).replace(".", ",");
 
 const hoy = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota" }).format(new Date());
 const sumar = (f, d) => { const t = new Date(f + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 10); };
 const difDias = (a, b) => Math.round((new Date(b + "T12:00:00Z") - new Date(a + "T12:00:00Z")) / 864e5);
 const MAX_DIAS = 92;
-
 const hora12 = (h) => { const [H, M] = String(h || "00:00").split(":"); let n = +H; const ap = n >= 12 ? "p. m." : "a. m."; n = n % 12 || 12; return `${n}:${M} ${ap}`; };
 function etiquetaDia(f) {
   const h = hoy();
@@ -396,10 +496,13 @@ const ICON_EDIT  = `<svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 
 const ICON_FILTRO = `<svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>`;
 const SPIN = `<i class="mini"></i>`;
 
+/* Aviso: usa popover para verse por encima de los modales */
 function avisar(msg, ok = false) {
   const a = $("aviso");
+  const ocultar = () => { try { if (a.matches(":popover-open")) a.hidePopover(); } catch {} a.hidden = true; };
   a.textContent = msg; a.style.background = ok ? "#16a34a" : "#0f1e38"; a.hidden = false;
-  clearTimeout(avisar.t); avisar.t = setTimeout(() => (a.hidden = true), 3800);
+  try { if (a.showPopover) { if (a.matches(":popover-open")) a.hidePopover(); a.showPopover(); } } catch {}
+  clearTimeout(avisar.t); avisar.t = setTimeout(ocultar, 3800);
 }
 
 async function api(url, opt = {}) {
@@ -408,6 +511,11 @@ async function api(url, opt = {}) {
   const d = await r.json().catch(() => null);
   if (!r.ok || !d) throw new Error(d?.error || "Error de conexión.");
   return d;
+}
+
+function setQuien(n) {
+  n = String(n || "").trim(); if (!n) return;
+  $("quien").textContent = n;
 }
 
 /* ---------------- ESTADO ---------------- */
@@ -426,7 +534,6 @@ const TITULO = { producto: "Producto", receptor: "Receptor", vehiculo: "Vehícul
 
 const esSalidaTipo = (t) => { const x = String(t || "").toUpperCase(); return ["SALIDA","RETIRO","CONSUMO","BAJA","DEVOLUCION_PROVEEDOR"].includes(x) || ["SALIDA","RETIRO","BAJA"].some((k) => x.includes(k)); };
 const nombreCol = (c) => String([c?.nombre, c?.apellido].filter(Boolean).join(" ").trim() || c?.usuario || `ID ${c?.id}`).toUpperCase();
-// Texto de un producto: primero nombre, después código
 const etiquetaProd = (p) => [p?.descripcion, p?.codigo].filter(Boolean).join(" · ").toUpperCase();
 
 function prep(m) {
@@ -453,7 +560,7 @@ async function cargar({ silent = false } = {}) {
   try {
     const d = await api("/api/almacen?" + new URLSearchParams({ desde: S.desde, hasta: S.hasta }), { signal: ctl.signal });
     S.desde = d.desde || S.desde; S.hasta = d.hasta || S.hasta;
-    if (d.yo) $("quien").textContent = d.yo;
+    if (d.yo) setQuien(d.yo);
     S.datos = (d.movimientos || []).map(prep);
     S.carga = false; syncFechas(); pintar(true);
   } catch (e) {
@@ -478,7 +585,6 @@ function agrupar(lista) {
   }
   return dias;
 }
-
 const skTabla = (n) => Array.from({ length: n }, (_, i) => `<tr class="skr"><td><i class="sk" style="width:62px"></i></td>
   <td><i class="sk" style="width:${74 - (i % 3) * 12}%"></i></td>
   <td><i class="sk" style="width:34px;margin-left:auto"></i></td><td><i class="sk" style="width:${70 - (i % 2) * 15}%"></i></td><td><i class="sk" style="width:58%"></i></td><td></td></tr>`).join("");
@@ -536,7 +642,7 @@ function pintar(anim = false) {
         <td>${prod}</td>
         <td class="num qty ${cls}">${fmtN(m.cantidad)}</td><td>${esc(c4)}</td><td>${esc(c5)}</td><td class="acc">${mas}</td></tr>`;
       f += `<div class="msg" ${st}><div class="msg-top"><div>${prod}</div>
-        <div style="display:flex;gap:8px;align-items:center"><span class="qty ${cls}">${fmtN(m.cantidad)}</span>${mas}</div></div>
+        <div style="display:flex;gap:6px;align-items:center"><span class="qty ${cls}">${fmtN(m.cantidad)}</span>${mas}</div></div>
         <div class="msg-foot"><span><i>${ing ? "Resp." : "Recibe"}</i>${esc(c4)}</span><span><i>${ing ? "Factura" : "Vehículo"}</i>${esc(c5)}</span><span class="hora">${hora12(m.hora)}</span></div></div>`;
     }
   }
@@ -549,13 +655,14 @@ function moverBarra() {
   if (!b) return;
   bar.style.width = b.offsetWidth + "px"; bar.style.transform = `translateX(${b.offsetLeft - 4}px)`;
 }
-document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => {
-  S.vista = b.dataset.v;
-  document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("activa", x === b));
-  const keys = VISTAS[S.vista].cols.filter((c) => c.f).map((c) => c.k);
+function activarTab(v) {
+  S.vista = v;
+  document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("activa", x.dataset.v === v));
+  const keys = VISTAS[v].cols.filter((c) => c.f).map((c) => c.k);
   for (const k of Object.keys(S.col)) if (!keys.includes(k)) delete S.col[k];
   cerrarMenu(); moverBarra(); pintar(true);
-}));
+}
+document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => activarTab(b.dataset.v)));
 window.addEventListener("resize", moverBarra);
 
 /* ---------------- FECHAS Y BÚSQUEDA ---------------- */
@@ -656,10 +763,11 @@ $("bSi").onclick = async function () {
   finally { this.disabled = false; this.classList.remove("busy"); }
 };
 
-/* ---------------- COMBOBOX ---------------- */
+/* ---------------- COMBOBOX (escritorio) ---------------- */
 function combo(inp, list, getItems, onPick, onType, manual = false) {
   let idx = -1, cache = [];
   const draw = (f = "") => {
+    if (tactil()) return;
     const items = getItems();
     if (items === null) { list.innerHTML = `<div class="combo-empty">${SPIN}Cargando...</div>`; list.classList.add("abierto"); return; }
     const toks = norm(f).split(" ").filter(Boolean);
@@ -704,7 +812,6 @@ function precargar() {
   return Promise.all([
     pedir("p", "/api/almacen/productos", (d) => {
       S.prods = d.productos || [];
-      // Lista: nombre primero, código a la derecha; al elegir, el campo queda "NOMBRE · CÓDIGO"
       S.pItems = S.prods.map((p) => item(String(p.descripcion || "").toUpperCase(), String(p.codigo || "").toUpperCase(), p, etiquetaProd(p)));
     }),
     sal ? pedir("r", "/api/almacen/receptores", (d) => {
@@ -725,12 +832,10 @@ let lote = [], prodSel = null, recSel = null, vehSel = null, editSalidaId = null
 function refrescarProd() {
   const on = !!prodSel, b = $("pBadge");
   $("pInp").classList.toggle("es-sel", on);
-  $("pWrap")?.classList.toggle("sel", on);
-  if (b) {
-    b.hidden = !on;
-    b.textContent = on ? String(prodSel.codigo || "").toUpperCase() : "";
-    $("pInp").style.paddingRight = on ? (b.offsetWidth + 16) + "px" : "";
-  }
+  $("pWrap").classList.toggle("sel", on);
+  b.hidden = !on;
+  b.textContent = on ? String(prodSel.codigo || "").toUpperCase() : "";
+  $("pInp").style.paddingRight = on ? (b.offsetWidth + 16) + "px" : "";
 }
 function limpiarProd() { $("pInp").value = ""; prodSel = null; refrescarProd(); }
 const pCombo = combo($("pInp"), $("pList"), () => S.pItems,
@@ -744,7 +849,6 @@ function resolverProd() {
   return S.prods.find((p) => norm(p.codigo) === q || norm(etiquetaProd(p)) === q) || null;
 }
 
-/* Campo de cantidad: texto con coma visible; el valor numérico se calcula siempre con numVal() */
 $("qInp").addEventListener("input", function () {
   let v = this.value.replace(/\./g, ",").replace(/[^0-9,]/g, "");
   const i = v.indexOf(",");
@@ -768,7 +872,7 @@ $("tLote").onclick = (e) => {
     prodSel = it.prod;
     $("pInp").value = etiquetaProd(it.prod);
     $("qInp").value = aIn(it.cant);
-    refrescarProd(); renderLote(); $("qInp").focus();
+    refrescarProd(); renderLote(); if (!tactil()) $("qInp").focus();
     return;
   }
   const b = e.target.closest("[data-rm]");
@@ -781,44 +885,9 @@ function agregarItem() {
   const cant = round2(numVal($("qInp").value)); if (!(cant > 0)) { avisar("Ingresa una cantidad mayor a 0."); return false; }
   lote.push({ prod: p, cant });
   limpiarProd(); $("qInp").value = "1";
-  renderLote(); $("pInp").focus(); return true;
+  renderLote(); if (!tactil()) $("pInp").focus(); return true;
 }
 $("bAdd").onclick = agregarItem;
-
-async function editarSalida(id) {
-  const m = S.datos.find((x) => Number(x.id) === id); if (!m) return;
-  S.vista = "salidas";
-  document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("activa", x.dataset.v === "salidas"));
-  moverBarra(); pintar(true);
-  await precargar().catch(() => {});
-
-  $("form").reset();
-  editSalidaId = id;
-  lote = [];
-  const p = (S.prods || []).find((x) => String(x.row_id ?? x.id) === String(m.producto_id) || norm(x.codigo) === norm(m.codigo));
-  prodSel = p || { id: m.producto_id, row_id: m.producto_id, codigo: m.codigo || "", descripcion: m.descripcion || "" };
-  $("pInp").value = etiquetaProd(prodSel);
-  $("qInp").value = aIn(numVal(m.cantidad) || 1);
-  refrescarProd();
-
-  const tec = (S.tItems || []).map((x) => x.raw).find((c) => Number(c.id) === Number(m.colaborador_id));
-  recSel = tec || null;
-  $("rInp").value = tec ? nombreCol(tec) : String(m.observacion || m.colaborador_nombre || "").toUpperCase();
-  refrescarRec();
-
-  const veh = (S.vItems || []).map((x) => x.raw).find((v) => m.visita_id != null && Number(v.visita_id) === Number(m.visita_id));
-  vehSel = veh || (m.referencia ? { referencia: String(m.referencia).toUpperCase(), nombre: String(m.referencia).toUpperCase(), placa: "", visita_id: m.visita_id ?? null } : null);
-  $("vInp").value = vehSel ? (vehSel.nombre || vehSel.placa || "") : "";
-  refrescarVeh();
-
-  $("modal").classList.remove("ingresos");
-  $("mTitulo").textContent = "Editar salida";
-  $("mGuardar").textContent = "Guardar cambios";
-  $("mGuardar").className = "btn-sal";
-  $("bloqueSal").hidden = false; $("bloqueIng").hidden = true;
-  renderLote();
-  $("modal").showModal();
-}
 
 /* Receptor (con T) */
 function refrescarRec() {
@@ -832,6 +901,7 @@ function limpiarRec() { $("rInp").value = ""; recSel = null; refrescarRec(); }
 const rCombo = combo($("rInp"), $("rList"), () => S.tItems, (c) => { recSel = c; refrescarRec(); },
   (v) => { if (recSel && norm(v) !== norm(nombreCol(recSel))) { recSel = null; refrescarRec(); } }, true);
 $("rT").addEventListener("pointerdown", (e) => {
+  if (tactil()) return;
   e.preventDefault();
   if (rCombo.abierto()) return rCombo.close();
   $("rInp").focus({ preventScroll: true }); rCombo.draw("");
@@ -849,6 +919,43 @@ function refrescarVeh() {
 function limpiarVeh() { $("vInp").value = ""; vehSel = null; refrescarVeh(); }
 const vCombo = combo($("vInp"), $("vList"), () => S.vItems, (r) => { vehSel = r; refrescarVeh(); }, () => { if (vehSel) { vehSel = null; refrescarVeh(); } });
 ficha($("vInp"), () => vehSel, limpiarVeh);
+
+async function editarSalida(id) {
+  const m = S.datos.find((x) => Number(x.id) === id); if (!m) return;
+  if (S.vista !== "salidas") activarTab("salidas"); else pintar(true);
+  await precargar().catch(() => {});
+
+  $("form").reset();
+  editSalidaId = id; lote = [];
+  const p = (S.prods || []).find((x) => String(x.row_id ?? x.id) === String(m.producto_id) || norm(x.codigo) === norm(m.codigo));
+  prodSel = p || { id: m.producto_id, row_id: m.producto_id, codigo: m.codigo || "", descripcion: m.descripcion || "" };
+  $("pInp").value = etiquetaProd(prodSel);
+  $("qInp").value = aIn(numVal(m.cantidad) || 1);
+  refrescarProd();
+
+  // Receptor: técnico de la lista, técnico no listado, o texto libre
+  recSel = (S.tItems || []).map((x) => x.raw).find((c) => Number(c.id) === Number(m.colaborador_id))
+    || (m.colaborador_id ? { id: m.colaborador_id, nombre: m.colaborador_nombre } : null);
+  $("rInp").value = recSel ? nombreCol(recSel)
+    : String(m.observacion || m.colaborador_nombre || "").toUpperCase().replace(/^\[[A-Z_]+\]\s*/, "");
+  refrescarRec();
+
+  if (recSel) {
+    const veh = (S.vItems || []).map((x) => x.raw).find((v) => m.visita_id != null && Number(v.visita_id) === Number(m.visita_id));
+    vehSel = veh || (m.referencia ? { referencia: String(m.referencia).toUpperCase(), nombre: String(m.referencia).toUpperCase(), placa: "", visita_id: m.visita_id ?? null } : null);
+    $("vInp").value = vehSel ? (vehSel.nombre || vehSel.placa || "") : "";
+    refrescarVeh();
+  }
+
+  $("modal").classList.remove("ingresos");
+  $("mTitulo").textContent = "Editar salida";
+  $("mGuardar").textContent = "Guardar cambios";
+  $("mGuardar").className = "btn-sal";
+  $("bloqueSal").hidden = false; $("bloqueIng").hidden = true;
+  $("pHint").textContent = ""; $("pHint").className = "hint";
+  renderLote();
+  $("modal").showModal();
+}
 
 function abrirModal() {
   const ing = S.vista === "ingresos";
@@ -868,7 +975,7 @@ function abrirModal() {
     h.innerHTML = `${SPIN}Cargando catálogo...`;
     precargar().then(() => {
       h.textContent = "";
-      if ($("modal").open && document.activeElement === $("pInp")) pCombo.draw($("pInp").value);
+      if (!tactil() && $("modal").open && document.activeElement === $("pInp")) pCombo.draw($("pInp").value);
     }).catch((e) => { h.className = "hint mal"; h.textContent = "No se pudo cargar el catálogo. Cierra y vuelve a abrir."; avisar(e.message); });
   }
   $("modal").showModal();
@@ -913,7 +1020,7 @@ $("form").onsubmit = async (e) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           producto_id: Number(principal.prod.row_id ?? principal.prod.id),
-          cantidad: round2(principal.cant),     // Number con punto (1.5)
+          cantidad: round2(principal.cant),
           colaborador_id: extra.colaborador_id,
           observacion: extra.observacion,
           referencia: extra.referencia,
@@ -944,14 +1051,81 @@ $("form").onsubmit = async (e) => {
   } finally { btn.disabled = false; btn.classList.remove("busy"); btn.textContent = txt; }
 };
 
+/* ---------------- SELECTOR A PANTALLA COMPLETA (solo táctil) ---------------- */
+const CAMPOS = {
+  pInp: { t: "Producto", ph: "Buscar por nombre o código", items: () => S.pItems, act: () => prodSel,
+    elegir: (i) => { prodSel = i.raw; $("pInp").value = i.fill; refrescarProd(); } },
+  rInp: { t: "Receptor", ph: "Buscar técnico o escribir receptor", items: () => S.tItems, act: () => recSel, libre: true,
+    elegir: (i) => { recSel = i.raw; $("rInp").value = i.label; refrescarRec(); } },
+  vInp: { t: "Bus o vehículo", ph: "Buscar bus o placa", items: () => S.vItems, act: () => vehSel,
+    elegir: (i) => { vehSel = i.raw; $("vInp").value = i.label; refrescarVeh(); } }
+};
+let campo, visibles = [];
+
+function dibujarSel() {
+  const items = campo.items(), txt = $("selQ").value.trim().toUpperCase();
+  const toks = norm(txt).split(" ").filter(Boolean);
+  if (!items) {
+    $("selL").innerHTML = Array.from({ length: 6 }, (_, i) => `<div class="op sk-op"><i class="sk" style="width:${72 - (i % 3) * 12}%"></i><i class="sk" style="width:48px"></i></div>`).join("");
+    $("selN").textContent = "Cargando..."; return;
+  }
+  visibles = items.filter((i) => toks.every((t) => i.h.includes(t))).slice(0, 80);
+  const act = campo.act();
+  let h = campo.libre && txt ? `<button type="button" class="op libre" data-libre><span class="op-t">Usar «${esc(txt)}» como receptor</span></button>` : "";
+  h += visibles.map((i, k) => `<button type="button" class="op${act && act === i.raw ? " on" : ""}" data-k="${k}"><span class="op-t">${esc(i.label)}</span>${i.code ? `<span class="op-c">${esc(i.code === "T" ? "Técnico" : i.code)}</span>` : ""}</button>`).join("");
+  $("selL").innerHTML = h || `<div class="combo-empty">Sin coincidencias</div>`;
+  $("selN").textContent = `${visibles.length}${visibles.length === 80 ? "+" : ""} resultado${visibles.length === 1 ? "" : "s"}`;
+}
+function ajustarSel() {
+  const v = window.visualViewport, s = $("sel");
+  if (v && s.open) { s.style.height = v.height + "px"; s.style.top = v.offsetTop + "px"; }
+}
+function abrirSel(id) {
+  campo = CAMPOS[id];
+  const s = $("sel");
+  s.classList.toggle("ingresos", S.vista === "ingresos");
+  $("selTitulo").textContent = campo.t; $("selQ").value = ""; $("selQ").placeholder = campo.ph;
+  s.showModal(); ajustarSel(); dibujarSel(); $("selQ").focus();
+  precargar().then(() => s.open && dibujarSel()).catch((e) => avisar(e.message));
+}
+CAMPOS_SEL.forEach((id) => $(id).addEventListener("click", () => { if (tactil()) abrirSel(id); }));
+$("rT").addEventListener("click", () => { if (tactil()) abrirSel("rInp"); });
+$("selQ").addEventListener("input", dibujarSel);
+$("selQ").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  const libre = $("selL").querySelector("[data-libre]");
+  if (visibles.length === 1 || (visibles.length && !libre)) { campo.elegir(visibles[0]); $("sel").close(); }
+  else if (libre) libre.click();
+});
+$("selX").onclick = () => $("sel").close();
+$("sel").addEventListener("close", () => { $("sel").style.height = ""; $("sel").style.top = ""; });
+window.visualViewport?.addEventListener("resize", ajustarSel);
+window.visualViewport?.addEventListener("scroll", ajustarSel);
+// Se elige con "click" (no al tocar) para poder deslizar la lista sin elegir por error
+$("selL").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.hasAttribute("data-libre")) { recSel = null; $("rInp").value = $("selQ").value.trim().toUpperCase(); refrescarRec(); }
+  else if (visibles[+b.dataset.k]) campo.elegir(visibles[+b.dataset.k]);
+  $("sel").close();
+};
+
 /* ---------------- INICIO ---------------- */
 syncFechas(); moverBarra();
 document.fonts?.ready.then(moverBarra);
 requestAnimationFrame(() => requestAnimationFrame(() => $("barra").classList.add("anim")));
-fetch("/api/me", { credentials: "same-origin" }).then((r) => (r.ok ? r.json() : null))
-  .then((d) => { const n = d && (d.yo || d.nombre || d.usuario); if (n) $("quien").textContent = n; }).catch(() => {});
+fetch("/api/datos", { credentials: "same-origin", cache: "no-store" })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => {
+    const n = d && (d.yo || d.nombre || d.usuario);
+    if (n) {
+      setQuien(n);
+      window.ThermoShell?.setSessionLabel(n);
+    }
+  })
+  .catch(() => {});
 cargar();
 </script>
-<script src="/recursos/menu.js"></script>
+<script src="/recursos/shell.js"></script>
 </body>
 </html>
