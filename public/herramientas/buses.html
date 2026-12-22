@@ -318,6 +318,7 @@
 <dialog id="modalVisita">
   <form id="formVisita" autocomplete="off">
     <h2 id="tVisita">Nueva visita</h2>
+    <label id="wGen"><input type="checkbox" id="vGen" style="width:auto"> Sin bus por ahora (bus genérico)</label>
     <label>Bus (solo buses fuera del taller)</label>
     <div class="combo"><input id="inpBus" class="combo-inp" placeholder="Placa o nombre..." required><div class="combo-list" id="listBus"></div></div>
     <div class="dos">
@@ -342,6 +343,16 @@
       <button type="submit" class="principal" id="gVisita">Guardar visita</button>
     </div>
   </form>
+</dialog>
+
+<dialog id="modalCambio" style="overflow:visible">
+  <h2>Cambiar bus de la visita</h2>
+  <label>Bus correcto</label>
+  <div class="combo"><input id="inpCambio" class="combo-inp" placeholder="Placa o nombre..."><div class="combo-list" id="listCambio"></div></div>
+  <div class="pie-modal">
+    <button type="button" class="suave" data-cerrar="modalCambio">Cancelar</button>
+    <button type="button" class="principal" id="btnConfCambio">Cambiar bus</button>
+  </div>
 </dialog>
 
 <!-- CERRAR VISITA -->
@@ -379,7 +390,7 @@ const ICON_BUS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 /* ---------------- MODO TÁCTIL (solo celular/tablet) ---------------- */
 const MQ = matchMedia("(hover:none) and (pointer:coarse)");
 const tactil = () => MQ.matches;
-const CAMPOS_SEL = ["inpCliente", "inpBus", "inpTec"];
+const CAMPOS_SEL = ["inpCliente", "inpBus", "inpTec", "inpCambio"];
 const comboLocks = { inpCliente: false, inpBus: false, inpTec: false };
 
 function aplicarModo() {
@@ -442,7 +453,7 @@ async function cargar() {
   pintar();
   if ($("modalBusDet").open) renderBusDet();
 }
-const busDe = (v) => S.busMap.get(String(v.bus_id));
+const busDe = (v) => v.bus_id ? S.busMap.get(String(v.bus_id)) : { nombre: `BUS GENÉRICO ${v.generico}`, placa: "GENÉRICO" };
 const placaDe = (b) => b?.placa || "SIN PLACA";
 const nombreDe = (b) => b?.nombre || "Bus sin nombre";
 
@@ -530,6 +541,15 @@ const busesLibres = () => S.buses.filter((b) => !b.visita_activa_id);
 const combos = {};
 
 const CAMPOS_CFG = {
+  inpCambio: {
+    t: "Bus correcto", ph: "Buscar por placa o nombre", libre: false, vacio: "No hay buses",
+    items: () => S.buses.filter((b) => b.id !== D?.visita.bus_id).map((b) => {
+      const label = `${placaDe(b)} · ${nombreDe(b)}`;
+      return { label, code: b.visita_activa_id ? "En taller" : "", raw: b, h: norm(label) };
+    }),
+    act: () => null,
+    elegir: (i) => { cambioSel = i.raw; $("inpCambio").value = i.label; $("inpCambio").classList.add("ok"); }
+  },
   inpCliente: {
     t: "Cliente", ph: "Buscar cliente o escribir uno nuevo", libre: true, vacio: "Se creará al guardar",
     items: () => S.clientes.map((c) => ({ label: c.nombre, code: "", raw: c, h: norm(c.nombre) })),
@@ -657,6 +677,30 @@ $("selL").onclick = (e) => {
 combo("inpCliente", "listCliente");
 combo("inpBus", "listBus", () => { busSel = null; });
 combo("inpTec", "listTec");
+let cambioSel = null;
+combo("inpCambio", "listCambio", () => { cambioSel = null; });
+$("vGen").onchange = (e) => {
+  const i = $("inpBus"); i.disabled = e.target.checked; i.required = !e.target.checked;
+  if (e.target.checked) { busSel = null; i.value = ""; i.classList.remove("ok"); }
+};
+async function cambiarBus(unificar = false) {
+  if (!cambioSel) return avisar("Elige un bus de la lista.");
+  try {
+    const r = await enviar(`/api/visitas/${detId}/cambiar-bus`, { bus_id: cambioSel.id, unificar });
+    if (r.requiereUnificar) {
+      if (confirm(`El bus ${placaDe(cambioSel)} ya está en servicio. ¿Quieres unificar las salidas y trabajos en su visita?`)) await cambiarBus(true);
+      return;
+    }
+    $("modalCambio").close(); detId = r.visita_id; avisar(unificar ? "Visitas unificadas." : "Bus cambiado.", true);
+    await cargar(); await recargarDet();
+  } catch (err) { avisar(err.message); }
+}
+$("btnConfCambio").onclick = () => cambiarBus();
+async function borrarBus(b) {
+  if (!confirm(`¿Eliminar el bus ${placaDe(b)}?`)) return;
+  try { await enviar("/api/buses/" + b.id, {}, "DELETE"); $("modalBusDet").close(); avisar("Bus eliminado.", true); await cargar(); }
+  catch (err) { avisar(err.message); }
+}
 
 /* ---------------- BUS: crear / editar ---------------- */
 let editBusId = null;
@@ -703,7 +747,7 @@ function comprimir(file, maxW = 1024, q = 0.7) {
 function guardarBorradorVisita() {
   try {
     sessionStorage.setItem("thermo_visita_draft", JSON.stringify({
-      editVisitaId, busSel, busText: $("inpBus").value, fecha: $("vFecha").value, hora: $("vHora").value,
+      editVisitaId, busSel, gen: $("vGen").checked, busText: $("inpBus").value, fecha: $("vFecha").value, hora: $("vHora").value,
       obs: $("vObs").value, tecs: [...tecSel.entries()], fotoData, fotoCambio, detId
     }));
   } catch {}
@@ -743,6 +787,7 @@ window.addEventListener("focus", () => {
           (d.tecs || []).forEach(([k, v]) => tecSel.set(k, v));
           pintarTec();
           $("inpBus").value = d.busText || "";
+          $("vGen").checked = !!d.gen; $("inpBus").disabled = !!d.gen; $("inpBus").required = !d.gen;
           $("inpBus").classList.toggle("ok", !!busSel);
           $("vFecha").value = d.fecha || "";
           $("vHora").value = d.hora || "";
@@ -759,6 +804,7 @@ window.addEventListener("focus", () => {
 
 function abrirFormVisita(v = null, busPre = null) {
   editVisitaId = v?.id ?? null; $("formVisita").reset(); tecSel.clear(); busSel = null;
+  $("wGen").hidden = !!v; $("inpBus").disabled = false; $("inpBus").required = true;
   $("tVisita").textContent = v ? "Editar visita" : "Nueva visita"; $("gVisita").textContent = v ? "Guardar cambios" : "Guardar visita";
   comboLocks.inpBus = !!v;
   $("inpBus").classList.remove("ok");
@@ -786,13 +832,14 @@ $("formVisita").onsubmit = async (e) => {
   e.preventDefault();
   let bus = busSel;
   if (!editVisitaId && !bus) { const t = norm($("inpBus").value); bus = busesLibres().find((b) => norm(`${placaDe(b)} · ${nombreDe(b)}`) === t || norm(b.placa) === t); }
-  if (!editVisitaId && !bus) return avisar("Elige un bus de la lista (solo aparecen los que están fuera del taller).");
+  const gen = !editVisitaId && $("vGen").checked;
+  if (!gen && !editVisitaId && !bus) return avisar("Elige un bus de la lista (solo aparecen los que están fuera del taller).");
   const btn = $("gVisita"); btn.disabled = true;
   const body = { fecha_entrada: $("vFecha").value || null, hora_entrada: $("vHora").value || null,
     observaciones: $("vObs").value.trim().toUpperCase() || null, tecnicos: [...tecSel.keys()] };
   try {
     if (editVisitaId) { if (fotoCambio) body.foto = fotoData || null; await enviar("/api/visitas/" + editVisitaId, body, "PATCH"); }
-    else await enviar("/api/visitas", { ...body, bus_id: bus.id, foto: fotoData || null });
+    else await enviar("/api/visitas", { ...body, bus_id: gen ? null : bus.id, generico: gen, foto: fotoData || null });
     sessionStorage.removeItem("thermo_visita_draft");
     $("modalVisita").close(); avisar(editVisitaId ? "Visita actualizada." : "Visita registrada.", true); await cargar();
     if (editVisitaId) await recargarDet();
@@ -840,7 +887,8 @@ function renderDet() {
     <div class="dacts">
       <span class="pill ${abierta ? "on" : "off"}">${abierta ? "En taller" : "Finalizada"}</span>
       <button class="suave" data-act="editar" type="button">Editar</button>
-      ${abierta ? `<button class="verde" data-act="cerrar" type="button">Finalizar visita</button>` : `<button class="suave" data-act="reabrir" type="button">Reabrir</button>`}
+      ${abierta ? `${v.bus_id ? `<button class="verde" data-act="cerrar" type="button">Finalizar visita</button>` : ""}<button class="suave" data-act="cambiar" type="button">${v.bus_id ? "Cambiar bus" : "Asignar bus"}</button>` : `<button class="suave" data-act="reabrir" type="button">Reabrir</button>`}
+      ${!salidas.length && !trabajos.length ? `<button class="suave" data-act="borrar" type="button">Eliminar visita</button>` : ""}
       <button class="x" data-act="x" type="button" aria-label="Cerrar">×</button>
     </div>
   </div>
@@ -875,6 +923,12 @@ function renderDet() {
 $("detBody").addEventListener("click", async (e) => {
   const a = e.target.closest("[data-act]")?.dataset.act; if (!a) return;
   if (a === "x") return $("modalDet").close();
+  if (a === "cambiar") { cambioSel = null; $("inpCambio").value = ""; $("inpCambio").classList.remove("ok"); aplicarModo(); $("modalCambio").showModal(); return document.activeElement?.blur?.(); }
+  if (a === "borrar") {
+    if (!confirm("¿Eliminar esta visita?")) return;
+    try { await enviar("/api/visitas/" + detId, {}, "DELETE"); $("modalDet").close(); avisar("Visita eliminada.", true); await cargar(); } catch (err) { avisar(err.message); }
+    return;
+  }
   if (a === "foto") return verFoto(D.visita.foto);
   if (a === "editar") return abrirFormVisita({ ...D.visita, ...S.visitas.find((x) => x.id === D.visita.id) });
   if (a === "cerrar") { const n = ahora(); $("cFecha").value = n.fecha; $("cHora").value = n.hora; return $("modalCerrar").showModal(); }
@@ -907,6 +961,7 @@ function renderBusDet() {
     <div class="dacts"><span class="pill ${dentro ? "on" : "off"}">${dentro ? "En taller" : "Fuera del taller"}</span>
       <button class="suave" data-ba="editar" type="button">Editar bus</button>
       ${dentro ? `<button class="principal" data-ba="verActiva" type="button">Ver visita activa</button>` : `<button class="principal" data-ba="nueva" type="button">+ Nueva visita</button>`}
+      ${b.n_visitas ? "" : `<button class="suave" data-ba="borrar" type="button">Eliminar bus</button>`}
       <button class="x" data-ba="x" type="button" aria-label="Cerrar">×</button></div>
   </div>
   <div class="dbody">
@@ -927,7 +982,8 @@ $("busBody").addEventListener("click", (e) => {
   const r = e.target.closest("[data-vv]"); if (r) return abrirVisita(+r.dataset.vv);
   const a = e.target.closest("[data-ba]")?.dataset.ba; if (!a) return;
   const b = S.busMap.get(String(busDetId));
-  if (a === "x") $("modalBusDet").close();
+  if (a === "borrar") borrarBus(b);
+  else if (a === "x") $("modalBusDet").close();
   else if (a === "editar") abrirFormBus(b);
   else if (a === "nueva") abrirFormVisita(null, b);
   else if (a === "verActiva") abrirVisita(b.visita_activa_id);
