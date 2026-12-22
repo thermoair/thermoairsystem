@@ -182,12 +182,13 @@ Reglas: responsable por defecto ${yo.nombre}; semana lun-dom; usa fechas del CAL
 const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_por, cantidad, fecha, hora, referencia, observacion, visita_id";
 
   const visitaAbierta = async (id) => {
-    const v = ok(await supabase.from("visitas").select("id, bus_id, fecha_salida").eq("id", Number(id)).maybeSingle());
+    const v = ok(await supabase.from("visitas").select("id, bus_id, generico, fecha_salida").eq("id", Number(id)).maybeSingle());
     if (!v) throw fallo(404, "Visita no encontrada.");
     if (v.fecha_salida) throw fallo(409, "Esa visita ya está cerrada.");
     return v;
   };
-  const etiquetaBus = async (bus_id) => {
+  const etiquetaBus = async (bus_id, generico) => {
+    if (!bus_id && generico) return "BUS GENÉRICO " + generico;
     if (!bus_id) return null;
     const b = ok(await supabase.from("buses").select("placa, nombre").eq("id", bus_id).maybeSingle());
     if (!b) return null;
@@ -265,7 +266,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
   app.get("/api/almacen/receptores", ruta(async () => {
     const [cols, visitas] = await Promise.all([
       ok(await supabase.from("colaboradores").select("id, nombre, apellido, usuario, cargo, activo")),
-      ok(await supabase.from("visitas").select("id, bus_id").is("fecha_salida", null).order("id", { ascending: false }))
+      ok(await supabase.from("visitas").select("id, bus_id, generico").is("fecha_salida", null).order("id", { ascending: false }))
     ]);
     const tecnicos = cols
       .filter((c) => c.activo !== false && c.activo !== "false" && norm(c.cargo) === "TECNICO")
@@ -279,7 +280,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
 
     const vehiculos = [];
     for (const v of visitas) {
-      const b = mBus.get(String(v.bus_id)); if (!b) continue;
+      const b = v.bus_id ? mBus.get(String(v.bus_id)) : { id: null, nombre: "BUS GENÉRICO " + v.generico }; if (!b) continue;
       const nombre = b.nombre || mCli.get(String(b.cliente_id)) || "", placa = b.placa || "";
       if (!(nombre || placa)) continue;
       vehiculos.push({ visita_id: v.id, bus_id: b.id, nombre, placa });
@@ -309,7 +310,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     let visita_id = null, referencia = body.referencia || body.bus || null;
     if (esSalida && body.visita_id) {
       const v = await visitaAbierta(body.visita_id);
-      visita_id = v.id; referencia = await etiquetaBus(v.bus_id);
+      visita_id = v.id; referencia = await etiquetaBus(v.bus_id, v.generico);
     }
     const stockActual = Number(producto.stock || 0);
         const stockNuevo = r2(stockActual + (esSalida ? -cantidad : cantidad));
@@ -355,7 +356,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     let referencia = limpio(body.referencia, 120) || null;
     if (visita_id && visita_id !== Number(m.visita_id)) {
       const v = await visitaAbierta(visita_id);
-      referencia = await etiquetaBus(v.bus_id);
+      referencia = await etiquetaBus(v.bus_id, v.generico);
     }
     const etiqueta = String(m.observacion || "").match(/^\[[A-Z_]+\]/)?.[0] || "";
     const texto = limpio(body.observacion, 500).replace(/^\[[A-Z_]+\]\s*/i, "");
@@ -447,7 +448,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     const [buses, clientes, visitas, fotos, col] = await Promise.all([
       paginar(() => supabase.from("buses").select("id, placa, nombre, cliente_id").order("id", { ascending: false })),
       paginar(() => supabase.from("clientes").select("id, nombre").order("nombre")),
-      paginar(() => supabase.from("visitas").select("id, bus_id, fecha_entrada, hora_entrada, fecha_salida, hora_salida, observaciones")
+      paginar(() => supabase.from("visitas").select("id, bus_id, generico, fecha_entrada, hora_entrada, fecha_salida, hora_salida, observaciones")
         .order("fecha_entrada", { ascending: false }).order("hora_entrada", { ascending: false }).order("id", { ascending: false })),
       paginar(() => supabase.from("visitas").select("id").not("foto", "is", null).order("id")),
       mapaColab()
@@ -505,7 +506,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     const tS = dinero(salidas.reduce((a, s) => a + s.subtotal, 0)), tT = dinero(trabajos.reduce((a, t) => a + t.valor, 0));
     return {
       visita: v,
-      bus: bus ? { ...bus, cliente: cli?.nombre || "Sin cliente" } : null,
+      bus: bus ? { ...bus, cliente: cli?.nombre || "Sin cliente" } : { id: null, placa: "", nombre: "BUS GENÉRICO " + v.generico, cliente: "Sin asignar" },
       tecnicos: tecs.map((t) => ({ id: t.colaborador_id, nombre: col.get(String(t.colaborador_id)) || "—" })),
       salidas, trabajos, totales: { salidas: tS, trabajos: tT, total: dinero(tS + tT) }
     };
@@ -540,12 +541,18 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
 
   app.post("/api/visitas", ruta(async ({ body }) => {
     const bus_id = Number(body.bus_id);
-    if (!bus_id) throw fallo(400, "Elige un bus.");
-    if (!ok(await supabase.from("buses").select("id").eq("id", bus_id).maybeSingle())) throw fallo(404, "Bus no encontrado.");
-    if ((await leer(supabase.from("visitas").select("id").eq("bus_id", bus_id).is("fecha_salida", null).limit(1))).length) throw fallo(409, "Ese bus ya está en el taller.");
+    let generico = null;
+    if (!bus_id) {
+      if (!body.generico) throw fallo(400, "Elige un bus.");
+      const usados = new Set((await leer(supabase.from("visitas").select("generico").is("bus_id", null).is("fecha_salida", null))).map((x) => x.generico));
+      for (generico = 1; usados.has(generico); generico++);
+    }
+    if (bus_id && !ok(await supabase.from("buses").select("id").eq("id", bus_id).maybeSingle())) throw fallo(404, "Bus no encontrado.");
+    if (bus_id && (await leer(supabase.from("visitas").select("id").eq("bus_id", bus_id).is("fecha_salida", null).limit(1))).length) throw fallo(409, "Ese bus ya está en el taller.");
     const actual = ahoraBogota();
     const { data, error } = await supabase.from("visitas").insert([{
       bus_id,
+      bus_id: bus_id || null, generico,
       fecha_entrada: FECHA_RE.test(body.fecha_entrada || "") ? body.fecha_entrada : actual.fecha,
       hora_entrada: HORA_RE.test(body.hora_entrada || "") ? body.hora_entrada : actual.hora,
       observaciones: limpio(body.observaciones, 500).toUpperCase() || null,
@@ -571,9 +578,10 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
 
   app.post("/api/visitas/:id/cerrar", ruta(async ({ body, params }) => {
     const id = Number(params.id);
-    const v = ok(await supabase.from("visitas").select("id, fecha_entrada, fecha_salida").eq("id", id).maybeSingle());
+    const v = ok(await supabase.from("visitas").select("id, bus_id, fecha_entrada, fecha_salida").eq("id", id).maybeSingle());
     if (!v) throw fallo(404, "Visita no encontrada.");
     if (v.fecha_salida) throw fallo(409, "La visita ya está finalizada.");
+    if (!v.bus_id) throw fallo(409, "Asigna un bus antes de finalizar la visita.");
     const actual = ahoraBogota();
     const fecha_salida = FECHA_RE.test(body.fecha_salida || "") ? body.fecha_salida : actual.fecha;
     if (fecha_salida < v.fecha_entrada) throw fallo(400, "La salida no puede ser anterior a la entrada.");
@@ -600,6 +608,41 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     if (a.length || t.length) throw fallo(409, "La visita tiene salidas o trabajos; no se puede eliminar.");
     ok(await supabase.from("visita_tecnicos").delete().eq("visita_id", id));
     ok(await supabase.from("visitas").delete().eq("id", id));
+    return { ok: true };
+  }));
+
+  app.post("/api/visitas/:id/cambiar-bus", ruta(async ({ body, params }) => {
+    const id = Number(params.id), bus_id = Number(body.bus_id);
+    const v = await visitaAbierta(id);
+    if (!bus_id || !(await leer(supabase.from("buses").select("id").eq("id", bus_id).maybeSingle()))) throw fallo(404, "Bus no encontrado.");
+    if (bus_id === Number(v.bus_id)) throw fallo(400, "La visita ya es de ese bus.");
+    const referencia = await etiquetaBus(bus_id);
+    const d = (await leer(supabase.from("visitas").select("*").eq("bus_id", bus_id).is("fecha_salida", null).limit(1)))[0];
+    if (!d) {
+      await leer(supabase.from("visitas").update({ bus_id, generico: null }).eq("id", id));
+      await leer(supabase.from("almacen").update({ referencia }).eq("visita_id", id));
+      return { visita_id: id };
+    }
+    if (!body.unificar) return { requiereUnificar: true };
+    const o = await leer(supabase.from("visitas").select("*").eq("id", id).single());
+    await leer(supabase.from("almacen").update({ visita_id: d.id, referencia }).eq("visita_id", id));
+    await leer(supabase.from("visita_trabajos").update({ visita_id: d.id }).eq("visita_id", id));
+    const tecs = await leer(supabase.from("visita_tecnicos").select("colaborador_id").in("visita_id", [id, d.id]));
+    await guardarTecnicos(d.id, tecs.map((t) => t.colaborador_id));
+    const primera = `${o.fecha_entrada} ${o.hora_entrada}` < `${d.fecha_entrada} ${d.hora_entrada}` ? o : d;
+    await leer(supabase.from("visitas").update({
+      fecha_entrada: primera.fecha_entrada, hora_entrada: primera.hora_entrada, foto: d.foto || o.foto,
+      observaciones: [d.observaciones, o.observaciones].filter(Boolean).join(" / ").slice(0, 500) || null
+    }).eq("id", d.id));
+    await leer(supabase.from("visita_tecnicos").delete().eq("visita_id", id));
+    await leer(supabase.from("visitas").delete().eq("id", id));
+    return { visita_id: d.id };
+  }));
+
+  app.delete("/api/buses/:id", ruta(async ({ params }) => {
+    const id = Number(params.id);
+    if ((await leer(supabase.from("visitas").select("id").eq("bus_id", id).limit(1))).length) throw fallo(409, "El bus tiene visitas; no se puede eliminar.");
+    await leer(supabase.from("buses").delete().eq("id", id));
     return { ok: true };
   }));
 
@@ -663,7 +706,7 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
     const colaborador_id = Number(body.colaborador_id);
     if (!colaborador_id) throw fallo(400, "El técnico es obligatorio.");
     const v = await visitaAbierta(body.visita_id);
-    return { visita_id: v.id, colaborador_id, referencia: await etiquetaBus(v.bus_id) };
+    return { visita_id: v.id, colaborador_id, referencia: await etiquetaBus(v.bus_id, v.generico) };
   }
 
   async function crearSalidas(trabajo, item, ctx, yo) {
@@ -698,14 +741,14 @@ const COLS_MOV = "id, tipo_movimiento, producto_id, colaborador_id, registrado_p
       .order("fecha", { ascending: false }).order("hora", { ascending: false }).order("id", { ascending: false }));
     const porId = async (tabla, cols, ids) => new Map((await porLotes(unicos(ids),
       (x) => leer(supabase.from(tabla).select(cols).in("id", x)))).map((r) => [String(r.id), r]));
-    const vis = await porId("visitas", "id, bus_id, fecha_salida", trabajos.map((t) => t.visita_id));
+    const vis = await porId("visitas", "id, bus_id, generico, fecha_salida", trabajos.map((t) => t.visita_id));
     const [buses, col] = await Promise.all([
       porId("buses", "id, placa, nombre", [...vis.values()].map((v) => v.bus_id)),
       mapaColab()
     ]);
     return { trabajos: trabajos.map((t) => {
       const v = vis.get(String(t.visita_id)), b = buses.get(String(v?.bus_id));
-      return { ...t, tecnico: col.get(String(t.colaborador_id)) || "", bus: [b?.nombre, b?.placa].filter(Boolean).join(" · "), abierta: !v?.fecha_salida };
+      return { ...t, tecnico: col.get(String(t.colaborador_id)) || "", bus: v && !v.bus_id ? "BUS GENÉRICO " + v.generico : [b?.nombre, b?.placa].filter(Boolean).join(" · "), abierta: !v?.fecha_salida };
     }) };
   }));
 
