@@ -1,8 +1,8 @@
 // /public/thermoia/asistente.js
 (() => {
-  const CACHE_KEY = "thermoia_cache_v1";
+  const CACHE_KEY = "thermoia_cache_v2";
   const PREFS_KEY = "thermoia_prefs_v1";
-  const CTX_KEY = "thermoia_ctx_v2";
+  const CTX_KEY = "thermoia_ctx_v3";
   const TTL_MS = 3 * 60 * 1000;
 
   const $ = (id) => document.getElementById(id);
@@ -57,21 +57,38 @@
 
   const cache = leerStorage(CACHE_KEY, {});
   const prefsGuardadas = leerStorage(PREFS_KEY, null);
-  let ctx = leerStorage(CTX_KEY, { codigos: [], tema: "", intencion: "", pendiente_edicion: null });
+  let ctx = leerStorage(CTX_KEY, {
+    entidad: "productos",
+    codigos: [],
+    ids: [],
+    tema: "",
+    intencion: "",
+    pendiente_edicion: null
+  });
 
   if (prefsGuardadas && window.estadoAsistente?.ajustes) {
     Object.assign(window.estadoAsistente.ajustes, prefsGuardadas);
+  }
+
+  function limpiarCacheCompleta() {
+    Object.keys(cache).forEach((k) => delete cache[k]);
+    guardarStorage(CACHE_KEY, cache);
   }
 
   const ATAJOS_LOCOS = [
     {
       match: /^(limpiar cache|borrar cache)$/,
       resolver: () => {
-        Object.keys(cache).forEach((k) => delete cache[k]);
-        ctx = { codigos: [], tema: "", intencion: "", pendiente_edicion: null };
-        guardarStorage(CACHE_KEY, cache);
+        limpiarCacheCompleta();
+        ctx = { entidad: "productos", codigos: [], ids: [], tema: "", intencion: "", pendiente_edicion: null };
         guardarStorage(CTX_KEY, ctx);
-        return { respuesta: "Memoria limpia.", tokens_usados: 0, consultas_sql: 0, herramientas: ["cache_local"], meta: "0 tokens" };
+        return {
+          respuesta: "Memoria limpia.",
+          tokens_usados: 0,
+          consultas_sql: 0,
+          herramientas: ["cache_local"],
+          meta: "0 tokens"
+        };
       }
     }
   ];
@@ -85,7 +102,9 @@
   }
 
   const formAjustes = $("formAjustes");
-  if (formAjustes) formAjustes.addEventListener("submit", () => guardarStorage(PREFS_KEY, obtenerAjustesActuales()));
+  if (formAjustes) {
+    formAjustes.addEventListener("submit", () => guardarStorage(PREFS_KEY, obtenerAjustesActuales()));
+  }
 
   window.ThermoAirAsistente = {
     async enviarConsulta(texto) {
@@ -100,7 +119,7 @@
       }
 
       const omitirCache = Boolean(ctx.pendiente_edicion) || esOrdenOConfirmacion(norm);
-      const ctxFirma = `${ctx.tema}|${ctx.intencion}|${ctx.codigos.join(",")}`;
+      const ctxFirma = `${ctx.entidad || "productos"}|${ctx.tema || ""}|${ctx.intencion || ""}|${(ctx.codigos || []).join(",")}|${(ctx.ids || []).join(",")}`;
       const claveCache = `${ajustes.detalle}|${ajustes.limite}|${ctxFirma}|${nucleo}`;
 
       if (!omitirCache) {
@@ -113,29 +132,55 @@
       const res = await fetch("/api/asistente", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ texto: limpioTexto, usuario_nombre: nombreUsuario, contexto: ctx, ajustes })
+        body: JSON.stringify({
+          texto: limpioTexto,
+          usuario_nombre: nombreUsuario,
+          contexto: ctx,
+          ajustes
+        })
       });
 
-      const data = await res.json().catch(() => ({}));
+      const rawText = await res.text();
+      let data = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = {};
+      }
+
       if (res.status === 401) {
         location.href = "/index.html";
         throw new Error("Sesión expirada.");
       }
-      if (!res.ok) throw new Error(data.error || "Error al consultar el asistente.");
+      if (!res.ok) {
+        throw new Error(data.error || `Error al consultar el asistente (${res.status}).`);
+      }
 
       if (data.contexto_actualizado) {
         ctx = {
-          codigos: Array.isArray(data.contexto_actualizado.codigos) ? data.contexto_actualizado.codigos.slice(0, 25) : ctx.codigos,
+          entidad: data.contexto_actualizado.entidad || ctx.entidad || "productos",
+          codigos: Array.isArray(data.contexto_actualizado.codigos)
+            ? data.contexto_actualizado.codigos.slice(0, 25)
+            : ctx.codigos,
+          ids: Array.isArray(data.contexto_actualizado.ids)
+            ? data.contexto_actualizado.ids.slice(0, 25)
+            : ctx.ids || [],
           tema: data.contexto_actualizado.tema ?? ctx.tema,
           intencion: data.contexto_actualizado.intencion ?? ctx.intencion,
-          pendiente_edicion: "pendiente_edicion" in data.contexto_actualizado ? data.contexto_actualizado.pendiente_edicion : null
+          pendiente_edicion: "pendiente_edicion" in data.contexto_actualizado
+            ? data.contexto_actualizado.pendiente_edicion
+            : null
         };
         guardarStorage(CTX_KEY, ctx);
       }
 
-      if (data.herramientas?.includes("edicion_directa_0_tokens") || data.herramientas?.includes("edicion_confirmada_0_tokens")) {
-        Object.keys(cache).forEach((k) => delete cache[k]);
-        guardarStorage(CACHE_KEY, cache);
+      const herramientas = Array.isArray(data.herramientas) ? data.herramientas : [];
+      if (
+        herramientas.includes("edicion_directa_0_tokens") ||
+        herramientas.includes("edicion_confirmada_0_tokens") ||
+        herramientas.includes("confirmacion_0_tokens")
+      ) {
+        limpiarCacheCompleta();
       }
 
       const tokensUsados = Number(data.tokens_usados ?? 0) || 0;

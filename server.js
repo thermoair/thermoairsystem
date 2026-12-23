@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 const path = require("path");
+const fs = require("fs");
 const crypto = require("crypto");
 const { createClient } = require("@supabase/supabase-js");
 
@@ -19,10 +20,76 @@ const supabase = SUPABASE_URL && SUPABASE_KEY
   ? createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } })
   : null;
 
+app.disable("x-powered-by");
 app.use(express.json({ limit: "6mb" }));
+
+// CSP base para tu app (no afecta extensiones, pero evita bloqueos en tus vistas)
+app.use((req, res, next) => {
+  res.setHeader(
+    "Content-Security-Policy",
+    [
+      "default-src 'self'",
+      "img-src 'self' data: blob: https:",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' https://fonts.gstatic.com data:",
+      "script-src 'self' 'unsafe-inline'",
+      "connect-src 'self' https:",
+      "manifest-src 'self'"
+    ].join("; ")
+  );
+  next();
+});
+
 app.get("/ping", (req, res) => res.status(200).send("OK"));
+
+// Manifest en la raíz (junto a server.js) con MIME type correcto
+app.get("/manifest.webmanifest", (req, res) => {
+  const manifestPath = path.join(__dirname, "manifest.webmanifest");
+  if (!fs.existsSync(manifestPath)) {
+    return res.status(404).type("application/manifest+json").send("{}");
+  }
+  res.setHeader("Content-Type", "application/manifest+json; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=3600");
+  res.sendFile(manifestPath);
+});
+
+// Rutas de respaldo para iconos estándar si el navegador los solicita en la raíz
+app.get("/favicon.ico", (req, res) => {
+  const svgPath = path.join(__dirname, "recursos", "logo", "Isologo_ThermoAir.svg");
+  const icoPath = path.join(__dirname, "public", "favicon.ico");
+  if (fs.existsSync(icoPath)) {
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    return res.sendFile(icoPath);
+  }
+  if (fs.existsSync(svgPath)) {
+    res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    return res.sendFile(svgPath);
+  }
+  return res.status(204).end();
+});
+
+app.get("/apple-touch-icon.png", (req, res) => {
+  const pngPath = path.join(__dirname, "recursos", "logo", "icon-192.png");
+  if (fs.existsSync(pngPath)) {
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    return res.sendFile(pngPath);
+  }
+  return res.status(204).end();
+});
+
 app.use(express.static(path.join(__dirname, "public")));
-app.use("/recursos", express.static(path.join(__dirname, "recursos")));
+app.use(
+  "/recursos",
+  express.static(path.join(__dirname, "recursos"), {
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith(".svg")) {
+        res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
+      }
+      res.setHeader("Cache-Control", "public, max-age=3600");
+    }
+  })
+);
 
 /* ---------- Utilidades ---------- */
 const limpio = (v, max) => String(v || "").trim().slice(0, max);
@@ -189,7 +256,7 @@ function contextoFecha() {
   const zona = "America/Bogota", ahora = new Date();
   const iso = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: zona }).format(d);
   const dia = (d) => new Intl.DateTimeFormat("es-CO", { timeZone: zona, weekday: "long" }).format(d);
-  const hora = new Intl.DateTimeFormat("es-CO", { timeZone: zona, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(ahora);
+  const hora = (d) => new Intl.DateTimeFormat("es-CO", { timeZone: zona, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(ahora);
   const calendario = Array.from({ length: 35 }, (_, i) => { const d = new Date(ahora.getTime() + i * 86400000); return `${dia(d)} ${iso(d)}`; }).join("\n");
   return `Hoy es ${dia(ahora)} ${iso(ahora)}, son las ${hora} en Colombia.\nCALENDARIO:\n${calendario}`;
 }
